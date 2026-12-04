@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page introuvable · GestiMarket</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<script>
+  // Lien court https://gestimarket.shop/t/CODE (tapé à la main, ou coupé par une messagerie) : page du lien.
+  (function () {
+    var m = location.pathname.match(/^\/t\/([A-Za-z0-9]{6,16})\/?$/);
+    if (m) location.replace("/t/?c=" + m[1].toUpperCase());
+  })();
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-192.png" alt=""><div><strong>GestiMarket</strong><span>par Eden Dev</span></div></a>
+  </div>
+</header>
+<main class="panel">
+  <h1>Page introuvable</h1>
+  <p class="muted">Cette adresse n'existe pas sur le site de GestiMarket.</p>
+  <div class="btns">
+    <a class="btn btn-primary" href="/telecharger/">Télécharger GestiMarket</a>
+    <a class="btn btn-light" href="/">Accueil</a>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Installer GestiMarket · Eden Dev</title>
+<meta name="theme-color" content="#0f6b3f">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-192.png" alt=""><div><strong>GestiMarket</strong><span>par Eden Dev</span></div></a>
+  </div>
+</header>
+
+<main class="panel" id="panel">
+  <div class="spinner" id="spinner"></div>
+  <p class="muted" style="text-align:center" id="loading">Ouverture de votre lien…</p>
+
+  <div id="ok" hidden>
+    <h1 id="hello">Bonjour,</h1>
+    <p class="muted" id="intro">Voici votre lien pour installer GestiMarket, préparé par Eden Dev.</p>
+    <div class="dl">
+      <div class="card" id="k-windows" hidden>
+        <span class="tag" id="windows-tag" hidden>Pour cet appareil</span>
+        <h3>PC Windows</h3>
+        <p class="muted" style="margin:0">Windows 10 ou 11. Le poste principal de la boutique.</p>
+        <button class="btn btn-primary" type="button" data-kind="windows">Télécharger pour Windows</button>
+        <ol class="steps">
+          <li>Ouvrez le fichier téléchargé « GestiMarket_windows_setup.exe ».</li>
+          <li>Si Windows affiche « Windows a protégé votre ordinateur » : « Informations complémentaires », puis « Exécuter quand même ».</li>
+          <li>Suivez l'installation, puis ouvrez GestiMarket.</li>
+        </ol>
+      </div>
+      <div class="card" id="k-android" hidden>
+        <span class="tag" id="android-tag" hidden>Pour cet appareil</span>
+        <h3>Téléphone ou tablette Android</h3>
+        <p class="muted" style="margin:0">Android 7 et plus récent. Environ 60 Mo.</p>
+        <button class="btn btn-primary" type="button" data-kind="android">Télécharger pour Android</button>
+        <ol class="steps">
+          <li>Ouvrez le fichier téléchargé.</li>
+          <li>Si Android le demande, autorisez « Installer des applis inconnues » pour Chrome, puis touchez « Installer ».</li>
+          <li>Ouvrez GestiMarket et scannez le QR code de la boutique (Paramètres → Réseau &amp; mobile) pour relier le téléphone.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="muted" style="font-size:14px;margin-top:16px" id="valid"></p>
+  </div>
+
+  <div id="ko" hidden>
+    <h1 id="ko-title">Lien introuvable</h1>
+    <div class="msg msg-warn" id="ko-text"></div>
+    <div class="btns">
+      <a class="btn btn-green" id="ko-wa" href="https://wa.me/22397126202" rel="noopener">Demander un nouveau lien à Eden Dev</a>
+      <a class="btn btn-light" href="/telecharger/">Page de téléchargement</a>
+    </div>
+  </div>
+
+  <p class="muted" style="font-size:14px;margin-top:22px">Une question ? Eden Dev répond sur WhatsApp au <a href="https://wa.me/22397126202" rel="noopener">+223 97 12 62 02</a>.</p>
+</main>
+
+<script>
+  // Lien personnel envoyé par Eden Dev (console : « Téléchargements ») : https://gestimarket.shop/t/?c=CODE.
+  // La page compte l'ouverture et chaque téléchargement (fonctions publiques gm_link_open et gm_link_download,
+  // clé publique de Supabase), puis donne le fichier de la dernière version publiée sur GitHub.
+  // JavaScript simple (pas de ?. ni ??) : lisible par les anciens téléphones Android.
+  (function () {
+    var API = "https://wpuchfnyuyujdflbmqpn.supabase.co/rest/v1/rpc/";
+    var KEY = "sb_publishable_cbsxEz9jKifmGN8ahIIYcg_M14lFLv3";
+    var FILES = {
+      windows: "https://github.com/lasscientifique/gestimarket/releases/latest/download/GestiMarket_windows_setup.exe",
+      android: "https://github.com/lasscientifique/gestimarket/releases/latest/download/GestiMarket_android.apk"
+    };
+    var $ = function (id) { return document.getElementById(id); };
+    var params = new URLSearchParams(location.search);
+    var code = (params.get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
+
+    function call(name, args) {
+      return fetch(API + name, {
+        method: "POST",
+        headers: { apikey: KEY, "Content-Type": "application/json" },
+        body: JSON.stringify(args),
+        keepalive: true
+      }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      });
+    }
+
+    function done() {
+      $("spinner").hidden = true;
+      $("loading").hidden = true;
+    }
+
+    function refuse(title, text) {
+      done();
+      $("ko-title").textContent = title;
+      $("ko-text").textContent = text;
+      $("ko-wa").href = "https://wa.me/22397126202?text=" + encodeURIComponent("Bonjour Eden Dev, mon lien pour installer GestiMarket ne marche plus" + (code ? " (" + code + ")" : "") + ". Pouvez-vous m'en envoyer un nouveau ?");
+      $("ko").hidden = false;
+    }
+
+    function day(iso) {
+      var d = new Date(iso);
+      return isNaN(d.getTime()) ? "" : d.toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+    }
+
+    function show(v) {
+      done();
+      var name = String(v.name || "").trim();
+      $("hello").textContent = name ? "Bonjour " + name + "," : "Bonjour,";
+      if (v.store_code) $("intro").textContent = "Voici votre lien pour installer GestiMarket, préparé par Eden Dev pour la boutique " + v.store_code + ".";
+      var kinds = v.kinds || [];
+      var android = /Android/i.test(navigator.userAgent);
+      for (var i = 0; i < kinds.length; i++) {
+        var card = $("k-" + kinds[i]);
+        if (card) card.hidden = false;
+      }
+      // L'appareil qui ouvre le lien : sa carte d'abord.
+      var mine = android ? "android" : /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "" : "windows";
+      if (mine && kinds.indexOf(mine) >= 0 && kinds.length > 1) {
+        var c = $("k-" + mine);
+        c.className += " suggested";
+        $(mine + "-tag").hidden = false;
+        c.parentNode.insertBefore(c, c.parentNode.firstChild);
+      }
+      if (v.expires_at) $("valid").textContent = "Lien personnel valable jusqu'au " + day(v.expires_at) + ". Il donne toujours la dernière version, signée par Eden Dev.";
+      $("ok").hidden = false;
+    }
+
+    var buttons = document.querySelectorAll("button[data-kind]");
+    for (var b = 0; b < buttons.length; b++) {
+      buttons[b].addEventListener("click", function (e) {
+        var btn = e.currentTarget;
+        var kind = btn.getAttribute("data-kind");
+        btn.disabled = true;
+        btn.textContent = "Téléchargement…";
+        var go = function () {
+          location.href = FILES[kind];
+          setTimeout(function () {
+            btn.disabled = false;
+            btn.textContent = kind === "android" ? "Télécharger pour Android" : "Télécharger pour Windows";
+          }, 4000);
+        };
+        // Compté puis téléchargé ; au plus 1,5 seconde d'attente si Internet est lent.
+        var left = setTimeout(go, 1500);
+        call("gm_link_download", { p_code: code, p_kind: kind }).then(null, function () {}).then(function () {
+          clearTimeout(left);
+          go();
+        });
+      });
+    }
+
+    if (!/^[A-Z0-9]{6,16}$/.test(code)) {
+      refuse("Lien incomplet", "Ce lien est incomplet. Ouvrez-le depuis le message d'Eden Dev, en entier, ou demandez-en un nouveau.");
+      return;
+    }
+    call("gm_link_open", { p_code: code }).then(function (v) {
+      if (v && v.ok) return show(v);
+      var reason = v && v.reason;
+      if (reason === "expired") refuse("Lien expiré", "Ce lien n'est plus valable. Demandez-en un nouveau à Eden Dev, ou téléchargez GestiMarket depuis la page de téléchargement.");
+      else if (reason === "revoked") refuse("Lien annulé", "Eden Dev a annulé ce lien. Demandez-en un nouveau à Eden Dev.");
+      else refuse("Lien introuvable", "Ce lien n'existe pas. Vérifiez qu'il est complet, ou demandez-en un nouveau à Eden Dev.");
+    }, function () {
+      refuse("Pas de réponse", "Impossible d'ouvrir votre lien pour l'instant (Internet coupé ?). Réessayez dans un moment, ou téléchargez GestiMarket depuis la page de téléchargement.");
+    });
+  })();
+</script>
+</body>
+</html>
