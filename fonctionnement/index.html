@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment fonctionne GestiMarket : sans Internet, réseau local, sécurité, sauvegardes</title>
+<meta name="description" content="Appareils compatibles, boutique avec ou sans PC, plusieurs caisses sur le Wi-Fi sans Internet, ce qui marche hors ligne, rôles et codes PIN, sauvegardes chiffrées et restauration. GestiMarket par Eden Dev.">
+<link rel="canonical" href="https://gestimarket.shop/fonctionnement/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GestiMarket">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Comment fonctionne GestiMarket : sans Internet, réseau local, sécurité, sauvegardes">
+<meta property="og:description" content="Appareils compatibles, boutique avec ou sans PC, plusieurs caisses sur le Wi-Fi sans Internet, ce qui marche hors ligne, rôles et codes PIN, sauvegardes chiffrées et restauration. GestiMarket par Eden Dev.">
+<meta property="og:image" content="https://gestimarket.shop/assets/img/partage-fonctionnement.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://gestimarket.shop/fonctionnement/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6b3f">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://gestimarket.shop/#eden-dev",
+   "name": "Eden Dev",
+   "url": "https://gestimarket.shop/",
+   "logo": "https://gestimarket.shop/assets/icon-512.png",
+   "email": "edendev.gestimarket@gmail.com",
+   "telephone": "+22397126202",
+   "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "ML"
+   },
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "contactType": "customer support",
+     "telephone": "+22397126202",
+     "email": "edendev.gestimarket@gmail.com",
+     "availableLanguage": [
+      "French",
+      "English"
+     ]
+    }
+   ],
+   "sameAs": [
+    "https://github.com/lasscientifique/gestimarket"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://gestimarket.shop/#site",
+   "url": "https://gestimarket.shop/",
+   "name": "GestiMarket",
+   "inLanguage": "fr",
+   "publisher": {
+    "@id": "https://gestimarket.shop/#eden-dev"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://gestimarket.shop/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Fonctionnement",
+     "item": "https://gestimarket.shop/fonctionnement/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="40" height="40"><div><strong>GestiMarket</strong><span>par Eden Dev</span></div></a>
+    <nav aria-label="Menu principal">
+      <a href="/plan-3d/">Plan 3D</a><a href="/tarifs/">Tarifs</a><a href="/fonctionnement/" aria-current="page">Fonctionnement</a><a href="/faq/">FAQ</a>
+      <a class="cta" href="/telecharger/">Télécharger</a>
+    </nav>
+  </div>
+</header>
+<nav class="crumbs wrap" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › Fonctionnement</nav>
+<main>
+
+<div class="wrap page-head">
+  <h1>Comment fonctionne GestiMarket</h1>
+  <p>Les appareils, le réseau de la boutique, ce qui marche sans Internet, la sécurité et les sauvegardes.</p>
+</div>
+
+<section class="block" id="appareils">
+  <div class="wrap prose">
+    <h2>Appareils compatibles</h2>
+    <div class="tablewrap"><table class="t">
+      <tr><th>Appareil</th><th>Version</th><th>Rôle possible</th></tr>
+      <tr><td>PC Windows</td><td>Windows 10 ou 11, 64 bits. Installation sans droits d'administrateur, ou version portable (clé USB).</td><td>Poste unique, serveur de la boutique, caisse</td></tr>
+      <tr><td>Téléphone ou tablette Android</td><td>Android 7 et plus récent</td><td>Boutique sur le téléphone, serveur de la boutique, caisse, espace propriétaire</td></tr>
+      <tr><td>TV Android</td><td>La même application</td><td>Écran client de la caisse</td></tr>
+      <tr><td>iPhone, iPad</td><td>Safari (pas d'application iPhone pour l'instant)</td><td>Caisse ou consultation, relié au serveur de la boutique</td></tr>
+    </table></div>
+    <h3>Matériel de caisse</h3>
+    <ul class="checks"><li><strong>Lecteur de codes-barres</strong> (douchette) ou caméra du téléphone.</li><li><strong>Imprimante de tickets</strong> sur le PC : ticket imprimé tout seul après la vente si vous le voulez.</li><li><strong>Tiroir-caisse</strong> branché sur l'imprimante : il s'ouvre quand des espèces sont encaissées (au choix).</li><li><strong>TV Android</strong> comme écran client : articles, total, QR code Orange Money et promotions.</li></ul>
+    <p class="muted">Vieux téléphone ou boîtier TV : mettez à jour « Android System WebView » et « Google Chrome » dans le Play Store.</p>
+  </div>
+</section>
+
+<section class="block band" id="installations">
+  <div class="wrap prose">
+    <h2>Avec ou sans ordinateur</h2>
+    <div class="tablewrap"><table class="t">
+      <tr><th>Situation</th><th>Serveur (garde les données)</th><th>Autres appareils</th><th>Internet</th></tr>
+      <tr><td>Un seul téléphone</td><td>Le téléphone</td><td>—</td><td>Non</td></tr>
+      <tr><td>Téléphone + TV (écran client)</td><td>Le téléphone, avec son partage de connexion</td><td>TV Android</td><td>Non</td></tr>
+      <tr><td>Téléphone + plusieurs caisses</td><td>Le téléphone</td><td>Téléphones, tablettes, TV, iPhone</td><td>Non</td></tr>
+      <tr><td>PC serveur dans la boutique</td><td>Le PC</td><td>PC, téléphones, tablettes, TV, iPhone, par le Wi-Fi</td><td>Non</td></tr>
+      <tr><td>Le propriétaire regarde de loin</td><td>PC avec son adresse Internet</td><td>Espace propriétaire, Safari</td><td>Oui</td></tr>
+    </table></div>
+    <p class="muted">Relier d'autres appareils demande la formule PRO (3 postes) ou BUSINESS (10 postes).</p>
+  </div>
+</section>
+
+<section class="block" id="reseau">
+  <div class="wrap">
+    <h2>Le réseau local de la boutique</h2>
+    <p class="sub">Un appareil est le <strong>serveur de la boutique</strong> : il garde les données. Les autres travaillent dessus, en direct, par le Wi-Fi de la boutique ou par le partage de connexion d'un téléphone (sans forfait Internet).</p>
+    <div class="diagram"><svg viewBox="0 0 760 380" role="img" aria-labelledby="schema-titre">
+  <title id="schema-titre">Réseau local de la boutique : le serveur garde les données, les autres appareils s'y relient par le Wi-Fi ; Internet est facultatif.</title>
+  <g stroke="#0f6b3f" stroke-width="3" fill="none">
+    <line x1="380" y1="205" x2="150" y2="90"/><line x1="380" y1="205" x2="150" y2="320"/>
+    <line x1="380" y1="205" x2="610" y2="90"/><line x1="380" y1="205" x2="610" y2="320"/>
+  </g>
+  <line x1="380" y1="165" x2="380" y2="86" stroke="#c76f00" stroke-width="3" stroke-dasharray="8 7"/>
+  <g font-family="Segoe UI, Roboto, Arial, sans-serif" text-anchor="middle">
+    <rect x="270" y="6" width="220" height="80" rx="16" fill="#fff3e0" stroke="#c76f00" stroke-width="2"/>
+    <text x="380" y="32" font-size="15" font-weight="700" fill="#6f4500">Internet (facultatif)</text>
+    <text x="380" y="53" font-size="12.5" fill="#6f4500">compte, abonnement,</text>
+    <text x="380" y="71" font-size="12.5" fill="#6f4500">accès à distance, mises à jour</text>
+    <rect x="270" y="165" width="220" height="84" rx="16" fill="#0f6b3f"/>
+    <text x="380" y="195" font-size="16" font-weight="700" fill="#fff">Serveur de la boutique</text>
+    <text x="380" y="216" font-size="13" fill="#e8f4ec">PC, tablette ou téléphone</text>
+    <text x="380" y="235" font-size="13" fill="#e8f4ec">garde les données</text>
+    <rect x="270" y="262" width="220" height="30" rx="15" fill="#e8f4ec"/>
+    <text x="380" y="282" font-size="12.5" fill="#0a4a2c">Wi-Fi ou partage de connexion</text>
+    <g fill="#fff" stroke="#dde6e0" stroke-width="2">
+      <rect x="40" y="58" width="220" height="64" rx="14"/><rect x="40" y="288" width="220" height="64" rx="14"/>
+      <rect x="500" y="58" width="220" height="64" rx="14" transform="translate(0 0)"/><rect x="500" y="288" width="220" height="64" rx="14"/>
+    </g>
+    <text x="150" y="85" font-size="15" font-weight="700" fill="#1b2a22">Caisse 2</text>
+    <text x="150" y="106" font-size="13" fill="#5d6b63">PC Windows</text>
+    <text x="150" y="315" font-size="15" font-weight="700" fill="#1b2a22">Caisse mobile</text>
+    <text x="150" y="336" font-size="13" fill="#5d6b63">téléphone ou tablette Android</text>
+    <text x="610" y="85" font-size="15" font-weight="700" fill="#1b2a22">Écran client</text>
+    <text x="610" y="106" font-size="13" fill="#5d6b63">TV Android</text>
+    <text x="610" y="315" font-size="15" font-weight="700" fill="#1b2a22">iPhone, iPad</text>
+    <text x="610" y="336" font-size="13" fill="#5d6b63">par Safari</text>
+  </g>
+</svg></div>
+    <p class="muted" style="margin-top:12px">Un nouvel appareil trouve la boutique tout seul ; sinon, il scanne le QR code affiché sur le serveur.</p>
+  </div>
+</section>
+
+<section class="block band" id="hors-ligne">
+  <div class="wrap">
+    <h2>Sans Internet : ce qui marche, ce qui attend</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>Marche sans Internet</h3>
+        <ul class="checks"><li>Ventes, tickets, retours, sessions de caisse</li><li>Stock, réceptions, inventaire, alertes</li><li>Clients, crédit, fidélité</li><li>Plan 2D et 3D, recherche des produits</li><li>Rapports et tableau de bord</li><li>Plusieurs caisses sur le Wi-Fi de la boutique</li><li>Sauvegarde automatique chaque jour</li><li>Vérification de la licence</li></ul></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>Demande Internet</h3>
+        <ul class="checks"><li>Créer le compte de la boutique (possible plus tard)</li><li>Payer ou prolonger l'abonnement</li><li>Suivre la boutique de loin (PRO et BUSINESS)</li><li>Recevoir les mises à jour</li><li>Envoyer une copie de sauvegarde vers Google Drive ou WhatsApp</li></ul></div>
+    </div>
+    <div class="prose" style="margin-top:18px">
+      <h3>Et quand le réseau revient ?</h3>
+      <p>Dans la boutique, il n'y a rien à « synchroniser » : tous les appareils travaillent sur la même base, celle du serveur, en temps réel. Il n'y a donc pas de conflit entre deux caisses. Si un appareil perd le Wi-Fi, il affiche « Serveur injoignable » et reprend dès que le Wi-Fi revient. Une vente déjà enregistrée n'est jamais comptée deux fois.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="securite">
+  <div class="wrap prose">
+    <h2>Sécurité</h2>
+    <div class="tablewrap"><table class="t">
+      <tr><th>Rôle</th><th>Peut</th></tr>
+      <tr><td>Administrateur</td><td>Tout : paramètres, personnel, rapports, abonnement</td></tr>
+      <tr><td>Gestionnaire</td><td>Produits, stock, achats, plan, clients, valider les remises et les retours</td></tr>
+      <tr><td>Caissier</td><td>Caisse, ses ventes, clients, retours (selon les réglages)</td></tr>
+    </table></div>
+    <ul class="checks"><li>Chaque employé a son identifiant et son <strong>code PIN</strong>.</li><li>Remises, annulations, retours et changements de paramètres sont confirmés par un code PIN.</li><li>Le <strong>journal d'activité</strong> note chaque action importante : qui, quoi, quand.</li><li>Un appareil qui se connecte depuis Internet doit d'abord être autorisé par l'administrateur.</li><li>Les mises à jour sont signées par Eden Dev et vérifiées avant d'être installées.</li><li>Les pannes du programme sont envoyées à Eden Dev sans aucune donnée commerciale (désactivable).</li></ul>
+  </div>
+</section>
+
+<section class="block band" id="sauvegardes">
+  <div class="wrap prose">
+    <h2>Sauvegardes et restauration</h2>
+    <ul class="checks"><li><strong>Copie automatique chaque jour</strong>, vérifiée avant d'être gardée. Vous choisissez combien de copies garder.</li><li>Sur PC, le dossier de votre choix : clé USB, disque externe, Google Drive ou OneDrive.</li><li>Sur téléphone, un rappel chaque semaine pour envoyer une copie ailleurs (WhatsApp, Google Drive, ordinateur).</li><li>Une alerte s'affiche si aucune sauvegarde n'a réussi depuis 48 heures.</li><li><strong>Protection par mot de passe</strong> au choix : chaque copie est chiffrée, illisible sans ce mot de passe, même perdue avec une clé USB.</li><li><strong>Restauration</strong> en quelques étapes, avec le code PIN de l'administrateur. Les données actuelles sont d'abord mises de côté. Elle sert aussi à changer de téléphone ou à passer du téléphone au PC.</li></ul>
+    <h2 id="donnees">Vos données restent chez vous</h2>
+    <p>Les ventes, produits, stocks et clients sont enregistrés dans la boutique (sur le PC ou le téléphone serveur), jamais chez Eden Dev. Seuls le compte de la boutique (e-mail, nom, pays, ville) et la licence passent par Internet.</p>
+  </div>
+</section>
+<section class="block"><div class="wrap"><div class="cta-band">
+    <div><h2>Voir GestiMarket dans votre boutique</h2><p>Eden Dev vous montre GestiMarket avec vos produits, sur votre PC ou votre téléphone. Écrivez-nous sur WhatsApp.</p></div>
+    <div class="btns">
+      <a class="btn btn-primary" href="https://wa.me/22397126202?text=Bonjour%20Eden%20Dev%2C%20je%20voudrais%20une%20d%C3%A9monstration%20de%20GestiMarket%20pour%20ma%20boutique." rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Demander une démonstration</a>
+      <a class="btn btn-outline" href="/telecharger/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger</a>
+    </div></div></div></section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <strong style="color:var(--ink)">Eden Dev</strong><br>
+        WhatsApp et téléphone : <a href="https://wa.me/22397126202" rel="noopener">+223 97 12 62 02</a><br>
+        E-mail : <a href="mailto:edendev.gestimarket@gmail.com">edendev.gestimarket@gmail.com</a><br>
+        <a href="https://wa.me/22397126202?text=Bonjour%20Eden%20Dev%2C%20je%20voudrais%20une%20d%C3%A9monstration%20de%20GestiMarket%20pour%20ma%20boutique." rel="noopener">Demander une démonstration</a>
+      </div>
+      <div>
+        <strong style="color:var(--ink)">GestiMarket</strong><br>
+        <a href="/plan-3d/">Plan 2D et 3D</a><br>
+        <a href="/tarifs/">Tarifs</a><br>
+        <a href="/fonctionnement/">Fonctionnement, sécurité, sauvegardes</a><br>
+        <a href="/faq/">Questions fréquentes</a><br>
+        <a href="/telecharger/">Télécharger</a><br>
+        <a href="https://github.com/lasscientifique/gestimarket/releases/download/aide/GestiMarket_manuel_fr.pdf" rel="noopener">Manuel d'utilisation (PDF)</a>
+      </div>
+      <div>
+        <strong style="color:var(--ink)">Pour votre commerce</strong><br>
+        <a href="/logiciel-caisse-boutique/">Petite boutique</a><br><a href="/logiciel-superette-supermarche/">Supérette et supermarché</a><br><a href="/logiciel-magasin-specialise/">Magasin spécialisé</a><br><a href="/logiciel-gestion-depot/">Dépôt et grossiste</a>
+      </div>
+    </div>
+    <p class="legal">GestiMarket est un logiciel d'Eden Dev (Mali). Les captures viennent de la vraie application, avec une boutique de démonstration.</p>
+  </div>
+</footer>
+</body>
+</html>

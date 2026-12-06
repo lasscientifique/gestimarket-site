@@ -1,0 +1,35 @@
+# GestiMarket
+
+> GestiMarket est un logiciel de caisse (point de vente), de gestion de stock et de plan 2D/3D du magasin, édité par Eden Dev (Mali). Il est fait pour les boutiques, supérettes, supermarchés, grossistes, pharmacies, quincailleries et magasins spécialisés d'Afrique de l'Ouest. Il fonctionne sur PC Windows et sur téléphones, tablettes et TV Android, même sans Internet.
+
+Points clés :
+
+- Caisse : douchette ou caméra du téléphone, tickets, écran client sur TV Android, tickets en attente.
+- Paiements en caisse : espèces, Orange Money, Wave, Moov, QR code PI-SPI (BCEAO), carte, compte client, bonus de fidélité.
+- Stock : alertes de rupture et de péremption, inventaire, réceptions fournisseurs (prix d'achat moyen), vente au carton ou à l'unité, déclinaisons (couleur, taille…).
+- Plan 2D et 3D du magasin : meubles à leurs dimensions, plan du bâtiment en fond, générateur de plan. Chaque produit est rangé dans un meuble, à un étage du meuble et dans une case. La recherche « Où est ce produit ? » montre le meuble sur le plan, en 3D avec le chemin, ou en visite guidée.
+- Fonctionnement local : un appareil (PC, tablette ou téléphone) est le serveur de la boutique et garde les données ; les autres caisses s'y relient par le Wi-Fi ou le partage de connexion d'un téléphone, sans Internet. Les données restent dans la boutique, jamais chez Eden Dev.
+- Sécurité : rôles (administrateur, gestionnaire, caissier), codes PIN, journal d'activité, sauvegarde automatique quotidienne, copies chiffrées par mot de passe, restauration.
+- Langues : français et anglais.
+- Prix (par mois, en FCFA) : STARTER 5 000 (1 poste), PRO 18 000 (3 postes, serveur, accès par Internet, écran client), BUSINESS 50 000 (10 postes). Téléchargement gratuit, 14 jours d'essai de la formule PRO, sans frais de mise en place.
+- Appareils : Windows 10 ou 11 (64 bits), Android 7 ou plus récent ; iPhone et iPad par Safari, reliés au serveur de la boutique.
+
+## Pages
+
+- [Accueil](https://gestimarket.shop/): présentation, captures, vidéo.
+- [Plan 2D et 3D](https://gestimarket.shop/plan-3d/): créer le plan, relier les produits, retrouver un produit, précision de la localisation.
+- [Tarifs](https://gestimarket.shop/tarifs/): formules, essai gratuit, paiement de l'abonnement.
+- [Fonctionnement](https://gestimarket.shop/fonctionnement/): appareils, réseau local, sans Internet, sécurité, sauvegardes.
+- [Questions fréquentes](https://gestimarket.shop/faq/)
+- [Télécharger](https://gestimarket.shop/telecharger/): installateur Windows et application Android, signés par Eden Dev.
+- [Petite boutique](https://gestimarket.shop/logiciel-caisse-boutique/)
+- [Supérette et supermarché](https://gestimarket.shop/logiciel-superette-supermarche/)
+- [Magasin spécialisé](https://gestimarket.shop/logiciel-magasin-specialise/)
+- [Dépôt et grossiste](https://gestimarket.shop/logiciel-gestion-depot/)
+
+## Contact
+
+- Éditeur : Eden Dev (Mali)
+- WhatsApp et téléphone : +223 97 12 62 02
+- E-mail : edendev.gestimarket@gmail.com
+- Manuel d'utilisation (PDF) : https://github.com/lasscientifique/gestimarket/releases/download/aide/GestiMarket_manuel_fr.pdf

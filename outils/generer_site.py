@@ -1,0 +1,928 @@
+#!/usr/bin/env python3
+"""Génère les pages du site gestimarket.shop, plus sitemap.xml, robots.txt et llms.txt.
+
+    python outils/generer_site.py
+
+Pages écrites ici : accueil, plan-3d, tarifs, fonctionnement, faq et les 4 pages par type de commerce.
+Écrites à la main (seul leur en-tête est remis à jour) : telecharger/. Non touchées : t/ et 404.html.
+
+Règle : n'annoncer que ce que GestiMarket fait vraiment (vérifié dans le code et le manuel). Pas de faux
+témoignages : la section « Ils utilisent GestiMarket » n'arrive qu'avec l'accord écrit de vraies boutiques.
+Images : uniquement de vraies captures de l'application (boutique de démonstration « Supérette Le Bon Prix »).
+"""
+import html
+import json
+import os
+import re
+from urllib.parse import quote
+
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://gestimarket.shop"
+DATE = "2026-12-05"  # dernière mise à jour du contenu (sitemap)
+WA_NUM = "22397126202"
+TEL = "+22397126202"
+TEL_LISIBLE = "+223 97 12 62 02"
+EMAIL = "edendev.gestimarket@gmail.com"
+INDEXNOW_KEY = "00dce46399701ce038f4389d8470038e"
+MANUEL = "https://github.com/lasscientifique/gestimarket/releases/download/aide/GestiMarket_manuel_fr.pdf"
+
+PRIX = [  # gm_plans (Supabase), FCFA par mois
+    ("STARTER", 5000, "1 poste (un PC ou un téléphone)"),
+    ("PRO", 18000, "3 postes, serveur de la boutique, accès par Internet, écran client"),
+    ("BUSINESS", 50000, "10 postes, toutes les fonctions"),
+]
+
+
+def wa(texte):
+    return f"https://wa.me/{WA_NUM}?text={quote(texte)}"
+
+
+WA_DEMO = wa("Bonjour Eden Dev, je voudrais une démonstration de GestiMarket pour ma boutique.")
+
+
+def fcfa(n):
+    return f"{n:,}".replace(",", " ") + " FCFA"
+
+
+# ───────────────────────────── icônes (traits, comme le reste du site) ─────────────────────────────
+I = {
+    "scan": '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/>',
+    "box": '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
+    "card": '<rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>',
+    "users": '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    "wifi": '<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>',
+    "map": '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>',
+    "chart": '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+    "shield": '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    "search": '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+    "devices": '<rect x="2" y="4" width="14" height="10" rx="2"/><line x1="6" y1="18" x2="12" y2="18"/><rect x="17" y="8" width="5" height="12" rx="1"/>',
+    "store": '<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/>',
+    "cart": '<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>',
+    "tag": '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',
+    "truck": '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+    "download": '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    "chat": '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+    "phone": '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    "save": '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+}
+
+
+def ico(nom):
+    return (f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[nom]}</svg>')
+
+
+def carte(icone, titre, texte, lien=None):
+    tete = f'<h3><span class="ico">{ico(icone)}</span>{titre}</h3>'
+    if lien:
+        return f'<a class="card" href="{lien}">{tete}<p>{texte}</p><span class="more">En savoir plus →</span></a>'
+    return f'<div class="card">{tete}<p>{texte}</p></div>'
+
+
+def coches(items):
+    return '<ul class="checks">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+
+
+def capture(src, alt, legende=None, largeur=None, hauteur=None, charge="lazy"):
+    dim = f' width="{largeur}" height="{hauteur}"' if largeur else ""
+    leg = f"<figcaption>{legende}</figcaption>" if legende else ""
+    return (f'<figure><div class="shot"><img src="/assets/img/{src}" alt="{html.escape(alt)}"{dim} '
+            f'loading="{charge}" decoding="async"></div>{leg}</figure>')
+
+
+BOUTONS_DEMO = f"""<div class="btns">
+        <a class="btn btn-primary" href="{WA_DEMO}" rel="noopener">{ico("chat")}Demander une démonstration</a>
+        <a class="btn btn-light" href="tel:{TEL}">{ico("phone")}Appeler {TEL_LISIBLE}</a>
+      </div>"""
+
+
+def bandeau_demo(titre="Voir GestiMarket dans votre boutique",
+                 texte="Eden Dev vous montre GestiMarket avec vos produits, sur votre PC ou votre téléphone. Écrivez-nous sur WhatsApp."):
+    return f"""<section class="block"><div class="wrap"><div class="cta-band">
+    <div><h2>{titre}</h2><p>{texte}</p></div>
+    <div class="btns">
+      <a class="btn btn-primary" href="{WA_DEMO}" rel="noopener">{ico("chat")}Demander une démonstration</a>
+      <a class="btn btn-outline" href="/telecharger/">{ico("download")}Télécharger</a>
+    </div></div></div></section>"""
+
+
+# ───────────────────────────── données structurées (JSON-LD) ─────────────────────────────
+ORG = {
+    "@type": "Organization",
+    "@id": f"{SITE}/#eden-dev",
+    "name": "Eden Dev",
+    "url": f"{SITE}/",
+    "logo": f"{SITE}/assets/icon-512.png",
+    "email": EMAIL,
+    "telephone": TEL,
+    "address": {"@type": "PostalAddress", "addressCountry": "ML"},
+    "contactPoint": [{
+        "@type": "ContactPoint", "contactType": "customer support", "telephone": TEL, "email": EMAIL,
+        "availableLanguage": ["French", "English"],
+    }],
+    "sameAs": ["https://github.com/lasscientifique/gestimarket"],
+}
+WEBSITE = {
+    "@type": "WebSite", "@id": f"{SITE}/#site", "url": f"{SITE}/", "name": "GestiMarket",
+    "inLanguage": "fr", "publisher": {"@id": ORG["@id"]},
+}
+APP = {
+    "@type": "SoftwareApplication",
+    "@id": f"{SITE}/#gestimarket",
+    "name": "GestiMarket",
+    "alternateName": "GestiMarket par Eden Dev",
+    "description": ("Logiciel de caisse, de gestion de stock et de plan 2D/3D du magasin pour boutiques, "
+                    "supérettes, supermarchés, grossistes et magasins spécialisés. Fonctionne sans Internet, "
+                    "avec plusieurs caisses sur le Wi-Fi de la boutique."),
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Logiciel de caisse (point de vente) et gestion de stock",
+    "operatingSystem": "Windows 10, Windows 11, Android 7 ou plus récent",
+    "inLanguage": ["fr", "en"],
+    "url": f"{SITE}/",
+    "downloadUrl": f"{SITE}/telecharger/",
+    "image": f"{SITE}/assets/img/plan-3d-magasin.jpg",
+    "screenshot": [f"{SITE}/assets/img/{x}" for x in
+                   ("plan-3d-magasin.jpg", "localiser-produit.jpg", "caisse.jpg", "ecran-client.jpg")],
+    "featureList": [
+        "Caisse rapide avec douchette ou caméra du téléphone",
+        "Espèces, Orange Money, Wave, Moov, QR code PI-SPI",
+        "Gestion du stock, alertes de rupture et de péremption, inventaire",
+        "Plan 2D et 3D du magasin relié aux produits et au stock",
+        "Recherche d'un produit sur le plan : meuble, étage du meuble et case",
+        "Plusieurs caisses sur le Wi-Fi de la boutique, sans Internet",
+        "Comptes clients, crédit plafonné, fidélité",
+        "Rôles, codes PIN, journal d'activité, sauvegardes chiffrées",
+    ],
+    "author": {"@id": ORG["@id"]},
+    "publisher": {"@id": ORG["@id"]},
+    "offers": [{
+        "@type": "Offer", "name": f"Formule {nom}", "price": str(prix), "priceCurrency": "XOF",
+        "description": f"{desc}, par mois", "url": f"{SITE}/tarifs/",
+        "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(prix), "priceCurrency": "XOF",
+                               "unitText": "MONTH"},
+    } for nom, prix, desc in PRIX],
+}
+VIDEO = {
+    "@type": "VideoObject",
+    "name": "Présentation de GestiMarket",
+    "description": "La caisse, l'écran client, le plan 3D et la recherche d'un produit dans GestiMarket, en moins de 2 minutes.",
+    "thumbnailUrl": f"{SITE}/video/presentation.jpg",
+    "contentUrl": f"{SITE}/video/GestiMarket_presentation.mp4",
+    "uploadDate": "2026-12-05T20:38:50Z",
+    "duration": "PT1M46S",
+    "inLanguage": "fr",
+    "publisher": {"@id": ORG["@id"]},
+}
+
+
+def fil_ld(fil):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": nom, "item": SITE + chemin}
+        for i, (nom, chemin) in enumerate(fil)]}
+
+
+# ───────────────────────────── gabarit ─────────────────────────────
+MENU = [("/plan-3d/", "Plan 3D"), ("/tarifs/", "Tarifs"), ("/fonctionnement/", "Fonctionnement"), ("/faq/", "FAQ")]
+SEGMENTS = [
+    ("/logiciel-caisse-boutique/", "Petite boutique", "store"),
+    ("/logiciel-superette-supermarche/", "Supérette et supermarché", "cart"),
+    ("/logiciel-magasin-specialise/", "Magasin spécialisé", "tag"),
+    ("/logiciel-gestion-depot/", "Dépôt et grossiste", "truck"),
+]
+
+
+def entete(actif):
+    courant = ' aria-current="page"'
+    liens = "".join(f'<a href="{c}"{courant if c == actif else ""}>{n}</a>' for c, n in MENU)
+    return f"""<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="40" height="40"><div><strong>GestiMarket</strong><span>par Eden Dev</span></div></a>
+    <nav aria-label="Menu principal">
+      {liens}
+      <a class="cta" href="/telecharger/">Télécharger</a>
+    </nav>
+  </div>
+</header>"""
+
+
+PIED = f"""<footer id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <strong style="color:var(--ink)">Eden Dev</strong><br>
+        WhatsApp et téléphone : <a href="https://wa.me/{WA_NUM}" rel="noopener">{TEL_LISIBLE}</a><br>
+        E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a><br>
+        <a href="{WA_DEMO}" rel="noopener">Demander une démonstration</a>
+      </div>
+      <div>
+        <strong style="color:var(--ink)">GestiMarket</strong><br>
+        <a href="/plan-3d/">Plan 2D et 3D</a><br>
+        <a href="/tarifs/">Tarifs</a><br>
+        <a href="/fonctionnement/">Fonctionnement, sécurité, sauvegardes</a><br>
+        <a href="/faq/">Questions fréquentes</a><br>
+        <a href="/telecharger/">Télécharger</a><br>
+        <a href="{MANUEL}" rel="noopener">Manuel d'utilisation (PDF)</a>
+      </div>
+      <div>
+        <strong style="color:var(--ink)">Pour votre commerce</strong><br>
+        {"<br>".join(f'<a href="{c}">{n}</a>' for c, n, _ in SEGMENTS)}
+      </div>
+    </div>
+    <p class="legal">GestiMarket est un logiciel d'Eden Dev (Mali). Les captures viennent de la vraie application, avec une boutique de démonstration.</p>
+  </div>
+</footer>"""
+
+
+PAGES = []  # (chemin, priorité) pour le sitemap
+
+
+def ecrire(chemin, titre, description, corps, *, partage="partage-accueil.jpg", ld=(), fil=None,
+           priorite="0.8", titre_og=None):
+    url = SITE + chemin
+    graph = [ORG, WEBSITE, *ld]
+    if fil:
+        graph.append(fil_ld(fil))
+    donnees = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+    donnees = donnees.replace("</", "<\\/")
+    miettes = ""
+    if fil and len(fil) > 1:
+        morceaux = [f'<a href="{c}">{html.escape(n)}</a>' for n, c in fil[:-1]] + [html.escape(fil[-1][0])]
+        miettes = f'<nav class="crumbs wrap" aria-label="Fil d\'Ariane">{" › ".join(morceaux)}</nav>'
+    page = f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(titre)}</title>
+<meta name="description" content="{html.escape(description)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GestiMarket">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="{html.escape(titre_og or titre)}">
+<meta property="og:description" content="{html.escape(description)}">
+<meta property="og:image" content="{SITE}/assets/img/{partage}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="{url}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6b3f">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{donnees}
+</script>
+</head>
+<body>
+{entete(chemin)}
+{miettes}
+<main>
+{corps}
+</main>
+{PIED}
+</body>
+</html>
+"""
+    dossier = os.path.join(RACINE, chemin.strip("/"))
+    os.makedirs(dossier, exist_ok=True)
+    with open(os.path.join(dossier, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(page)
+    PAGES.append((chemin, priorite))
+
+
+ACCUEIL = ("Accueil", "/")
+
+# ───────────────────────────── accueil ─────────────────────────────
+ecrire("/", "GestiMarket : logiciel de caisse, de stock et plan 3D du magasin · Eden Dev",
+       "GestiMarket, le logiciel de caisse et de gestion de stock d'Eden Dev, avec le plan 2D/3D de votre magasin. "
+       "Boutiques, supérettes, supermarchés, grossistes. PC Windows et Android, même sans Internet.",
+       titre_og="GestiMarket : votre boutique. En 3D. Sous contrôle.",
+       priorite="1.0", ld=[APP, VIDEO], corps=f"""
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Votre boutique. En 3D. Sous contrôle.</h1>
+      <p class="lead">GestiMarket est le logiciel de caisse, de stock et de plan 3D du magasin. Vendez vite, suivez votre stock et retrouvez chaque produit dans vos rayons, sur PC Windows, téléphones et tablettes Android, même sans Internet.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="{WA_DEMO}" rel="noopener">{ico("chat")}Demander une démonstration</a>
+        <a class="btn btn-outline" href="#fonctions">Découvrir les fonctionnalités</a>
+      </div>
+      <p class="alt"><a href="/telecharger/">Télécharger GestiMarket</a> · 14 jours d'essai gratuit</p>
+      <p class="note">Windows 10 ou 11 · Android 7 et plus récent · Français et anglais</p>
+    </div>
+    {capture("plan-3d-magasin.jpg", "Plan 3D d'une supérette dans GestiMarket : rayons, frigos, rack de réserve et caisse", "Vraie capture de GestiMarket : le plan 3D d'une supérette de démonstration.", 945, 865, "eager")}
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Plus qu'une caisse : votre magasin, ses produits et ses rayons au même endroit</h2>
+    <p class="sub">Les ventes, le stock, l'équipe et l'espace de la boutique, dans un seul logiciel.</p>
+    <div class="grid">
+      {carte("map", "Le plan 2D et 3D", "Dessinez la boutique ou partez du plan du bâtiment. Chaque meuble connaît ses produits, leur stock et leurs ventes.", "/plan-3d/")}
+      {carte("search", "« Où est ce produit ? »", "Tapez un nom ou scannez un code : GestiMarket montre le meuble, l'étage du meuble et la case.", "/plan-3d/#retrouver")}
+      {carte("wifi", "Dans la boutique, sans Internet", "PC, téléphones et tablettes travaillent ensemble sur le Wi-Fi de la boutique. Vos données restent chez vous.", "/fonctionnement/")}
+      {carte("devices", "PC, téléphone, tablette, TV", "La caisse sur le PC ou le téléphone, l'écran client sur une TV Android, le propriétaire sur son téléphone.", "/fonctionnement/#appareils")}
+    </div>
+  </div>
+</section>
+
+<section class="block band">
+  <div class="wrap split">
+    <div>
+      <h2>Retrouvez un produit en une seconde</h2>
+      <p class="sub">Un nouvel employé, un client pressé, un produit rangé en réserve : la recherche le montre sur le plan.</p>
+      {coches(["<strong>Dessus</strong> : le meuble clignote sur le plan.",
+               "<strong>3D et chemin</strong> : la boutique en 3D, avec le chemin depuis l'entrée.",
+               "<strong>Visite</strong> : la caméra marche jusqu'au meuble, puis montre l'étage et la case.",
+               "Par le nom, la marque ou le code-barres, au clavier (Ctrl + K) ou à la caméra."])}
+      <a class="btn btn-green" href="/plan-3d/">Voir le plan 2D et 3D</a>
+    </div>
+    {capture("localiser-produit.jpg", "Recherche « Riz » dans GestiMarket : le rack de réserve est surligné en 3D, avec l'étage E3 et la case C1", "Recherche « Riz » : rack de réserve RK1, étage E3, case C1.", 1400, 912)}
+  </div>
+</section>
+
+<section class="block" id="fonctions">
+  <div class="wrap">
+    <h2>Toutes les fonctions pour tenir la boutique</h2>
+    <p class="sub">Pour boutiques de quartier, supérettes, supermarchés, grossistes, pharmacies, quincailleries et 22 types de commerce.</p>
+    <div class="grid">
+      {carte("scan", "Caisse rapide", "Scannez à la douchette ou à la caméra du téléphone : le total se calcule tout seul. Ticket, écran client, tickets en attente.")}
+      {carte("box", "Stock toujours juste", "Chaque vente décompte le stock. Alertes de stock bas et de péremption, vente au carton ou à l'unité, import depuis Excel.")}
+      {carte("card", "Espèces et mobile money", "Espèces avec monnaie rendue, Orange Money, Wave, Moov, QR code PI-SPI, ou plusieurs moyens pour une même vente.")}
+      {carte("users", "Clients, crédit et fidélité", "Compte client avec avance ou dette plafonnée, carte de fidélité et bonus, prix de gros pour les grossistes.")}
+      {carte("wifi", "Plusieurs caisses, sans Internet", "PC, tablettes et téléphones travaillent ensemble sur le Wi-Fi de la boutique. Les ventes continuent quand Internet est coupé.")}
+      {carte("map", "Votre boutique en 2D et en 3D", "Dessinez vos rayons, retrouvez un produit en une seconde, voyez le stock et les ventes de chaque meuble.")}
+      {carte("chart", "Comptes clairs", "Chiffre d'affaires, marges, créances, rapports X et Z : vous savez à tout moment où en est la boutique.")}
+      {carte("shield", "Sûr", "Chaque employé a son identifiant et son PIN, remises et retours validés par un responsable, sauvegardes protégées.")}
+    </div>
+  </div>
+</section>
+
+<section class="block band">
+  <div class="wrap">
+    <h2>GestiMarket en images</h2>
+    <p class="sub">De vraies captures de l'application, avec une boutique de démonstration.</p>
+    <div class="gallery">
+      <figure><img src="/assets/img/caisse.jpg" alt="Écran de caisse de GestiMarket : vignettes des produits, ticket et bouton Encaisser" width="1400" height="788" loading="lazy" decoding="async"><figcaption>La caisse : vignettes, ticket en cours, encaissement.</figcaption></figure>
+      <figure><img src="/assets/img/ecran-client.jpg" alt="Écran client de GestiMarket : articles scannés et total à payer" width="1400" height="788" loading="lazy" decoding="async"><figcaption>L'écran client, sur une TV Android ou un second écran.</figcaption></figure>
+      <figure><img src="/assets/img/produits-emplacements.jpg" alt="Liste des produits avec leur emplacement dans la boutique, leur marge et leur stock" width="1400" height="995" loading="lazy" decoding="async"><figcaption>Les produits, avec leur emplacement, leur marge et leur stock.</figcaption></figure>
+    </div>
+    <div class="phones" style="margin-top:16px">
+      <figure><img src="/assets/img/telephone-tableau.jpg" alt="Tableau de bord sur téléphone Android : chiffre d'affaires et ventes du jour" width="540" height="1169" loading="lazy" decoding="async"><figcaption>Tableau de bord</figcaption></figure>
+      <figure><img src="/assets/img/telephone-stock.jpg" alt="Stock et inventaire sur téléphone Android : valeur du stock et alertes" width="540" height="1169" loading="lazy" decoding="async"><figcaption>Stock et alertes</figcaption></figure>
+      <figure><img src="/assets/img/telephone-reseau.jpg" alt="Téléphone relié au serveur de la boutique par le réseau local" width="540" height="1169" loading="lazy" decoding="async"><figcaption>Relié au serveur, en Wi-Fi</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Pour votre commerce</h2>
+    <p class="sub">GestiMarket s'adapte à la taille et au métier de la boutique.</p>
+    <div class="grid">
+      {carte("store", "Petite boutique", "Une caisse simple sur un téléphone ou un PC, le suivi des ventes, des sorties de caisse et du stock.", SEGMENTS[0][0])}
+      {carte("cart", "Supérette et supermarché", "Plusieurs caisses, l'écran client, les rayons sur le plan, la localisation des produits et l'inventaire.", SEGMENTS[1][0])}
+      {carte("tag", "Magasin spécialisé", "Recherche rapide, références, couleurs et tailles, emplacements en rayon et en réserve.", SEGMENTS[2][0])}
+      {carte("truck", "Dépôt et grossiste", "Racks et palettes sur le plan, réceptions fournisseurs, inventaire et prix de gros.", SEGMENTS[3][0])}
+    </div>
+  </div>
+</section>
+
+<section class="block band" id="video">
+  <div class="wrap split">
+    <div>
+      <h2>La présentation en vidéo</h2>
+      <p class="sub">La caisse, l'écran client, le plan 3D et la recherche d'un produit, en moins de 2 minutes.</p>
+      <p><a class="btn btn-light" href="/tarifs/">Voir les tarifs</a></p>
+    </div>
+    <div class="video">
+      <video src="/video/GestiMarket_presentation.mp4" poster="/video/presentation.jpg" controls preload="none" playsinline></video>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Simple à payer, simple à essayer</h2>
+    <div class="prices">
+      {"".join(f'<div class="price{" best" if nom == "PRO" else ""}"><h3>{nom}</h3><div class="amount">{fcfa(prix)} <small>/ mois</small></div><p class="muted" style="margin:0">{desc}.</p></div>' for nom, prix, desc in PRIX)}
+    </div>
+    <p style="margin-top:16px">Téléchargement gratuit, <strong>14 jours d'essai</strong> de la formule PRO, sans frais de mise en place. <a href="/tarifs/">Tous les détails des formules</a>.</p>
+  </div>
+</section>
+
+<section class="block band">
+  <div class="wrap">
+    <h2>Installer GestiMarket</h2>
+    <p class="sub">Le logiciel et l'application viennent d'Eden Dev, signés par Eden Dev.</p>
+    <div class="dl">
+      {carte("devices", "PC Windows", "Le poste principal de la boutique. Windows 10 ou 11 (64 bits), sans droits d'administrateur, ou en version portable.")}
+      {carte("phone", "Téléphones, tablettes et TV Android", "Caisse mobile, serveur de la boutique sans PC, ou écran client sur la TV. Android 7 et plus récent.")}
+    </div>
+    <p style="margin-top:18px"><a class="btn btn-green" href="/telecharger/">Voir les téléchargements</a></p>
+  </div>
+</section>
+<!-- « Ils utilisent GestiMarket » : à ajouter seulement avec l'accord écrit de vraies boutiques pilotes (nom, photo, citation). -->
+{bandeau_demo()}""")
+
+# ───────────────────────────── plan 2D / 3D ─────────────────────────────
+ecrire("/plan-3d/", "Plan 2D et 3D du magasin et localisation des produits · GestiMarket",
+       "Dessinez votre boutique en 2D et en 3D, reliez chaque produit à son meuble, son étage et sa case, "
+       "et retrouvez-le en une seconde. Stock et ventes affichés sur le plan. GestiMarket par Eden Dev.",
+       partage="partage-plan-3d.jpg", fil=[ACCUEIL, ("Plan 2D et 3D", "/plan-3d/")], ld=[APP], corps=f"""
+<div class="wrap page-head">
+  <h1>Le plan 2D et 3D de votre boutique</h1>
+  <p>Dans GestiMarket, le plan n'est pas un simple dessin : chaque meuble connaît ses produits, leur stock et leurs ventes.</p>
+</div>
+
+<section class="block">
+  <div class="wrap split">
+    <div>
+      <h2>1. Créer le plan, de trois façons</h2>
+      {coches(["<strong>Dessiner librement</strong> : posez les meubles à leurs dimensions, sur un ou plusieurs niveaux (rez-de-chaussée, étage, réserve).",
+               "<strong>Partir du plan du bâtiment</strong> : mettez la photo ou le PDF du plan en fond, puis placez les meubles par-dessus.",
+               "<strong>Générer un plan</strong> : indiquez les dimensions de la salle, la hauteur sous plafond et le côté de l'entrée. GestiMarket propose une disposition complète (rayons, caisse, réserve si vous voulez), avec un aperçu avant de valider."])}
+      <p class="muted">Pendant la modification du plan, chaque geste peut être annulé ou rétabli.</p>
+    </div>
+    {capture("plan-3d-magasin.jpg", "Plan 3D d'une supérette dans GestiMarket", "Une supérette de démonstration en 3D.", 945, 865)}
+  </div>
+</section>
+
+<section class="block band">
+  <div class="wrap">
+    <h2>2. Les meubles de votre boutique</h2>
+    <p class="sub">Gondoles, étagères, frigos, congélateurs, vitrines, présentoirs, portants, bacs vrac, racks et palettes de réserve, caisses, comptoirs, murs, portes et escaliers. Il vous manque un meuble ? Créez le vôtre (ex. « Étagère à épices ») avec ses dimensions, ses étages et ses cases.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap split rev">
+    <div>
+      <h2>3. Relier les produits à leur place</h2>
+      {coches(["Chaque produit est rangé dans un meuble, à un <strong>étage du meuble</strong> et dans une <strong>case</strong>.",
+               "Un produit peut avoir plusieurs places (rayon et réserve, par exemple), dont une principale.",
+               "La liste des produits montre l'emplacement de chacun, et les produits encore « non rangés ».",
+               "Le stock reste celui du produit : ranger ou déplacer un produit ne change pas les quantités."])}
+    </div>
+    {capture("produits-emplacements.jpg", "Liste des produits avec la colonne Emplacement (ex. FR4·É3) et le stock", "La colonne « Emplacement » de la liste des produits.", 1400, 995)}
+  </div>
+</section>
+
+<section class="block band" id="retrouver">
+  <div class="wrap split">
+    <div>
+      <h2>4. Retrouver un produit</h2>
+      <p>Ouvrez <strong>Localiser un produit</strong> (ou Ctrl + K), tapez le nom ou scannez le code-barres :</p>
+      {coches(["<strong>Dessus</strong> : le meuble clignote sur le plan vu de dessus.",
+               "<strong>3D et chemin</strong> : la boutique en 3D, avec le chemin depuis l'entrée.",
+               "<strong>Visite</strong> : la caméra part de l'entrée, à hauteur d'homme, et marche toute seule jusqu'au meuble, puis montre l'étage et la case. Pause, vitesse ×2, plein écran sur téléphone."])}
+    </div>
+    {capture("localiser-produit.jpg", "Recherche « Riz » : le rack de réserve RK1 surligné en 3D, étage E3, case C1", "Recherche « Riz » : rack RK1, étage E3, case C1.", 1400, 912)}
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap prose">
+    <h2>5. Le stock et les ventes sur le plan</h2>
+    <p>Le plan peut se colorer selon <strong>l'état du stock</strong> (rupture, stock bas, bientôt périmé) ou selon <strong>les ventes</strong> de chaque meuble : vous voyez d'un coup d'œil les rayons à remplir et ceux qui vendent le plus.</p>
+
+    <h2 id="precision">6. La précision de la localisation</h2>
+    <p>GestiMarket indique où se trouve un produit à quatre niveaux. Il ne donne pas de position au centimètre.</p>
+    <div class="tablewrap"><table class="t">
+      <tr><th>Niveau</th><th>Exemple</th></tr>
+      <tr><td>Niveau du bâtiment</td><td>Rez-de-chaussée, étage, réserve</td></tr>
+      <tr><td>Meuble, avec son code</td><td>Rack de réserve RK1, frigo FR4, gondole GO2</td></tr>
+      <tr><td>Étage du meuble</td><td>E1 (en bas), E2, E3…</td></tr>
+      <tr><td>Case de l'étage</td><td>C1, C2, C3…</td></tr>
+    </table></div>
+
+    <h2 id="securite-plan">7. Changer le plan ne fait rien perdre</h2>
+    {coches(["Déplacer un meuble ne change ni le stock, ni les ventes, ni l'historique.",
+             "Supprimer un meuble qui contient des produits demande le code PIN d'un responsable. Les produits passent à une autre de leurs places, ou deviennent « non rangés » : leur stock et leurs ventes restent.",
+             "Chaque modification est notée dans le journal d'activité (qui, quoi, quand)."])}
+
+    <h2>8. Sur les ordinateurs et téléphones modestes</h2>
+    <p>La 3D a deux qualités : <strong>Simple</strong> (légère, choisie d'office sur téléphone) et <strong>Réaliste</strong>. La caisse et le stock n'ont pas besoin de la 3D : le plan est un plus, jamais une obligation.</p>
+  </div>
+</section>
+{bandeau_demo("Voir le plan 3D avec vos rayons", "Eden Dev dessine avec vous le plan de votre boutique pendant la démonstration.")}""")
+
+# ───────────────────────────── tarifs ─────────────────────────────
+cartes_prix = []
+for nom, prix, items, best in [
+    ("STARTER", 5000, ["1 poste : un PC ou un téléphone", "Caisse, stock, clients, rapports", "Plan 2D et 3D, recherche des produits", "Sans Internet"], False),
+    ("PRO", 18000, ["3 postes : PC, téléphones, tablettes", "Serveur de la boutique (PC ou téléphone), réseau local", "Écran client sur TV Android", "Adresse Internet de la boutique et espace propriétaire", "Votre logo, client fidèle (étoiles et bonus)"], True),
+    ("BUSINESS", 50000, ["10 postes", "Toutes les fonctions de PRO", "Pour les grandes surfaces et les boutiques à plusieurs caisses"], False),
+]:
+    cartes_prix.append(
+        f'<div class="price{" best" if best else ""}">' + ('<span class="tag">Pour plusieurs appareils</span>' if best else "")
+        + f'<h3>{nom}</h3><div class="amount">{fcfa(prix)} <small>/ mois</small></div>'
+        + "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>")
+
+ecrire("/tarifs/", "Tarifs GestiMarket : STARTER 5 000, PRO 18 000, BUSINESS 50 000 FCFA par mois",
+       "Prix de GestiMarket, logiciel de caisse et de stock : STARTER 5 000 FCFA, PRO 18 000 FCFA, BUSINESS 50 000 FCFA "
+       "par mois. 14 jours d'essai gratuit, téléchargement gratuit, sans frais de mise en place.",
+       partage="partage-tarifs.jpg", fil=[ACCUEIL, ("Tarifs", "/tarifs/")], ld=[APP], corps=f"""
+<div class="wrap page-head">
+  <h1>Tarifs</h1>
+  <p>Prix par mois, en francs CFA. Le téléchargement est gratuit et chaque nouvelle installation commence par 14 jours d'essai de la formule PRO.</p>
+</div>
+<section class="block">
+  <div class="wrap">
+    <div class="prices">{"".join(cartes_prix)}</div>
+
+    <div class="prose">
+    <h2>Bon à savoir</h2>
+    {coches(["<strong>Essai gratuit de 14 jours</strong> (formule PRO, 3 postes), même sans Internet et sans créer de compte.",
+             "<strong>Aucuns frais de mise en place</strong> : vous installez GestiMarket vous-même, et Eden Dev vous aide sur WhatsApp.",
+             "<strong>Un poste = un appareil connecté</strong> (PC, téléphone ou tablette). Un appareil éteint libère sa place au bout de 3 minutes.",
+             "<strong>Fin d'abonnement</strong> : rappels 7, 3 et 1 jours avant. Ensuite GestiMarket passe en lecture seule : vos données restent consultables, rien n'est perdu, les ventes reprennent dès le paiement.",
+             "<strong>Formule FREE</strong> : consultation seulement, sans vente ni modification (par exemple à la fin d'un abonnement)."])}
+
+    <h2>Payer l'abonnement</h2>
+    <p>Directement dans GestiMarket (Abonnement et licence) :</p>
+    {coches(["<strong>Carte de bon</strong> achetée chez un revendeur : l'abonnement est activé tout de suite.",
+             "<strong>Orange Money</strong> : au code marchand ou par QR code.",
+             "<strong>PI-SPI (BCEAO)</strong> : depuis l'application de n'importe quelle banque ou portefeuille de l'UEMOA."])}
+    <p class="muted">La licence est ensuite vérifiée sur le poste, sans Internet.</p>
+
+    <h2>Quelle formule choisir ?</h2>
+    <div class="tablewrap"><table class="t">
+      <tr><th>Votre boutique</th><th>Formule</th></tr>
+      <tr><td>Un seul appareil (un PC ou un téléphone)</td><td>STARTER</td></tr>
+      <tr><td>Une caisse et un écran client, ou 2 à 3 appareils</td><td>PRO</td></tr>
+      <tr><td>Le propriétaire veut suivre la boutique de loin</td><td>PRO</td></tr>
+      <tr><td>Plus de 3 caisses ou postes</td><td>BUSINESS</td></tr>
+    </table></div>
+    </div>
+  </div>
+</section>
+{bandeau_demo("Une question sur les formules ?", "Écrivez à Eden Dev sur WhatsApp : nous vous conseillons la formule adaptée à votre boutique.")}""")
+
+# ───────────────────────────── fonctionnement ─────────────────────────────
+SCHEMA = """<svg viewBox="0 0 760 380" role="img" aria-labelledby="schema-titre">
+  <title id="schema-titre">Réseau local de la boutique : le serveur garde les données, les autres appareils s'y relient par le Wi-Fi ; Internet est facultatif.</title>
+  <g stroke="#0f6b3f" stroke-width="3" fill="none">
+    <line x1="380" y1="205" x2="150" y2="90"/><line x1="380" y1="205" x2="150" y2="320"/>
+    <line x1="380" y1="205" x2="610" y2="90"/><line x1="380" y1="205" x2="610" y2="320"/>
+  </g>
+  <line x1="380" y1="165" x2="380" y2="86" stroke="#c76f00" stroke-width="3" stroke-dasharray="8 7"/>
+  <g font-family="Segoe UI, Roboto, Arial, sans-serif" text-anchor="middle">
+    <rect x="270" y="6" width="220" height="80" rx="16" fill="#fff3e0" stroke="#c76f00" stroke-width="2"/>
+    <text x="380" y="32" font-size="15" font-weight="700" fill="#6f4500">Internet (facultatif)</text>
+    <text x="380" y="53" font-size="12.5" fill="#6f4500">compte, abonnement,</text>
+    <text x="380" y="71" font-size="12.5" fill="#6f4500">accès à distance, mises à jour</text>
+    <rect x="270" y="165" width="220" height="84" rx="16" fill="#0f6b3f"/>
+    <text x="380" y="195" font-size="16" font-weight="700" fill="#fff">Serveur de la boutique</text>
+    <text x="380" y="216" font-size="13" fill="#e8f4ec">PC, tablette ou téléphone</text>
+    <text x="380" y="235" font-size="13" fill="#e8f4ec">garde les données</text>
+    <rect x="270" y="262" width="220" height="30" rx="15" fill="#e8f4ec"/>
+    <text x="380" y="282" font-size="12.5" fill="#0a4a2c">Wi-Fi ou partage de connexion</text>
+    <g fill="#fff" stroke="#dde6e0" stroke-width="2">
+      <rect x="40" y="58" width="220" height="64" rx="14"/><rect x="40" y="288" width="220" height="64" rx="14"/>
+      <rect x="500" y="58" width="220" height="64" rx="14" transform="translate(0 0)"/><rect x="500" y="288" width="220" height="64" rx="14"/>
+    </g>
+    <text x="150" y="85" font-size="15" font-weight="700" fill="#1b2a22">Caisse 2</text>
+    <text x="150" y="106" font-size="13" fill="#5d6b63">PC Windows</text>
+    <text x="150" y="315" font-size="15" font-weight="700" fill="#1b2a22">Caisse mobile</text>
+    <text x="150" y="336" font-size="13" fill="#5d6b63">téléphone ou tablette Android</text>
+    <text x="610" y="85" font-size="15" font-weight="700" fill="#1b2a22">Écran client</text>
+    <text x="610" y="106" font-size="13" fill="#5d6b63">TV Android</text>
+    <text x="610" y="315" font-size="15" font-weight="700" fill="#1b2a22">iPhone, iPad</text>
+    <text x="610" y="336" font-size="13" fill="#5d6b63">par Safari</text>
+  </g>
+</svg>"""
+
+ecrire("/fonctionnement/", "Comment fonctionne GestiMarket : sans Internet, réseau local, sécurité, sauvegardes",
+       "Appareils compatibles, boutique avec ou sans PC, plusieurs caisses sur le Wi-Fi sans Internet, ce qui marche "
+       "hors ligne, rôles et codes PIN, sauvegardes chiffrées et restauration. GestiMarket par Eden Dev.",
+       partage="partage-fonctionnement.jpg", fil=[ACCUEIL, ("Fonctionnement", "/fonctionnement/")], corps=f"""
+<div class="wrap page-head">
+  <h1>Comment fonctionne GestiMarket</h1>
+  <p>Les appareils, le réseau de la boutique, ce qui marche sans Internet, la sécurité et les sauvegardes.</p>
+</div>
+
+<section class="block" id="appareils">
+  <div class="wrap prose">
+    <h2>Appareils compatibles</h2>
+    <div class="tablewrap"><table class="t">
+      <tr><th>Appareil</th><th>Version</th><th>Rôle possible</th></tr>
+      <tr><td>PC Windows</td><td>Windows 10 ou 11, 64 bits. Installation sans droits d'administrateur, ou version portable (clé USB).</td><td>Poste unique, serveur de la boutique, caisse</td></tr>
+      <tr><td>Téléphone ou tablette Android</td><td>Android 7 et plus récent</td><td>Boutique sur le téléphone, serveur de la boutique, caisse, espace propriétaire</td></tr>
+      <tr><td>TV Android</td><td>La même application</td><td>Écran client de la caisse</td></tr>
+      <tr><td>iPhone, iPad</td><td>Safari (pas d'application iPhone pour l'instant)</td><td>Caisse ou consultation, relié au serveur de la boutique</td></tr>
+    </table></div>
+    <h3>Matériel de caisse</h3>
+    {coches(["<strong>Lecteur de codes-barres</strong> (douchette) ou caméra du téléphone.",
+             "<strong>Imprimante de tickets</strong> sur le PC : ticket imprimé tout seul après la vente si vous le voulez.",
+             "<strong>Tiroir-caisse</strong> branché sur l'imprimante : il s'ouvre quand des espèces sont encaissées (au choix).",
+             "<strong>TV Android</strong> comme écran client : articles, total, QR code Orange Money et promotions."])}
+    <p class="muted">Vieux téléphone ou boîtier TV : mettez à jour « Android System WebView » et « Google Chrome » dans le Play Store.</p>
+  </div>
+</section>
+
+<section class="block band" id="installations">
+  <div class="wrap prose">
+    <h2>Avec ou sans ordinateur</h2>
+    <div class="tablewrap"><table class="t">
+      <tr><th>Situation</th><th>Serveur (garde les données)</th><th>Autres appareils</th><th>Internet</th></tr>
+      <tr><td>Un seul téléphone</td><td>Le téléphone</td><td>—</td><td>Non</td></tr>
+      <tr><td>Téléphone + TV (écran client)</td><td>Le téléphone, avec son partage de connexion</td><td>TV Android</td><td>Non</td></tr>
+      <tr><td>Téléphone + plusieurs caisses</td><td>Le téléphone</td><td>Téléphones, tablettes, TV, iPhone</td><td>Non</td></tr>
+      <tr><td>PC serveur dans la boutique</td><td>Le PC</td><td>PC, téléphones, tablettes, TV, iPhone, par le Wi-Fi</td><td>Non</td></tr>
+      <tr><td>Le propriétaire regarde de loin</td><td>PC avec son adresse Internet</td><td>Espace propriétaire, Safari</td><td>Oui</td></tr>
+    </table></div>
+    <p class="muted">Relier d'autres appareils demande la formule PRO (3 postes) ou BUSINESS (10 postes).</p>
+  </div>
+</section>
+
+<section class="block" id="reseau">
+  <div class="wrap">
+    <h2>Le réseau local de la boutique</h2>
+    <p class="sub">Un appareil est le <strong>serveur de la boutique</strong> : il garde les données. Les autres travaillent dessus, en direct, par le Wi-Fi de la boutique ou par le partage de connexion d'un téléphone (sans forfait Internet).</p>
+    <div class="diagram">{SCHEMA}</div>
+    <p class="muted" style="margin-top:12px">Un nouvel appareil trouve la boutique tout seul ; sinon, il scanne le QR code affiché sur le serveur.</p>
+  </div>
+</section>
+
+<section class="block band" id="hors-ligne">
+  <div class="wrap">
+    <h2>Sans Internet : ce qui marche, ce qui attend</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      <div class="card"><h3><span class="ico">{ico("wifi")}</span>Marche sans Internet</h3>
+        {coches(["Ventes, tickets, retours, sessions de caisse", "Stock, réceptions, inventaire, alertes", "Clients, crédit, fidélité", "Plan 2D et 3D, recherche des produits", "Rapports et tableau de bord", "Plusieurs caisses sur le Wi-Fi de la boutique", "Sauvegarde automatique chaque jour", "Vérification de la licence"])}</div>
+      <div class="card"><h3><span class="ico">{ico("chat")}</span>Demande Internet</h3>
+        {coches(["Créer le compte de la boutique (possible plus tard)", "Payer ou prolonger l'abonnement", "Suivre la boutique de loin (PRO et BUSINESS)", "Recevoir les mises à jour", "Envoyer une copie de sauvegarde vers Google Drive ou WhatsApp"])}</div>
+    </div>
+    <div class="prose" style="margin-top:18px">
+      <h3>Et quand le réseau revient ?</h3>
+      <p>Dans la boutique, il n'y a rien à « synchroniser » : tous les appareils travaillent sur la même base, celle du serveur, en temps réel. Il n'y a donc pas de conflit entre deux caisses. Si un appareil perd le Wi-Fi, il affiche « Serveur injoignable » et reprend dès que le Wi-Fi revient. Une vente déjà enregistrée n'est jamais comptée deux fois.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="securite">
+  <div class="wrap prose">
+    <h2>Sécurité</h2>
+    <div class="tablewrap"><table class="t">
+      <tr><th>Rôle</th><th>Peut</th></tr>
+      <tr><td>Administrateur</td><td>Tout : paramètres, personnel, rapports, abonnement</td></tr>
+      <tr><td>Gestionnaire</td><td>Produits, stock, achats, plan, clients, valider les remises et les retours</td></tr>
+      <tr><td>Caissier</td><td>Caisse, ses ventes, clients, retours (selon les réglages)</td></tr>
+    </table></div>
+    {coches(["Chaque employé a son identifiant et son <strong>code PIN</strong>.",
+             "Remises, annulations, retours et changements de paramètres sont confirmés par un code PIN.",
+             "Le <strong>journal d'activité</strong> note chaque action importante : qui, quoi, quand.",
+             "Un appareil qui se connecte depuis Internet doit d'abord être autorisé par l'administrateur.",
+             "Les mises à jour sont signées par Eden Dev et vérifiées avant d'être installées.",
+             "Les pannes du programme sont envoyées à Eden Dev sans aucune donnée commerciale (désactivable)."])}
+  </div>
+</section>
+
+<section class="block band" id="sauvegardes">
+  <div class="wrap prose">
+    <h2>Sauvegardes et restauration</h2>
+    {coches(["<strong>Copie automatique chaque jour</strong>, vérifiée avant d'être gardée. Vous choisissez combien de copies garder.",
+             "Sur PC, le dossier de votre choix : clé USB, disque externe, Google Drive ou OneDrive.",
+             "Sur téléphone, un rappel chaque semaine pour envoyer une copie ailleurs (WhatsApp, Google Drive, ordinateur).",
+             "Une alerte s'affiche si aucune sauvegarde n'a réussi depuis 48 heures.",
+             "<strong>Protection par mot de passe</strong> au choix : chaque copie est chiffrée, illisible sans ce mot de passe, même perdue avec une clé USB.",
+             "<strong>Restauration</strong> en quelques étapes, avec le code PIN de l'administrateur. Les données actuelles sont d'abord mises de côté. Elle sert aussi à changer de téléphone ou à passer du téléphone au PC."])}
+    <h2 id="donnees">Vos données restent chez vous</h2>
+    <p>Les ventes, produits, stocks et clients sont enregistrés dans la boutique (sur le PC ou le téléphone serveur), jamais chez Eden Dev. Seuls le compte de la boutique (e-mail, nom, pays, ville) et la licence passent par Internet.</p>
+  </div>
+</section>
+{bandeau_demo()}""")
+
+# ───────────────────────────── FAQ ─────────────────────────────
+FAQ = [
+    ("Qu'est-ce que GestiMarket ?",
+     "GestiMarket est le logiciel de caisse et de gestion de boutique d'Eden Dev : caisse, stock, clients, rapports et plan 2D/3D du magasin. Il marche sur PC Windows et sur téléphones, tablettes et TV Android."),
+    ("GestiMarket marche-t-il sans Internet ?",
+     "Oui. Les ventes, le stock, les clients, le plan et les rapports marchent sans Internet, et plusieurs appareils travaillent ensemble sur le Wi-Fi de la boutique ou le partage de connexion d'un téléphone. Internet sert seulement à créer le compte, payer l'abonnement, suivre la boutique de loin et recevoir les mises à jour."),
+    ("Faut-il un ordinateur ?",
+     "Non. Un téléphone ou une tablette Android peut garder toute la boutique, et relier d'autres caisses et une TV comme écran client (formule PRO pour relier plusieurs appareils)."),
+    ("Sur quels appareils marche GestiMarket ?",
+     "PC Windows 10 ou 11 (64 bits), téléphones et tablettes Android 7 ou plus récents, TV Android comme écran client. Les iPhone et iPad se relient au serveur de la boutique par Safari."),
+    ("Combien coûte GestiMarket ?",
+     "STARTER 5 000 FCFA par mois (1 poste), PRO 18 000 FCFA par mois (3 postes, serveur, accès par Internet, écran client), BUSINESS 50 000 FCFA par mois (10 postes). Le téléchargement est gratuit et il n'y a pas de frais de mise en place."),
+    ("Y a-t-il un essai gratuit ?",
+     "Oui : chaque nouvelle installation a 14 jours d'essai de la formule PRO (3 postes), même sans Internet et sans créer de compte."),
+    ("Comment payer l'abonnement ?",
+     "Dans GestiMarket : carte de bon achetée chez un revendeur, Orange Money (code marchand ou QR code), ou PI-SPI de la BCEAO depuis l'application de n'importe quelle banque ou portefeuille de l'UEMOA."),
+    ("Que se passe-t-il à la fin de l'abonnement ?",
+     "GestiMarket prévient 7, 3 et 1 jours avant. Ensuite il passe en lecture seule : les données restent consultables, les ventes sont bloquées jusqu'au paiement. Rien n'est perdu."),
+    ("Où sont enregistrées mes données ?",
+     "Dans la boutique, sur le PC ou le téléphone serveur, jamais chez Eden Dev. Seuls le compte de la boutique (e-mail, nom, pays, ville) et la licence passent par Internet."),
+    ("Comment sont faites les sauvegardes ?",
+     "Une copie automatique chaque jour, vérifiée, dans le dossier de votre choix (clé USB, disque externe, Google Drive). Elle peut être protégée par un mot de passe (copie chiffrée). Une alerte s'affiche si aucune sauvegarde n'a réussi depuis 48 heures."),
+    ("Comment retrouver un produit dans le magasin ?",
+     "Ouvrez « Localiser un produit » (ou Ctrl + K), tapez le nom ou scannez le code-barres : le meuble clignote sur le plan, la 3D montre le chemin depuis l'entrée, et la visite guidée marche jusqu'au meuble et montre l'étage et la case."),
+    ("Le plan 3D est-il obligatoire ?",
+     "Non. La caisse et le stock marchent sans plan. Vous ajoutez le plan quand vous voulez, en le dessinant, à partir du plan du bâtiment, ou avec le générateur de plan."),
+    ("Si je déplace ou supprime un rayon, est-ce que je perds le stock ?",
+     "Non. Déplacer un meuble ne change ni le stock ni les ventes. Supprimer un meuble qui contient des produits demande le code PIN d'un responsable : les produits passent à une autre de leurs places ou deviennent « non rangés », avec leur stock et leurs ventes."),
+    ("Peut-on avoir plusieurs caisses en même temps ?",
+     "Oui : 3 postes avec PRO, 10 avec BUSINESS. Tous les appareils travaillent sur la même base, celle du serveur de la boutique : pas de doublons, et une vente déjà enregistrée n'est jamais comptée deux fois."),
+    ("Quels moyens de paiement en caisse ?",
+     "Espèces avec monnaie rendue, Orange Money, Wave, Moov, QR code PI-SPI, carte, compte client, bonus de fidélité, ou plusieurs moyens pour une même vente."),
+    ("Quel matériel faut-il ?",
+     "Aucun matériel spécial n'est obligatoire : un téléphone suffit. Vous pouvez ajouter une douchette (lecteur de codes-barres), une imprimante de tickets sur le PC, un tiroir-caisse branché sur l'imprimante et une TV Android comme écran client."),
+    ("Comment contrôler le personnel ?",
+     "Chaque employé a son identifiant et son code PIN, avec un rôle (administrateur, gestionnaire, caissier). Les remises, annulations et retours sont confirmés par un code PIN, et le journal d'activité note qui a fait quoi et quand."),
+    ("Le propriétaire peut-il suivre la boutique à distance ?",
+     "Oui, avec PRO et BUSINESS : le serveur de la boutique a une adresse Internet sécurisée, et le propriétaire suit les ventes depuis l'application « Espace propriétaire ». Chaque appareil distant doit d'abord être autorisé."),
+    ("GestiMarket est-il en anglais ?",
+     "GestiMarket est en français et en anglais, au choix de chaque utilisateur."),
+    ("Comment demander une démonstration ?",
+     f"Écrivez à Eden Dev sur WhatsApp ou appelez le {TEL_LISIBLE}, ou envoyez un e-mail à {EMAIL}."),
+]
+ecrire("/faq/", "Questions fréquentes sur GestiMarket : prix, sans Internet, appareils, sauvegardes",
+       "Toutes les réponses sur GestiMarket : fonctionnement sans Internet, appareils compatibles, prix, essai gratuit, "
+       "paiement de l'abonnement, sauvegardes, plan 3D, plusieurs caisses, sécurité.",
+       partage="partage-faq.jpg", fil=[ACCUEIL, ("Questions fréquentes", "/faq/")],
+       ld=[{"@type": "FAQPage", "mainEntity": [
+           {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in FAQ]}],
+       corps=f"""
+<div class="wrap page-head">
+  <h1>Questions fréquentes</h1>
+  <p>Vous ne trouvez pas votre réponse ? <a href="{WA_DEMO}" rel="noopener">Écrivez-nous sur WhatsApp</a>.</p>
+</div>
+<section class="block">
+  <div class="wrap prose">
+    {"".join(f'<details class="q"{" open" if i < 3 else ""}><summary>{html.escape(q)}</summary><p>{html.escape(r)}</p></details>' for i, (q, r) in enumerate(FAQ))}
+  </div>
+</section>
+{bandeau_demo()}""")
+
+# ───────────────────────────── pages par type de commerce ─────────────────────────────
+def page_segment(chemin, titre_page, h1, intro, points, image, legende, alt, dims, formule, description, limite=None):
+    autres = "".join(carte(i, n, "Voir ce que GestiMarket apporte.", c) for c, n, i in SEGMENTS if c != chemin)
+    note = f'<p class="note-box">{limite}</p>' if limite else ""
+    nom_fil = next(n for c, n, _ in SEGMENTS if c == chemin)
+    ecrire(chemin, titre_page, description, fil=[ACCUEIL, (nom_fil, chemin)], ld=[APP], priorite="0.7", corps=f"""
+<div class="wrap page-head">
+  <h1>{h1}</h1>
+  <p>{intro}</p>
+</div>
+<section class="block">
+  <div class="wrap split">
+    <div>
+      <h2>Ce que GestiMarket vous apporte</h2>
+      {coches(points)}
+      {note}
+      <p style="margin-top:14px"><strong>Formule conseillée :</strong> {formule} · <a href="/tarifs/">voir les tarifs</a></p>
+    </div>
+    {capture(image, alt, legende, *dims)}
+  </div>
+</section>
+<section class="block band">
+  <div class="wrap">
+    <h2>Les autres commerces</h2>
+    <div class="grid">{autres}</div>
+  </div>
+</section>
+{bandeau_demo()}""")
+
+
+page_segment(
+    "/logiciel-caisse-boutique/",
+    "Logiciel de caisse pour petite boutique, sur téléphone ou PC · GestiMarket",
+    "GestiMarket pour la petite boutique de quartier",
+    "Une caisse simple sur votre téléphone ou votre PC, même sans Internet : vous savez chaque soir ce que vous avez vendu et ce qu'il reste.",
+    ["<strong>Caisse simple</strong> : touchez les vignettes, ou scannez à la caméra du téléphone ou à la douchette. Le total et la monnaie se calculent tout seuls.",
+     "<strong>Suivi des ventes</strong> : chiffre d'affaires du jour, marge, rapports X et Z.",
+     "<strong>Sorties de caisse</strong> : dépenses et versements notés dans la session de caisse.",
+     "<strong>Stock</strong> : chaque vente décompte le stock, alertes de rupture et de péremption, vente au carton ou à l'unité.",
+     "<strong>Clients</strong> : crédit avec un plafond, avances, prix de gros.",
+     "<strong>Mobile money</strong> : Orange Money, Wave, Moov, QR code PI-SPI.",
+     "<strong>Un seul téléphone suffit</strong> : pas besoin d'ordinateur ni d'Internet."],
+    "caisse.jpg", "L'écran de caisse.", "Écran de caisse de GestiMarket", (1400, 788),
+    "STARTER (5 000 FCFA par mois, 1 poste)",
+    "Logiciel de caisse simple pour petite boutique : ventes, stock, crédit client et mobile money sur un téléphone ou un PC, même sans Internet. 5 000 FCFA par mois.")
+
+page_segment(
+    "/logiciel-superette-supermarche/",
+    "Logiciel de caisse pour supérette et supermarché, multi-caisses · GestiMarket",
+    "GestiMarket pour la supérette et le supermarché",
+    "Plusieurs caisses, un écran client, des rayons bien rangés et un inventaire juste, même quand Internet est coupé.",
+    ["<strong>Plusieurs caisses</strong> sur le Wi-Fi de la boutique : 3 postes avec PRO, 10 avec BUSINESS.",
+     "<strong>Écran client</strong> sur une TV Android : articles, total et promotions.",
+     "<strong>Rayons sur le plan 2D et 3D</strong> : chaque produit à sa place, meuble, étage et case.",
+     "<strong>Localisation des produits</strong> : un employé retrouve un article en une seconde.",
+     "<strong>Inventaire</strong> et ajustements notés avec leur auteur, réceptions des fournisseurs, prix d'achat moyen recalculé.",
+     "<strong>Contrôle</strong> : sessions de caisse, rapports X et Z, rôles, codes PIN, journal d'activité.",
+     "<strong>Promotions</strong> et fidélité (étoiles et bonus)."],
+    "plan-3d-magasin.jpg", "Une supérette de démonstration en 3D.", "Plan 3D d'une supérette dans GestiMarket", (945, 865),
+    "PRO (3 postes) ou BUSINESS (10 postes)",
+    "Logiciel de caisse multi-caisses pour supérette et supermarché : écran client, rayons sur le plan 3D, localisation des produits, inventaire, sans Internet.")
+
+page_segment(
+    "/logiciel-magasin-specialise/",
+    "Logiciel pour magasin spécialisé : références, tailles, emplacements · GestiMarket",
+    "GestiMarket pour le magasin spécialisé",
+    "Quincaillerie, pièces détachées, cosmétiques, vêtements, chaussures… : beaucoup de références, et il faut les retrouver vite.",
+    ["<strong>Recherche rapide</strong> par nom, code-barres, marque, référence ou catégorie.",
+     "<strong>Déclinaisons</strong> : couleur, taille, pointure, capacité, contenance ou modèle, chacune avec son stock.",
+     "<strong>Emplacements</strong> : rayon et réserve pour le même produit, avec une place principale.",
+     "<strong>« Où est ce produit ? »</strong> : le meuble, l'étage du meuble et la case sur le plan.",
+     "<strong>Fiches produits</strong> avec photo et code-barres, import depuis Excel.",
+     "<strong>Alertes</strong> de stock bas pour ne plus perdre de ventes."],
+    "localiser-produit.jpg", "Recherche d'un produit sur le plan.", "Recherche d'un produit dans GestiMarket", (1400, 912),
+    "STARTER pour un poste, PRO pour plusieurs",
+    "Logiciel pour magasin spécialisé : recherche par référence, couleurs et tailles, emplacements en rayon et en réserve, plan 3D. GestiMarket par Eden Dev.")
+
+page_segment(
+    "/logiciel-gestion-depot/",
+    "Gestion de stock pour dépôt et grossiste : emplacements, inventaire · GestiMarket",
+    "GestiMarket pour le dépôt et le grossiste",
+    "Savoir où est chaque article dans le dépôt, recevoir les fournisseurs et compter juste.",
+    ["<strong>Racks et palettes sur le plan</strong>, avec leurs étages et leurs cases.",
+     "<strong>Localisation des articles</strong> : rack, étage et case, en 2D ou en 3D.",
+     "<strong>Réceptions des fournisseurs</strong> : le stock augmente et le prix d'achat moyen est recalculé.",
+     "<strong>Inventaire</strong> et mouvements de stock notés avec leur auteur.",
+     "<strong>Prix de gros</strong> et vente au carton ou à l'unité.",
+     "<strong>Plusieurs postes</strong> : au comptoir et dans le dépôt, sur PC, tablette ou téléphone."],
+    "produits-emplacements.jpg", "Les produits et leur emplacement.", "Liste des produits avec leur emplacement", (1400, 995),
+    "PRO (3 postes) ou BUSINESS (10 postes)",
+    "Gestion de stock pour dépôt et grossiste : emplacements sur racks et palettes, réceptions fournisseurs, inventaire, prix de gros, sans Internet.",
+    limite="Bon à savoir : GestiMarket est fait pour un dépôt qui vend (grossiste, demi-gros). Il n'a pas de module de préparation de commandes ni de suivi des livraisons.")
+
+# ───────────────────────────── en-tête de la page Télécharger (écrite à la main) ─────────────────────────────
+tel_page = os.path.join(RACINE, "telecharger", "index.html")
+with open(tel_page, encoding="utf-8") as f:
+    t = f.read()
+t = re.sub(r'<header class="top">.*?</header>', entete("/telecharger/"), t, count=1, flags=re.S)
+if 'rel="canonical"' not in t:
+    t = t.replace('<meta name="theme-color"', f'<link rel="canonical" href="{SITE}/telecharger/">\n'
+                  f'<meta property="og:title" content="Télécharger GestiMarket">\n'
+                  f'<meta property="og:image" content="{SITE}/assets/img/partage-accueil.jpg">\n'
+                  f'<meta property="og:url" content="{SITE}/telecharger/">\n<meta name="theme-color"', 1)
+with open(tel_page, "w", encoding="utf-8", newline="\n") as f:
+    f.write(t)
+PAGES.append(("/telecharger/", "0.9"))
+
+# ───────────────────────────── sitemap, robots, llms.txt, IndexNow ─────────────────────────────
+with open(os.path.join(RACINE, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    for chemin, prio in PAGES:
+        f.write(f"  <url><loc>{SITE}{chemin}</loc><lastmod>{DATE}</lastmod><priority>{prio}</priority></url>\n")
+    f.write("</urlset>\n")
+
+ROBOTS_IA = ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "Claude-SearchBot", "Claude-User",
+             "ClaudeBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended"]
+with open(os.path.join(RACINE, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
+    f.write("# gestimarket.shop : moteurs de recherche et assistants IA bienvenus.\n"
+            "# Seules les pages des liens personnels (/t/) restent privées.\n\n"
+            "User-agent: *\nDisallow: /t/\nAllow: /\n\n"
+            "# Recherche et assistants IA (ChatGPT, Claude, Perplexity, Gemini, Apple) : tout le site public.\n")
+    f.write("".join(f"User-agent: {r}\n" for r in ROBOTS_IA))
+    f.write(f"Disallow: /t/\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+
+LLMS = f"""# GestiMarket
+
+> GestiMarket est un logiciel de caisse (point de vente), de gestion de stock et de plan 2D/3D du magasin, édité par Eden Dev (Mali). Il est fait pour les boutiques, supérettes, supermarchés, grossistes, pharmacies, quincailleries et magasins spécialisés d'Afrique de l'Ouest. Il fonctionne sur PC Windows et sur téléphones, tablettes et TV Android, même sans Internet.
+
+Points clés :
+
+- Caisse : douchette ou caméra du téléphone, tickets, écran client sur TV Android, tickets en attente.
+- Paiements en caisse : espèces, Orange Money, Wave, Moov, QR code PI-SPI (BCEAO), carte, compte client, bonus de fidélité.
+- Stock : alertes de rupture et de péremption, inventaire, réceptions fournisseurs (prix d'achat moyen), vente au carton ou à l'unité, déclinaisons (couleur, taille…).
+- Plan 2D et 3D du magasin : meubles à leurs dimensions, plan du bâtiment en fond, générateur de plan. Chaque produit est rangé dans un meuble, à un étage du meuble et dans une case. La recherche « Où est ce produit ? » montre le meuble sur le plan, en 3D avec le chemin, ou en visite guidée.
+- Fonctionnement local : un appareil (PC, tablette ou téléphone) est le serveur de la boutique et garde les données ; les autres caisses s'y relient par le Wi-Fi ou le partage de connexion d'un téléphone, sans Internet. Les données restent dans la boutique, jamais chez Eden Dev.
+- Sécurité : rôles (administrateur, gestionnaire, caissier), codes PIN, journal d'activité, sauvegarde automatique quotidienne, copies chiffrées par mot de passe, restauration.
+- Langues : français et anglais.
+- Prix (par mois, en FCFA) : STARTER 5 000 (1 poste), PRO 18 000 (3 postes, serveur, accès par Internet, écran client), BUSINESS 50 000 (10 postes). Téléchargement gratuit, 14 jours d'essai de la formule PRO, sans frais de mise en place.
+- Appareils : Windows 10 ou 11 (64 bits), Android 7 ou plus récent ; iPhone et iPad par Safari, reliés au serveur de la boutique.
+
+## Pages
+
+- [Accueil]({SITE}/): présentation, captures, vidéo.
+- [Plan 2D et 3D]({SITE}/plan-3d/): créer le plan, relier les produits, retrouver un produit, précision de la localisation.
+- [Tarifs]({SITE}/tarifs/): formules, essai gratuit, paiement de l'abonnement.
+- [Fonctionnement]({SITE}/fonctionnement/): appareils, réseau local, sans Internet, sécurité, sauvegardes.
+- [Questions fréquentes]({SITE}/faq/)
+- [Télécharger]({SITE}/telecharger/): installateur Windows et application Android, signés par Eden Dev.
+- [Petite boutique]({SITE}/logiciel-caisse-boutique/)
+- [Supérette et supermarché]({SITE}/logiciel-superette-supermarche/)
+- [Magasin spécialisé]({SITE}/logiciel-magasin-specialise/)
+- [Dépôt et grossiste]({SITE}/logiciel-gestion-depot/)
+
+## Contact
+
+- Éditeur : Eden Dev (Mali)
+- WhatsApp et téléphone : {TEL_LISIBLE}
+- E-mail : {EMAIL}
+- Manuel d'utilisation (PDF) : {MANUEL}
+"""
+with open(os.path.join(RACINE, "llms.txt"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(LLMS)
+
+with open(os.path.join(RACINE, f"{INDEXNOW_KEY}.txt"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(INDEXNOW_KEY)
+
+print(f"{len(PAGES)} pages, sitemap, robots.txt, llms.txt, clé IndexNow")
+for chemin, _ in PAGES:
+    print(" ", SITE + chemin)
