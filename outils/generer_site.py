@@ -173,6 +173,19 @@ VIDEO = {
     "inLanguage": "fr",
     "publisher": {"@id": ORG["@id"]},
 }
+VIDEO_3D = {
+    "@type": "VideoObject",
+    "name": "Démo du plan 3D de GestiMarket",
+    "description": "Une supérette de démonstration : le plan généré à partir des dimensions, un meuble posé, un produit "
+                   "rangé dans sa case, le sucre retrouvé en 3D avec le chemin depuis l'entrée, puis la vente à la caisse, "
+                   "le stock qui baisse et la vente sur le téléphone du gérant, par le Wi-Fi de la boutique.",
+    "thumbnailUrl": f"{SITE}/video/demo-3d.jpg",
+    "contentUrl": f"{SITE}/video/GestiMarket_demo_3D.mp4",
+    "uploadDate": "2026-12-07T15:07:10Z",
+    "duration": "PT1M23S",
+    "inLanguage": "fr",
+    "publisher": {"@id": ORG["@id"]},
+}
 
 
 def fil_ld(fil):
@@ -431,11 +444,27 @@ ecrire("/", "GestiMarket : logiciel de caisse, de stock et plan 3D du magasin ·
 ecrire("/plan-3d/", "Plan 2D et 3D du magasin et localisation des produits · GestiMarket",
        "Dessinez votre boutique en 2D et en 3D, reliez chaque produit à son meuble, son étage et sa case, "
        "et retrouvez-le en une seconde. Stock et ventes affichés sur le plan. GestiMarket par Eden Dev.",
-       partage="partage-plan-3d.jpg", fil=[ACCUEIL, ("Plan 2D et 3D", "/plan-3d/")], ld=[APP], corps=f"""
+       partage="partage-plan-3d.jpg", fil=[ACCUEIL, ("Plan 2D et 3D", "/plan-3d/")], ld=[APP, VIDEO_3D], corps=f"""
 <div class="wrap page-head">
   <h1>Le plan 2D et 3D de votre boutique</h1>
   <p>Dans GestiMarket, le plan n'est pas un simple dessin : chaque meuble connaît ses produits, leur stock et leurs ventes.</p>
 </div>
+
+<section class="block band" id="demo">
+  <div class="wrap split">
+    <div>
+      <h2>La démo en vidéo</h2>
+      <p class="sub">Une supérette de démonstration, en 1 min 23 :</p>
+      {coches(["le plan proposé à partir des dimensions de la salle, puis un meuble posé à sa place ;",
+               "un produit rangé dans sa case ;",
+               "le sucre retrouvé en 3D, avec le chemin depuis l'entrée ;",
+               "la vente à la caisse, le stock qui baisse, et la vente déjà sur le téléphone du gérant, par le Wi-Fi de la boutique."])}
+    </div>
+    <div class="video">
+      <video src="/video/GestiMarket_demo_3D.mp4" poster="/video/demo-3d.jpg" controls preload="none" playsinline></video>
+    </div>
+  </div>
+</section>
 
 <section class="block">
   <div class="wrap split">
@@ -900,7 +929,7 @@ Points clés :
 ## Pages
 
 - [Accueil]({SITE}/): présentation, captures, vidéo.
-- [Plan 2D et 3D]({SITE}/plan-3d/): créer le plan, relier les produits, retrouver un produit, précision de la localisation.
+- [Plan 2D et 3D]({SITE}/plan-3d/): créer le plan, relier les produits, retrouver un produit, précision de la localisation, démo en vidéo (1 min 23).
 - [Tarifs]({SITE}/tarifs/): formules, essai gratuit, paiement de l'abonnement.
 - [Fonctionnement]({SITE}/fonctionnement/): appareils, réseau local, sans Internet, sécurité, sauvegardes.
 - [Questions fréquentes]({SITE}/faq/)

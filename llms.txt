@@ -17,7 +17,7 @@ Points clés :
 ## Pages
 
 - [Accueil](https://gestimarket.shop/): présentation, captures, vidéo.
-- [Plan 2D et 3D](https://gestimarket.shop/plan-3d/): créer le plan, relier les produits, retrouver un produit, précision de la localisation.
+- [Plan 2D et 3D](https://gestimarket.shop/plan-3d/): créer le plan, relier les produits, retrouver un produit, précision de la localisation, démo en vidéo (1 min 23).
 - [Tarifs](https://gestimarket.shop/tarifs/): formules, essai gratuit, paiement de l'abonnement.
 - [Fonctionnement](https://gestimarket.shop/fonctionnement/): appareils, réseau local, sans Internet, sécurité, sauvegardes.
 - [Questions fréquentes](https://gestimarket.shop/faq/)

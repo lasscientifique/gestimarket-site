@@ -6,7 +6,7 @@ envoyés aux boutiques depuis la Console Eden Dev (1.4, page « Téléchargement
 | Adresse | Rôle |
 |---|---|
 | `/` | Présentation : plan 3D, fonctions, captures, vidéo (`video/GestiMarket_presentation.mp4`), tarifs, installation |
-| `/plan-3d/`, `/tarifs/`, `/fonctionnement/`, `/faq/` | Plan 2D/3D, formules, appareils/réseau/hors ligne/sécurité/sauvegardes, questions fréquentes |
+| `/plan-3d/`, `/tarifs/`, `/fonctionnement/`, `/faq/` | Plan 2D/3D (démo en vidéo : `video/GestiMarket_demo_3D.mp4`), formules, appareils/réseau/hors ligne/sécurité/sauvegardes, questions fréquentes |
 | `/logiciel-caisse-boutique/` etc. | 4 pages par type de commerce (boutique, supérette, magasin spécialisé, dépôt) |
 | `/llms.txt`, `/robots.txt`, `/sitemap.xml` | Fiche pour les assistants IA, robots (IA autorisées, `/t/` fermé), plan du site |
 | `/00dce46399701ce038f4389d8470038e.txt` | Clé IndexNow (publique) : signaler les pages modifiées à Bing et aux autres moteurs |
