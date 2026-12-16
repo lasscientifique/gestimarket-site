@@ -3,7 +3,8 @@
 
     python outils/generer_site.py
 
-Pages écrites ici : accueil, plan-3d, tarifs, fonctionnement, faq et les 4 pages par type de commerce.
+Pages écrites ici : accueil, plan-3d, tarifs, fonctionnement, faq, les 4 pages par type de commerce,
+pays-et-paiements, a-propos et la rubrique guides/ (articles dans outils/guides.py).
 Écrites à la main (seul leur en-tête est remis à jour) : telecharger/. Non touchées : t/ et 404.html.
 
 Règle : n'annoncer que ce que GestiMarket fait vraiment (vérifié dans le code et le manuel). Pas de faux
@@ -16,9 +17,11 @@ import os
 import re
 from urllib.parse import quote
 
+from guides import GUIDES, PUBLIE as GUIDES_PUBLIE
+
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://gestimarket.shop"
-DATE = "2026-12-05"  # dernière mise à jour du contenu (sitemap)
+DATE = "2026-12-16"  # dernière mise à jour du contenu (sitemap)
 WA_NUM = "22397126202"
 TEL = "+22397126202"
 TEL_LISIBLE = "+223 97 12 62 02"
@@ -115,7 +118,11 @@ ORG = {
     "logo": f"{SITE}/assets/icon-512.png",
     "email": EMAIL,
     "telephone": TEL,
+    "description": ("Eden Dev est l'éditeur malien de GestiMarket, logiciel de caisse, de gestion de stock et de plan 2D/3D "
+                    "du magasin pour les commerces d'Afrique de l'Ouest."),
     "address": {"@type": "PostalAddress", "addressCountry": "ML"},
+    "areaServed": ["Mali", "Sénégal", "Côte d'Ivoire", "Burkina Faso", "Niger", "Guinée", "Togo", "Bénin"],
+    "knowsLanguage": ["fr", "en"],
     "contactPoint": [{
         "@type": "ContactPoint", "contactType": "customer support", "telephone": TEL, "email": EMAIL,
         "availableLanguage": ["French", "English"],
@@ -195,7 +202,8 @@ def fil_ld(fil):
 
 
 # ───────────────────────────── gabarit ─────────────────────────────
-MENU = [("/plan-3d/", "Plan 3D"), ("/tarifs/", "Tarifs"), ("/fonctionnement/", "Fonctionnement"), ("/faq/", "FAQ")]
+MENU = [("/plan-3d/", "Plan 3D"), ("/tarifs/", "Tarifs"), ("/fonctionnement/", "Fonctionnement"), ("/guides/", "Guides"),
+        ("/faq/", "FAQ")]
 SEGMENTS = [
     ("/logiciel-caisse-boutique/", "Petite boutique", "store"),
     ("/logiciel-superette-supermarche/", "Supérette et supermarché", "cart"),
@@ -206,7 +214,7 @@ SEGMENTS = [
 
 def entete(actif):
     courant = ' aria-current="page"'
-    liens = "".join(f'<a href="{c}"{courant if c == actif else ""}>{n}</a>' for c, n in MENU)
+    liens = "".join(f'<a href="{c}"{courant if actif.startswith(c) else ""}>{n}</a>' for c, n in MENU)
     return f"""<header class="top">
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="40" height="40"><div><strong>GestiMarket</strong><span>par Eden Dev</span></div></a>
@@ -225,7 +233,8 @@ PIED = f"""<footer id="contact">
         <strong style="color:var(--ink)">Eden Dev</strong><br>
         WhatsApp et téléphone : <a href="https://wa.me/{WA_NUM}" rel="noopener">{TEL_LISIBLE}</a><br>
         E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a><br>
-        <a href="{WA_DEMO}" rel="noopener">Demander une démonstration</a>
+        <a href="{WA_DEMO}" rel="noopener">Demander une démonstration</a><br>
+        <a href="/a-propos/">À propos d'Eden Dev</a>
       </div>
       <div>
         <strong style="color:var(--ink)">GestiMarket</strong><br>
@@ -233,6 +242,8 @@ PIED = f"""<footer id="contact">
         <a href="/tarifs/">Tarifs</a><br>
         <a href="/fonctionnement/">Fonctionnement, sécurité, sauvegardes</a><br>
         <a href="/faq/">Questions fréquentes</a><br>
+        <a href="/guides/">Guides pratiques</a><br>
+        <a href="/pays-et-paiements/">Pays et paiements</a><br>
         <a href="/telecharger/">Télécharger</a><br>
         <a href="{MANUEL}" rel="noopener">Manuel d'utilisation (PDF)</a>
       </div>
@@ -250,7 +261,7 @@ PAGES = []  # (chemin, priorité) pour le sitemap
 
 
 def ecrire(chemin, titre, description, corps, *, partage="partage-accueil.jpg", ld=(), fil=None,
-           priorite="0.8", titre_og=None):
+           priorite="0.8", titre_og=None, type_og="website"):
     url = SITE + chemin
     graph = [ORG, WEBSITE, *ld]
     if fil:
@@ -268,8 +279,9 @@ def ecrire(chemin, titre, description, corps, *, partage="partage-accueil.jpg", 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titre)}</title>
 <meta name="description" content="{html.escape(description)}">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{type_og}">
 <meta property="og:site_name" content="GestiMarket">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="{html.escape(titre_og or titre)}">
@@ -400,6 +412,12 @@ ecrire("/", "GestiMarket : logiciel de caisse, de stock et plan 3D du magasin ·
       {carte("tag", "Magasin spécialisé", "Recherche rapide, références, couleurs et tailles, emplacements en rayon et en réserve.", SEGMENTS[2][0])}
       {carte("truck", "Dépôt et grossiste", "Racks et palettes sur le plan, réceptions fournisseurs, inventaire et prix de gros.", SEGMENTS[3][0])}
     </div>
+    <h2 style="margin-top:34px">Guides pratiques</h2>
+    <p class="sub">Des conseils pour tenir la boutique, avec ou sans logiciel.</p>
+    <div class="grid">
+      {"".join(carte(g["icone"], g["h1"].split(" : ")[0], g["court"], f'/guides/{g["slug"]}/') for g in GUIDES[:4])}
+    </div>
+    <p style="margin-top:14px"><a href="/guides/">Tous les guides</a></p>
   </div>
 </section>
 
@@ -879,6 +897,169 @@ page_segment(
     "Gestion de stock pour dépôt et grossiste : emplacements sur racks et palettes, réceptions fournisseurs, inventaire, prix de gros, sans Internet.",
     limite="Bon à savoir : GestiMarket est fait pour un dépôt qui vend (grossiste, demi-gros). Il n'a pas de module de préparation de commandes ni de suivi des livraisons.")
 
+# ───────────────────────────── pays et paiements ─────────────────────────────
+UEMOA = ["Mali", "Sénégal", "Côte d'Ivoire", "Burkina Faso", "Niger", "Togo", "Bénin", "Guinée-Bissau"]
+OPERATEURS = ["Orange Money", "Wave", "Moov Money", "MTN MoMo", "Airtel Money", "Free Money", "Mixx by Yas", "T-Money",
+              "Flooz", "Celtiis Cash", "Telecel Money", "M-Pesa"]
+lignes_pays = "".join(f"<tr><td>{p}</td><td>Franc CFA (XOF)</td><td>Oui</td></tr>" for p in UEMOA)
+ecrire("/pays-et-paiements/", "GestiMarket en Afrique de l'Ouest : pays, monnaies et paiements",
+       "GestiMarket au Mali, au Sénégal, en Côte d'Ivoire, au Burkina Faso, au Niger, en Guinée, au Togo, au Bénin : "
+       "monnaie, Orange Money, Wave, Moov, MTN MoMo, PI-SPI de la BCEAO, langues et assistance.",
+       fil=[ACCUEIL, ("Pays et paiements", "/pays-et-paiements/")], ld=[APP], priorite="0.7", corps=f"""
+<div class="wrap page-head">
+  <h1>Pays, monnaies et paiements</h1>
+  <p>GestiMarket est fait au Mali pour les commerces d'Afrique de l'Ouest. Il s'utilise aussi ailleurs : la monnaie, les opérateurs de paiement et la langue se règlent dans la boutique.</p>
+</div>
+<section class="block">
+  <div class="wrap prose">
+    <h2>La monnaie de la boutique</h2>
+    <p>Le pays choisi à la création de la boutique règle la monnaie : franc CFA dans l'UEMOA, franc guinéen en Guinée, ouguiya en Mauritanie, euro, dollar… La monnaie, son symbole et le nombre de décimales se changent ensuite dans les paramètres.</p>
+    <div class="tablewrap"><table class="t">
+      <tr><th>Pays</th><th>Monnaie</th><th>QR PI-SPI de la BCEAO</th></tr>
+      {lignes_pays}
+      <tr><td>Guinée</td><td>Franc guinéen (GNF)</td><td>Non</td></tr>
+      <tr><td>Mauritanie</td><td>Ouguiya (MRU)</td><td>Non</td></tr>
+      <tr><td>Autres pays</td><td>La monnaie du pays</td><td>Non</td></tr>
+    </table></div>
+  </div>
+</section>
+<section class="block band">
+  <div class="wrap prose">
+    <h2>Les paiements en caisse</h2>
+    {coches(["<strong>Espèces</strong>, avec la monnaie à rendre calculée.",
+             "<strong>Mobile money</strong> : GestiMarket connaît déjà " + ", ".join(OPERATEURS) + ". Vous ajoutez ceux que votre boutique accepte, avec votre numéro marchand et votre QR, qui s'affiche sur l'écran client.",
+             "<strong>PI-SPI (BCEAO)</strong> : un QR avec le montant exact, payé depuis l'application de n'importe quelle banque ou portefeuille de l'UEMOA, en francs CFA.",
+             "<strong>Carte</strong>, <strong>compte client</strong> (fonds déposés ou crédit plafonné), <strong>bonus de fidélité</strong>, ou plusieurs moyens pour une même vente."])}
+    <p>GestiMarket ne touche pas à l'argent : le client paie directement sur le compte de la boutique. Pas à pas : <a href="/guides/orange-money-wave-caisse/">encaisser Orange Money, Wave, Moov et PI-SPI</a>.</p>
+  </div>
+</section>
+<section class="block">
+  <div class="wrap prose">
+    <h2>Langues</h2>
+    <p>GestiMarket est en <strong>français</strong> et en <strong>anglais</strong>, au choix de chaque utilisateur.</p>
+    <h2>L'abonnement</h2>
+    <p>Les prix sont en francs CFA : STARTER 5 000, PRO 18 000, BUSINESS 50 000 FCFA par mois (<a href="/tarifs/">tarifs</a>). L'abonnement se paie dans GestiMarket par carte de bon, Orange Money ou PI-SPI. Depuis un autre pays, écrivez à Eden Dev sur WhatsApp pour trouver le moyen le plus simple.</p>
+    <h2>L'assistance</h2>
+    <p>Eden Dev aide les boutiques à distance, par WhatsApp, téléphone et e-mail, en français et en anglais : {TEL_LISIBLE}, {EMAIL}.</p>
+  </div>
+</section>
+{bandeau_demo()}""")
+
+# ───────────────────────────── à propos ─────────────────────────────
+ETAPES = [
+    ("Novembre 2026", ["Compte client : dettes, fonds déposés, client fidèle avec étoiles et bonus (0.19)",
+                       "Un téléphone ou une tablette comme serveur de la boutique, la TV comme écran client, l'espace propriétaire (0.21)",
+                       "Mise à jour en un clic sur Windows, signée par Eden Dev (0.28)",
+                       "Couleurs et tailles, chacune avec son stock (0.32)",
+                       "QR de paiement PI-SPI de la BCEAO (0.35)"]),
+    ("Décembre 2026", ["Article libre : vendre un article qui n'a pas encore de fiche (0.36)",
+                       "Le site gestimarket.shop et l'application Android signée par Eden Dev (0.37)",
+                       "Versions du plan du magasin (0.38)",
+                       "Plan pour restaurants, pâtisseries et bars, et commandes à l'avance avec acompte (0.39 et 0.40)"]),
+]
+ecrire("/a-propos/", "À propos d'Eden Dev, l'éditeur malien de GestiMarket",
+       "Eden Dev est l'éditeur malien de GestiMarket, logiciel de caisse, de stock et de plan 3D du magasin pour les commerces "
+       "d'Afrique de l'Ouest. Nos engagements, les étapes récentes et nos contacts.",
+       fil=[ACCUEIL, ("À propos d'Eden Dev", "/a-propos/")], priorite="0.6",
+       ld=[APP, {"@type": "AboutPage", "url": f"{SITE}/a-propos/", "name": "À propos d'Eden Dev",
+                 "inLanguage": "fr", "mainEntity": {"@id": ORG["@id"]}}], corps=f"""
+<div class="wrap page-head">
+  <h1>Eden Dev, l'éditeur de GestiMarket</h1>
+  <p>Eden Dev est un éditeur de logiciels du Mali. Nous créons GestiMarket, le logiciel de caisse, de stock et de plan 3D du magasin pour les boutiques, supérettes, supermarchés, grossistes et restaurants d'Afrique de l'Ouest.</p>
+</div>
+<section class="block">
+  <div class="wrap prose">
+    <h2>Pourquoi GestiMarket</h2>
+    <p>Beaucoup de commerces tiennent encore leurs ventes, leur stock et leurs crédits dans des cahiers, avec des coupures d'Internet fréquentes et des clients qui paient de plus en plus par téléphone. GestiMarket est pensé pour ces conditions : il marche sans Internet, sur un simple téléphone Android comme sur un PC, et il connaît le mobile money de la région.</p>
+    <h2>Nos engagements</h2>
+    {coches(["<strong>Vos données restent dans la boutique</strong>, sur votre PC ou votre téléphone, jamais chez Eden Dev.",
+             "<strong>La boutique ne s'arrête pas</strong> quand Internet coupe.",
+             "<strong>Des logiciels signés</strong> par Eden Dev, et des mises à jour vérifiées avant d'être installées.",
+             "<strong>Des prix publics</strong>, en francs CFA, sans frais de mise en place.",
+             "<strong>Pas de faux avis</strong> : les témoignages viendront de vraies boutiques, avec leur accord écrit.",
+             "<strong>Une aide en français</strong>, par WhatsApp, téléphone et e-mail."])}
+  </div>
+</section>
+<section class="block band">
+  <div class="wrap prose">
+    <h2>Quelques étapes récentes</h2>
+    {"".join(f"<h3>{mois}</h3>" + coches(items) for mois, items in ETAPES)}
+    <p>Toutes les versions et leurs notes : <a href="https://github.com/lasscientifique/gestimarket/releases" rel="noopener">GitHub</a>.</p>
+  </div>
+</section>
+<section class="block">
+  <div class="wrap prose">
+    <h2>Nous contacter</h2>
+    {coches([f"WhatsApp et téléphone : <a href=\"https://wa.me/{WA_NUM}\" rel=\"noopener\">{TEL_LISIBLE}</a>",
+             f"E-mail : <a href=\"mailto:{EMAIL}\">{EMAIL}</a>",
+             "Pays : Mali. Nous aidons les boutiques à distance dans toute l'Afrique de l'Ouest.",
+             f"<a href=\"{MANUEL}\" rel=\"noopener\">Manuel d'utilisation (PDF)</a>"])}
+  </div>
+</section>
+{bandeau_demo()}""")
+
+# ───────────────────────────── guides ─────────────────────────────
+GUIDES_URL = {g["slug"]: f"/guides/{g['slug']}/" for g in GUIDES}
+FIL_GUIDES = ("Guides pratiques", "/guides/")
+ecrire("/guides/", "Guides pratiques pour les commerçants : stock, crédit, inventaire, mobile money · GestiMarket",
+       "Guides gratuits pour boutiques, supérettes et restaurants d'Afrique de l'Ouest : gérer le stock, vendre à crédit, "
+       "faire l'inventaire, encaisser Orange Money et Wave, caisse sans Internet, rayons, commandes à l'avance.",
+       fil=[ACCUEIL, FIL_GUIDES], priorite="0.7",
+       ld=[{"@type": "CollectionPage", "url": f"{SITE}/guides/", "name": "Guides pratiques GestiMarket", "inLanguage": "fr",
+            "publisher": {"@id": ORG["@id"]},
+            "mainEntity": {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "url": SITE + GUIDES_URL[g["slug"]], "name": g["h1"]}
+                for i, g in enumerate(GUIDES)]}}], corps=f"""
+<div class="wrap page-head">
+  <h1>Guides pratiques</h1>
+  <p>Des conseils concrets pour tenir une boutique, une supérette ou un restaurant. Ils valent avec ou sans logiciel ; chaque guide montre ensuite comment le faire dans GestiMarket.</p>
+</div>
+<section class="block">
+  <div class="wrap">
+    <div class="grid">
+      {"".join(carte(g["icone"], g["h1"], g["court"], GUIDES_URL[g["slug"]]) for g in GUIDES)}
+    </div>
+  </div>
+</section>
+{bandeau_demo()}""")
+
+for g in GUIDES:
+    url = GUIDES_URL[g["slug"]]
+    article = {
+        "@type": "Article", "headline": g["h1"], "description": g["description"], "inLanguage": "fr",
+        "image": f"{SITE}/assets/img/{g['image']}", "datePublished": GUIDES_PUBLIE, "dateModified": GUIDES_PUBLIE,
+        "author": {"@id": ORG["@id"]}, "publisher": {"@id": ORG["@id"]}, "mainEntityOfPage": SITE + url,
+        "about": {"@id": APP["@id"]},
+    }
+    faq_ld = {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in g["faq"]]}
+    lies = "".join(carte(GUIDES[[x["slug"] for x in GUIDES].index(s)]["icone"],
+                         GUIDES[[x["slug"] for x in GUIDES].index(s)]["h1"],
+                         GUIDES[[x["slug"] for x in GUIDES].index(s)]["court"], GUIDES_URL[s]) for s in g["lies"])
+    ecrire(url, g["titre"], g["description"], partage=g["partage"], type_og="article", priorite="0.6",
+           fil=[ACCUEIL, FIL_GUIDES, (g["h1"], url)], ld=[article, faq_ld], corps=f"""
+<div class="wrap page-head">
+  <h1>{g["h1"]}</h1>
+  <p>{g["chapo"]}</p>
+  <p class="muted" style="font-size:14px;margin-top:8px">Guide Eden Dev · <time datetime="{GUIDES_PUBLIE}">16 décembre 2026</time></p>
+</div>
+<section class="block">
+  <div class="wrap prose">
+    <div class="note-box"><strong>En bref</strong>{coches(g["bref"])}</div>
+    {g["corps"]}
+    <h2>Questions fréquentes</h2>
+    {"".join(f'<details class="q"><summary>{html.escape(q)}</summary><p>{html.escape(r)}</p></details>' for q, r in g["faq"])}
+  </div>
+</section>
+<section class="block band">
+  <div class="wrap">
+    <h2>À lire aussi</h2>
+    <div class="grid">{lies}</div>
+    <p style="margin-top:14px"><a href="/guides/">Tous les guides</a></p>
+  </div>
+</section>
+{bandeau_demo()}""")
+
 # ───────────────────────────── en-tête de la page Télécharger (écrite à la main) ─────────────────────────────
 tel_page = os.path.join(RACINE, "telecharger", "index.html")
 with open(tel_page, encoding="utf-8") as f:
@@ -910,6 +1091,7 @@ with open(os.path.join(RACINE, "robots.txt"), "w", encoding="utf-8", newline="\n
     f.write("".join(f"User-agent: {r}\n" for r in ROBOTS_IA))
     f.write(f"Disallow: /t/\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
+GUIDES_LLMS = "\n".join(f"- [{g['h1']}]({SITE}/guides/{g['slug']}/): {g['court']}" for g in GUIDES)
 LLMS = f"""# GestiMarket
 
 > GestiMarket est un logiciel de caisse (point de vente), de gestion de stock et de plan 2D/3D du magasin, édité par Eden Dev (Mali). Il est fait pour les boutiques, supérettes, supermarchés, grossistes, pharmacies, quincailleries et magasins spécialisés d'Afrique de l'Ouest. Il fonctionne sur PC Windows et sur téléphones, tablettes et TV Android, même sans Internet.
@@ -938,10 +1120,16 @@ Points clés :
 - [Supérette et supermarché]({SITE}/logiciel-superette-supermarche/)
 - [Magasin spécialisé]({SITE}/logiciel-magasin-specialise/)
 - [Dépôt et grossiste]({SITE}/logiciel-gestion-depot/)
+- [Pays et paiements]({SITE}/pays-et-paiements/): monnaies, opérateurs de mobile money, PI-SPI, langues, abonnement depuis l'étranger.
+- [À propos d'Eden Dev]({SITE}/a-propos/): l'éditeur, ses engagements, les étapes récentes, les contacts.
+
+## Guides pratiques
+
+{GUIDES_LLMS}
 
 ## Contact
 
-- Éditeur : Eden Dev (Mali)
+- Éditeur : Eden Dev (Mali), voir {SITE}/a-propos/
 - WhatsApp et téléphone : {TEL_LISIBLE}
 - E-mail : {EMAIL}
 - Manuel d'utilisation (PDF) : {MANUEL}

@@ -26,10 +26,23 @@ Points clés :
 - [Supérette et supermarché](https://gestimarket.shop/logiciel-superette-supermarche/)
 - [Magasin spécialisé](https://gestimarket.shop/logiciel-magasin-specialise/)
 - [Dépôt et grossiste](https://gestimarket.shop/logiciel-gestion-depot/)
+- [Pays et paiements](https://gestimarket.shop/pays-et-paiements/): monnaies, opérateurs de mobile money, PI-SPI, langues, abonnement depuis l'étranger.
+- [À propos d'Eden Dev](https://gestimarket.shop/a-propos/): l'éditeur, ses engagements, les étapes récentes, les contacts.
+
+## Guides pratiques
+
+- [Comment gérer le stock d'une boutique](https://gestimarket.shop/guides/gerer-stock-boutique/): Fiches produits, entrées et sorties, seuil d'alerte, dates de péremption et comptage : la méthode simple.
+- [Vente à crédit : suivre les dettes des clients sans cahier](https://gestimarket.shop/guides/vente-a-credit-dettes-clients/): Plafond par client, versements, avances et relevé : encadrer le crédit pour ne plus perdre d'argent.
+- [Faire l'inventaire d'une supérette, pas à pas](https://gestimarket.shop/guides/faire-inventaire-superette/): Préparer, compter zone par zone, saisir les écarts et en tirer des leçons.
+- [Encaisser Orange Money, Wave, Moov et PI-SPI à la caisse](https://gestimarket.shop/guides/orange-money-wave-caisse/): QR marchand, vérification du paiement, référence de la transaction et contrôle du soir.
+- [Une caisse qui marche sans Internet : comment ça marche](https://gestimarket.shop/guides/caisse-sans-internet/): Logiciel en ligne ou local, plusieurs caisses sur le Wi-Fi sans forfait, sauvegardes : ce qu'il faut savoir.
+- [Bien organiser les rayons d'une boutique, avec le plan du magasin](https://gestimarket.shop/guides/organiser-rayons-plan-magasin/): Hauteur des yeux, familles, allées, caisse : les règles simples, puis le plan 2D/3D pour les appliquer.
+- [Choisir un logiciel de caisse au Mali : les 10 questions à poser](https://gestimarket.shop/guides/choisir-logiciel-caisse-mali/): Sans Internet, appareils, mobile money, crédit, stock, données, prix total en FCFA : la liste avant d'acheter.
+- [Commandes à l'avance et acomptes : pâtisserie, traiteur, restaurant](https://gestimarket.shop/guides/commandes-a-l-avance-acompte/): Noter la commande, l'acompte, la date de retrait, préparer, prévenir le client et gérer les annulations.
 
 ## Contact
 
-- Éditeur : Eden Dev (Mali)
+- Éditeur : Eden Dev (Mali), voir https://gestimarket.shop/a-propos/
 - WhatsApp et téléphone : +223 97 12 62 02
 - E-mail : edendev.gestimarket@gmail.com
 - Manuel d'utilisation (PDF) : https://github.com/lasscientifique/gestimarket/releases/download/aide/GestiMarket_manuel_fr.pdf

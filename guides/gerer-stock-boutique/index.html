@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment gérer le stock d&#x27;une boutique, sans cahier · Guide GestiMarket</title>
+<meta name="description" content="Gérer le stock d&#x27;une boutique ou d&#x27;une supérette : une fiche par produit, chaque entrée et sortie notée, un seuil d&#x27;alerte bien calculé, les dates de péremption et un comptage régulier. Exemples en FCFA.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://gestimarket.shop/guides/gerer-stock-boutique/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GestiMarket">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Comment gérer le stock d&#x27;une boutique, sans cahier · Guide GestiMarket">
+<meta property="og:description" content="Gérer le stock d&#x27;une boutique ou d&#x27;une supérette : une fiche par produit, chaque entrée et sortie notée, un seuil d&#x27;alerte bien calculé, les dates de péremption et un comptage régulier. Exemples en FCFA.">
+<meta property="og:image" content="https://gestimarket.shop/assets/img/partage-accueil.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://gestimarket.shop/guides/gerer-stock-boutique/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6b3f">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://gestimarket.shop/#eden-dev",
+   "name": "Eden Dev",
+   "url": "https://gestimarket.shop/",
+   "logo": "https://gestimarket.shop/assets/icon-512.png",
+   "email": "edendev.gestimarket@gmail.com",
+   "telephone": "+22397126202",
+   "description": "Eden Dev est l'éditeur malien de GestiMarket, logiciel de caisse, de gestion de stock et de plan 2D/3D du magasin pour les commerces d'Afrique de l'Ouest.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "ML"
+   },
+   "areaServed": [
+    "Mali",
+    "Sénégal",
+    "Côte d'Ivoire",
+    "Burkina Faso",
+    "Niger",
+    "Guinée",
+    "Togo",
+    "Bénin"
+   ],
+   "knowsLanguage": [
+    "fr",
+    "en"
+   ],
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "contactType": "customer support",
+     "telephone": "+22397126202",
+     "email": "edendev.gestimarket@gmail.com",
+     "availableLanguage": [
+      "French",
+      "English"
+     ]
+    }
+   ],
+   "sameAs": [
+    "https://github.com/lasscientifique/gestimarket"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://gestimarket.shop/#site",
+   "url": "https://gestimarket.shop/",
+   "name": "GestiMarket",
+   "inLanguage": "fr",
+   "publisher": {
+    "@id": "https://gestimarket.shop/#eden-dev"
+   }
+  },
+  {
+   "@type": "Article",
+   "headline": "Comment gérer le stock d'une boutique",
+   "description": "Gérer le stock d'une boutique ou d'une supérette : une fiche par produit, chaque entrée et sortie notée, un seuil d'alerte bien calculé, les dates de péremption et un comptage régulier. Exemples en FCFA.",
+   "inLanguage": "fr",
+   "image": "https://gestimarket.shop/assets/img/telephone-stock.jpg",
+   "datePublished": "2026-12-16",
+   "dateModified": "2026-12-16",
+   "author": {
+    "@id": "https://gestimarket.shop/#eden-dev"
+   },
+   "publisher": {
+    "@id": "https://gestimarket.shop/#eden-dev"
+   },
+   "mainEntityOfPage": "https://gestimarket.shop/guides/gerer-stock-boutique/",
+   "about": {
+    "@id": "https://gestimarket.shop/#gestimarket"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Comment calculer le seuil d'alerte d'un produit ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Multipliez les ventes moyennes par jour par le nombre de jours que met la livraison, puis ajoutez une petite réserve. Exemple : 6 paquets par jour × 3 jours = 18, plus 6 de réserve : seuil de 24 paquets."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Faut-il un ordinateur pour gérer son stock ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non. GestiMarket marche sur un téléphone ou une tablette Android, même sans Internet. Un PC Windows peut être ajouté plus tard."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "À quelle fréquence faut-il compter le stock ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Les produits importants chaque mois, tout le magasin au moins une fois par an, et dès qu'un écart paraît anormal."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://gestimarket.shop/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides pratiques",
+     "item": "https://gestimarket.shop/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Comment gérer le stock d'une boutique",
+     "item": "https://gestimarket.shop/guides/gerer-stock-boutique/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="40" height="40"><div><strong>GestiMarket</strong><span>par Eden Dev</span></div></a>
+    <nav aria-label="Menu principal">
+      <a href="/plan-3d/">Plan 3D</a><a href="/tarifs/">Tarifs</a><a href="/fonctionnement/">Fonctionnement</a><a href="/guides/" aria-current="page">Guides</a><a href="/faq/">FAQ</a>
+      <a class="cta" href="/telecharger/">Télécharger</a>
+    </nav>
+  </div>
+</header>
+<nav class="crumbs wrap" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/guides/">Guides pratiques</a> › Comment gérer le stock d&#x27;une boutique</nav>
+<main>
+
+<div class="wrap page-head">
+  <h1>Comment gérer le stock d'une boutique</h1>
+  <p>Savoir ce qui reste, ce qui manque et ce qui se perd : quatre habitudes suffisent, qu'on tienne un cahier ou un logiciel.</p>
+  <p class="muted" style="font-size:14px;margin-top:8px">Guide Eden Dev · <time datetime="2026-12-16">16 décembre 2026</time></p>
+</div>
+<section class="block">
+  <div class="wrap prose">
+    <div class="note-box"><strong>En bref</strong><ul class="checks"><li>Une fiche par produit : prix d'achat, prix de vente, stock, seuil d'alerte.</li><li>Chaque entrée (livraison) et chaque sortie (vente, perte, casse) est notée.</li><li>Un seuil d'alerte par produit dit quand recommander.</li><li>Un comptage régulier corrige les écarts et montre d'où ils viennent.</li></ul></div>
+    
+<h2>Pourquoi le stock « disparaît »</h2>
+<p>Dans une boutique, l'écart entre ce qu'on croit avoir et ce qu'on a vraiment vient presque toujours des mêmes causes : des ventes oubliées dans le cahier, des produits cassés ou périmés jetés sans être notés, des erreurs à la réception d'une livraison, et parfois du vol. Le but n'est pas d'avoir zéro écart, mais de savoir d'où il vient pour le réduire.</p>
+
+<h2>1. Une fiche pour chaque produit</h2>
+<p>Chaque article vendu a sa fiche : nom, catégorie, prix d'achat, prix de vente, stock de départ et seuil d'alerte. Pour un produit vendu au carton et à l'unité, notez les deux formats (un carton de 24 = 24 unités) : le stock reste juste quelle que soit la façon de vendre.</p>
+
+<h2>2. Noter chaque entrée et chaque sortie</h2>
+<ul class="checks"><li><strong>Livraison du fournisseur</strong> : une entrée, avec la quantité reçue et le prix payé. Comptez la livraison avant de signer le bon.</li><li><strong>Vente</strong> : une sortie, au moment de la vente, pas le soir de mémoire.</li><li><strong>Perte, casse, produit périmé, vol</strong> : une sortie avec son motif.</li><li><strong>Retour d'un client</strong> : une entrée si l'article peut être revendu.</li></ul>
+
+<h2>3. Fixer un seuil d'alerte</h2>
+<p>Le seuil d'alerte est la quantité en dessous de laquelle il faut recommander. Une règle simple : <strong>ventes moyennes par jour × jours de livraison + une petite réserve</strong>.</p>
+<p>Exemple : vous vendez 6 paquets de sucre par jour et le grossiste livre en 3 jours. 6 × 3 = 18, plus une réserve de 6 : le seuil est de <strong>24 paquets</strong>. Sous 24, vous commandez.</p>
+
+<h2>4. Surveiller les dates de péremption</h2>
+<p>Rangez devant les produits qui périment le plus tôt : <strong>premier périmé, premier sorti</strong>. Chaque semaine, regardez les produits qui périment dans le mois pour les mettre en avant ou en promotion avant qu'il ne soit trop tard.</p>
+
+<h2>5. Compter régulièrement</h2>
+<p>Comptez chaque mois les produits qui comptent le plus (ceux qui se vendent le plus, ceux qui coûtent cher, ceux qui disparaissent souvent) et, une fois par an, tout le magasin. Le guide <a href="/guides/faire-inventaire-superette/">Faire l'inventaire d'une supérette</a> donne la marche à suivre.</p>
+
+<h2>Avec GestiMarket</h2>
+<ul class="checks"><li>Chaque vente en caisse décompte le stock, au carton ou à l'unité.</li><li>Une réception de fournisseur augmente le stock et recalcule le prix d'achat moyen.</li><li><strong>Ajuster</strong> : inventaire, ou perte, casse, péremption, vol. Chaque mouvement est noté avec son auteur.</li><li>La page <strong>Stock &amp; inventaire</strong> montre les produits en rupture, ceux sous leur seuil, ceux qui périment bientôt, et la valeur du stock au prix d'achat et au prix de vente.</li><li>Couleurs et tailles : chaque combinaison (par exemple Rouge, M) a son propre stock.</li><li>Un catalogue existant s'importe depuis Excel (fichier CSV).</li><li>Tout marche sur un téléphone Android ou un PC, même sans Internet.</li></ul>
+
+    <h2>Questions fréquentes</h2>
+    <details class="q"><summary>Comment calculer le seuil d&#x27;alerte d&#x27;un produit ?</summary><p>Multipliez les ventes moyennes par jour par le nombre de jours que met la livraison, puis ajoutez une petite réserve. Exemple : 6 paquets par jour × 3 jours = 18, plus 6 de réserve : seuil de 24 paquets.</p></details><details class="q"><summary>Faut-il un ordinateur pour gérer son stock ?</summary><p>Non. GestiMarket marche sur un téléphone ou une tablette Android, même sans Internet. Un PC Windows peut être ajouté plus tard.</p></details><details class="q"><summary>À quelle fréquence faut-il compter le stock ?</summary><p>Les produits importants chaque mois, tout le magasin au moins une fois par an, et dès qu&#x27;un écart paraît anormal.</p></details>
+  </div>
+</section>
+<section class="block band">
+  <div class="wrap">
+    <h2>À lire aussi</h2>
+    <div class="grid"><a class="card" href="/guides/faire-inventaire-superette/"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>Faire l'inventaire d'une supérette, pas à pas</h3><p>Préparer, compter zone par zone, saisir les écarts et en tirer des leçons.</p><span class="more">En savoir plus →</span></a><a class="card" href="/guides/vente-a-credit-dettes-clients/"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Vente à crédit : suivre les dettes des clients sans cahier</h3><p>Plafond par client, versements, avances et relevé : encadrer le crédit pour ne plus perdre d'argent.</p><span class="more">En savoir plus →</span></a><a class="card" href="/guides/choisir-logiciel-caisse-mali/"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/></svg></span>Choisir un logiciel de caisse au Mali : les 10 questions à poser</h3><p>Sans Internet, appareils, mobile money, crédit, stock, données, prix total en FCFA : la liste avant d'acheter.</p><span class="more">En savoir plus →</span></a></div>
+    <p style="margin-top:14px"><a href="/guides/">Tous les guides</a></p>
+  </div>
+</section>
+<section class="block"><div class="wrap"><div class="cta-band">
+    <div><h2>Voir GestiMarket dans votre boutique</h2><p>Eden Dev vous montre GestiMarket avec vos produits, sur votre PC ou votre téléphone. Écrivez-nous sur WhatsApp.</p></div>
+    <div class="btns">
+      <a class="btn btn-primary" href="https://wa.me/22397126202?text=Bonjour%20Eden%20Dev%2C%20je%20voudrais%20une%20d%C3%A9monstration%20de%20GestiMarket%20pour%20ma%20boutique." rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Demander une démonstration</a>
+      <a class="btn btn-outline" href="/telecharger/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger</a>
+    </div></div></div></section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <strong style="color:var(--ink)">Eden Dev</strong><br>
+        WhatsApp et téléphone : <a href="https://wa.me/22397126202" rel="noopener">+223 97 12 62 02</a><br>
+        E-mail : <a href="mailto:edendev.gestimarket@gmail.com">edendev.gestimarket@gmail.com</a><br>
+        <a href="https://wa.me/22397126202?text=Bonjour%20Eden%20Dev%2C%20je%20voudrais%20une%20d%C3%A9monstration%20de%20GestiMarket%20pour%20ma%20boutique." rel="noopener">Demander une démonstration</a><br>
+        <a href="/a-propos/">À propos d'Eden Dev</a>
+      </div>
+      <div>
+        <strong style="color:var(--ink)">GestiMarket</strong><br>
+        <a href="/plan-3d/">Plan 2D et 3D</a><br>
+        <a href="/tarifs/">Tarifs</a><br>
+        <a href="/fonctionnement/">Fonctionnement, sécurité, sauvegardes</a><br>
+        <a href="/faq/">Questions fréquentes</a><br>
+        <a href="/guides/">Guides pratiques</a><br>
+        <a href="/pays-et-paiements/">Pays et paiements</a><br>
+        <a href="/telecharger/">Télécharger</a><br>
+        <a href="https://github.com/lasscientifique/gestimarket/releases/download/aide/GestiMarket_manuel_fr.pdf" rel="noopener">Manuel d'utilisation (PDF)</a>
+      </div>
+      <div>
+        <strong style="color:var(--ink)">Pour votre commerce</strong><br>
+        <a href="/logiciel-caisse-boutique/">Petite boutique</a><br><a href="/logiciel-superette-supermarche/">Supérette et supermarché</a><br><a href="/logiciel-magasin-specialise/">Magasin spécialisé</a><br><a href="/logiciel-gestion-depot/">Dépôt et grossiste</a>
+      </div>
+    </div>
+    <p class="legal">GestiMarket est un logiciel d'Eden Dev (Mali). Les captures viennent de la vraie application, avec une boutique de démonstration.</p>
+  </div>
+</footer>
+</body>
+</html>
