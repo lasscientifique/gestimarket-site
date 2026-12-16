@@ -1,0 +1,15 @@
+/* Page d'accord de l'assistant IA : cachée tant que le script n'a pas vérifié qu'elle n'est pas dans un cadre. */
+html { visibility: hidden; }
+html.visible { visibility: visible; }
+.form { display: grid; gap: 12px; margin-top: 16px; }
+.form label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+.form input { font: inherit; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+.form input:focus { outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green); }
+.linkbtn { background: none; border: none; padding: 0; color: var(--green); font: inherit; text-decoration: underline; cursor: pointer; }
+.client { display: flex; gap: 12px; align-items: center; margin: 6px 0 14px; }
+.client img { width: 44px; height: 44px; border-radius: 10px; }
+.facts { margin: 12px 0; padding-left: 20px; }
+.facts li { margin: 6px 0; }
+.small { font-size: 14px; color: var(--muted); }
+.lang { float: right; font-size: 14px; }
+.panel .btns { margin-top: 18px; }

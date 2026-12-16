@@ -1,8 +1,9 @@
 # gestimarket.shop : moteurs de recherche et assistants IA bienvenus.
-# Seules les pages des liens personnels (/t/) restent privées.
+# Seules les pages des liens personnels (/t/) et la page d'accord de l'assistant IA (/autoriser/) restent privées.
 
 User-agent: *
 Disallow: /t/
+Disallow: /autoriser/
 Allow: /
 
 # Recherche et assistants IA (ChatGPT, Claude, Perplexity, Gemini, Apple) : tout le site public.
@@ -20,6 +21,7 @@ User-agent: Google-Extended
 User-agent: Applebot
 User-agent: Applebot-Extended
 Disallow: /t/
+Disallow: /autoriser/
 Allow: /
 
 Sitemap: https://gestimarket.shop/sitemap.xml

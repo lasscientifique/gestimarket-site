@@ -4,8 +4,11 @@
     python outils/generer_site.py
 
 Pages écrites ici : accueil, plan-3d, tarifs, fonctionnement, faq, les 4 pages par type de commerce,
-pays-et-paiements, a-propos et la rubrique guides/ (articles dans outils/guides.py).
-Écrites à la main (seul leur en-tête est remis à jour) : telecharger/. Non touchées : t/ et 404.html.
+pays-et-paiements, a-propos, la rubrique guides/ (articles dans outils/guides.py), assistant-ia, et en anglais
+en/ai-assistant ; confidentialite, conditions, en/privacy et en/terms reprennent les textes livrés avec
+l'application (gestimarket-src/gestimarket/docs/conditions, ou le dossier donné par GM_APP_DOCS).
+Écrites à la main (seul leur en-tête est remis à jour) : telecharger/. Non touchées : t/, autoriser/ (page d'accord
+de l'assistant IA) et 404.html.
 
 Règle : n'annoncer que ce que GestiMarket fait vraiment (vérifié dans le code et le manuel). Pas de faux
 témoignages : la section « Ils utilisent GestiMarket » n'arrive qu'avec l'accord écrit de vraies boutiques.
@@ -28,6 +31,9 @@ TEL_LISIBLE = "+223 97 12 62 02"
 EMAIL = "edendev.gestimarket@gmail.com"
 INDEXNOW_KEY = "00dce46399701ce038f4389d8470038e"
 MANUEL = "https://github.com/lasscientifique/gestimarket/releases/download/aide/GestiMarket_manuel_fr.pdf"
+MCP_URL = "https://mcp.gestimarket.shop/mcp"  # connecteur de l'assistant IA (0.41)
+APP_DOCS = os.environ.get("GM_APP_DOCS") or os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "gestimarket-src", "gestimarket", "docs", "conditions")
 
 PRIX = [  # gm_plans (Supabase), FCFA par mois
     ("STARTER", 5000, "1 poste (un PC ou un téléphone)"),
@@ -244,6 +250,7 @@ PIED = f"""<footer id="contact">
         <a href="/faq/">Questions fréquentes</a><br>
         <a href="/guides/">Guides pratiques</a><br>
         <a href="/pays-et-paiements/">Pays et paiements</a><br>
+        <a href="/assistant-ia/">Assistant IA (Claude, ChatGPT)</a><br>
         <a href="/telecharger/">Télécharger</a><br>
         <a href="{MANUEL}" rel="noopener">Manuel d'utilisation (PDF)</a>
       </div>
@@ -252,7 +259,44 @@ PIED = f"""<footer id="contact">
         {"<br>".join(f'<a href="{c}">{n}</a>' for c, n, _ in SEGMENTS)}
       </div>
     </div>
-    <p class="legal">GestiMarket est un logiciel d'Eden Dev (Mali). Les captures viennent de la vraie application, avec une boutique de démonstration.</p>
+    <p class="legal">GestiMarket est un logiciel d'Eden Dev (Mali). Les captures viennent de la vraie application, avec une boutique de démonstration.
+      · <a href="/confidentialite/">Données personnelles</a> · <a href="/conditions/">Conditions d'utilisation</a></p>
+  </div>
+</footer>"""
+
+
+def entete_en():
+    return """<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="40" height="40"><div><strong>GestiMarket</strong><span>by Eden Dev</span></div></a>
+    <nav aria-label="Main menu">
+      <a href="/en/ai-assistant/">AI assistant</a>
+      <a href="/en/privacy/">Privacy</a>
+      <a href="/en/terms/">Terms</a>
+      <a href="/" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>"""
+
+
+PIED_EN = f"""<footer id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <strong style="color:var(--ink)">Eden Dev</strong><br>
+        WhatsApp and phone: <a href="https://wa.me/{WA_NUM}" rel="noopener">{TEL_LISIBLE}</a><br>
+        E-mail: <a href="mailto:{EMAIL}">{EMAIL}</a><br>
+        Bamako, Mali
+      </div>
+      <div>
+        <strong style="color:var(--ink)">GestiMarket</strong><br>
+        <a href="/en/ai-assistant/">AI assistant (Claude, ChatGPT)</a><br>
+        <a href="/en/privacy/">Privacy policy</a><br>
+        <a href="/en/terms/">Terms of use and licence</a><br>
+        <a href="/" lang="fr">Site in French</a>
+      </div>
+    </div>
+    <p class="legal">GestiMarket is point-of-sale, stock and shop-layout software by Eden Dev (Mali), in French and English.</p>
   </div>
 </footer>"""
 
@@ -261,7 +305,8 @@ PAGES = []  # (chemin, priorité) pour le sitemap
 
 
 def ecrire(chemin, titre, description, corps, *, partage="partage-accueil.jpg", ld=(), fil=None,
-           priorite="0.8", titre_og=None, type_og="website"):
+           priorite="0.8", titre_og=None, type_og="website", lang="fr", versions=None):
+    """versions : {"fr": "/chemin/", "en": "/en/chemin/"} pour les liens hreflang entre les deux langues."""
     url = SITE + chemin
     graph = [ORG, WEBSITE, *ld]
     if fil:
@@ -271,9 +316,11 @@ def ecrire(chemin, titre, description, corps, *, partage="partage-accueil.jpg", 
     miettes = ""
     if fil and len(fil) > 1:
         morceaux = [f'<a href="{c}">{html.escape(n)}</a>' for n, c in fil[:-1]] + [html.escape(fil[-1][0])]
-        miettes = f'<nav class="crumbs wrap" aria-label="Fil d\'Ariane">{" › ".join(morceaux)}</nav>'
+        etiquette = "Breadcrumb" if lang == "en" else "Fil d\'Ariane"
+        miettes = f'<nav class="crumbs wrap" aria-label="{etiquette}">{" › ".join(morceaux)}</nav>'
+    autres = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{c}">\n' for l, c in (versions or {}).items())
     page = f"""<!DOCTYPE html>
-<html lang="fr">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -281,9 +328,9 @@ def ecrire(chemin, titre, description, corps, *, partage="partage-accueil.jpg", 
 <meta name="description" content="{html.escape(description)}">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="{type_og}">
+{autres}<meta property="og:type" content="{type_og}">
 <meta property="og:site_name" content="GestiMarket">
-<meta property="og:locale" content="fr_FR">
+<meta property="og:locale" content="{"en_US" if lang == "en" else "fr_FR"}">
 <meta property="og:title" content="{html.escape(titre_og or titre)}">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:image" content="{SITE}/assets/img/{partage}">
@@ -300,12 +347,12 @@ def ecrire(chemin, titre, description, corps, *, partage="partage-accueil.jpg", 
 </script>
 </head>
 <body>
-{entete(chemin)}
+{entete_en() if lang == "en" else entete(chemin)}
 {miettes}
 <main>
 {corps}
 </main>
-{PIED}
+{PIED_EN if lang == "en" else PIED}
 </body>
 </html>
 """
@@ -738,7 +785,8 @@ ecrire("/fonctionnement/", "Comment fonctionne GestiMarket : sans Internet, rés
              "<strong>Protection par mot de passe</strong> au choix : chaque copie est chiffrée, illisible sans ce mot de passe, même perdue avec une clé USB.",
              "<strong>Restauration</strong> en quelques étapes, avec le code PIN de l'administrateur. Les données actuelles sont d'abord mises de côté. Elle sert aussi à changer de téléphone ou à passer du téléphone au PC."])}
     <h2 id="donnees">Vos données restent chez vous</h2>
-    <p>Les ventes, produits, stocks et clients sont enregistrés dans la boutique (sur le PC ou le téléphone serveur), jamais chez Eden Dev. Seuls le compte de la boutique (e-mail, nom, pays, ville) et la licence passent par Internet.</p>
+    <p>Les ventes, produits, stocks et clients sont enregistrés dans la boutique (sur l'appareil serveur : PC, tablette ou téléphone), jamais chez Eden Dev. Seuls le compte de la boutique (e-mail, nom, pays, ville) et la licence passent par Internet.</p>
+    <p>Si vous activez l'<a href="/assistant-ia/">assistant IA</a> (PRO et BUSINESS), les chiffres que vous lui demandez passent par la passerelle d'Eden Dev sans y être gardés, puis partent chez l'assistant choisi (Claude, ChatGPT…). Détails : <a href="/confidentialite/">données personnelles</a>.</p>
   </div>
 </section>
 {bandeau_demo()}""")
@@ -955,7 +1003,8 @@ ETAPES = [
     ("Décembre 2026", ["Article libre : vendre un article qui n'a pas encore de fiche (0.36)",
                        "Le site gestimarket.shop et l'application Android signée par Eden Dev (0.37)",
                        "Versions du plan du magasin (0.38)",
-                       "Plan pour restaurants, pâtisseries et bars, et commandes à l'avance avec acompte (0.39 et 0.40)"]),
+                       "Plan pour restaurants, pâtisseries et bars, et commandes à l'avance avec acompte (0.39 et 0.40)",
+                       "Assistant IA : posez vos questions sur la boutique à Claude ou ChatGPT, en lecture seule (0.41)"]),
 ]
 ecrire("/a-propos/", "À propos d'Eden Dev, l'éditeur malien de GestiMarket",
        "Eden Dev est l'éditeur malien de GestiMarket, logiciel de caisse, de stock et de plan 3D du magasin pour les commerces "
@@ -972,7 +1021,7 @@ ecrire("/a-propos/", "À propos d'Eden Dev, l'éditeur malien de GestiMarket",
     <h2>Pourquoi GestiMarket</h2>
     <p>Beaucoup de commerces tiennent encore leurs ventes, leur stock et leurs crédits dans des cahiers, avec des coupures d'Internet fréquentes et des clients qui paient de plus en plus par téléphone. GestiMarket est pensé pour ces conditions : il marche sans Internet, sur un simple téléphone Android comme sur un PC, et il connaît le mobile money de la région.</p>
     <h2>Nos engagements</h2>
-    {coches(["<strong>Vos données restent dans la boutique</strong>, sur votre PC ou votre téléphone, jamais chez Eden Dev.",
+    {coches(["<strong>Vos données restent dans la boutique</strong>, sur votre PC, votre tablette ou votre téléphone, jamais gardées chez Eden Dev.",
              "<strong>La boutique ne s'arrête pas</strong> quand Internet coupe.",
              "<strong>Des logiciels signés</strong> par Eden Dev, et des mises à jour vérifiées avant d'être installées.",
              "<strong>Des prix publics</strong>, en francs CFA, sans frais de mise en place.",
@@ -1060,6 +1109,251 @@ for g in GUIDES:
 </section>
 {bandeau_demo()}""")
 
+# ───────────────────────────── assistant IA (0.41), données personnelles, conditions ─────────────────────────────
+def md_html(texte, decalage=0):
+    """Markdown simple des textes livrés avec l'application (titres, listes, tableaux, gras) → HTML."""
+    def enligne(t):
+        return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html.escape(t, quote=False))
+    out, liste, table = [], [], []
+
+    def vider():
+        if liste:
+            out.append("<ul>" + "".join(f"<li>{enligne(x)}</li>" for x in liste) + "</ul>")
+            liste.clear()
+        if table:
+            tete, *lignes = table
+            out.append('<div class="tablewrap"><table class="t"><tr>' + "".join(f"<th>{enligne(c)}</th>" for c in tete)
+                       + "</tr>" + "".join("<tr>" + "".join(f"<td>{enligne(c)}</td>" for c in r) + "</tr>" for r in lignes)
+                       + "</table></div>")
+            table.clear()
+    for brut in texte.splitlines():
+        ligne = brut.strip()
+        if ligne.startswith("|"):
+            cellules = [c.strip() for c in ligne.strip("|").split("|")]
+            if not all(re.fullmatch(r":?-+:?", c) for c in cellules):
+                if liste:
+                    vider()
+                table.append(cellules)
+            continue
+        if ligne.startswith("- "):
+            if table:
+                vider()
+            liste.append(ligne[2:])
+            continue
+        vider()
+        if not ligne:
+            continue
+        m = re.match(r"(#+) (.*)", ligne)
+        if m:
+            n = min(len(m.group(1)) + decalage, 4)
+            out.append(f"<h{n}>{enligne(m.group(2))}</h{n}>")
+        else:
+            out.append(f"<p>{enligne(ligne)}</p>")
+    vider()
+    return "\n".join(out)
+
+
+def texte_app(langue, nom):
+    """(titre, corps) d'un texte de docs/conditions : la première ligne « # Titre » est le titre."""
+    with open(os.path.join(APP_DOCS, langue, nom), encoding="utf-8") as f:
+        t = f.read().strip()
+    premiere, _, reste = t.partition("\n")
+    return premiere.lstrip("# ").strip(), reste
+
+
+OUTILS_IA = [  # outils du connecteur (passerelle gm-mcp), tous en lecture seule
+    ("list_shops", "Vos boutiques, et si leur appareil serveur est en ligne.", "Your shops, and whether their server device is online."),
+    ("get_sales_summary", "Chiffre d'affaires, nombre de ventes, marge, remises, part à crédit, moyens de paiement, jour par jour.",
+     "Revenue, number of sales, margin, discounts, credit part, payment methods, day by day."),
+    ("get_top_products", "Produits les plus vendus : quantité, montant, marge.", "Best-selling products: quantity, revenue, margin."),
+    ("get_stock_alerts", "Ruptures, stock bas, péremptions proches, valeur du stock.", "Out of stock, low stock, expiry dates soon, stock value."),
+    ("search_products", "Prix, stock, fournisseur et place dans le magasin (meuble, étage, case).",
+     "Price, stock, supplier and place in the shop (fixture, level, slot)."),
+    ("list_customer_debts", "Qui doit combien, et fonds déposés par les clients (nom et montants seulement).",
+     "Who owes how much, and funds deposited by customers (name and amounts only)."),
+    ("get_customer_statement", "Relevé d'un client : achats à crédit, paiements, solde.", "A customer's statement: credit purchases, payments, balance."),
+    ("list_pickup_orders", "Commandes à retirer : aujourd'hui, demain, en retard, prêtes ; acomptes.",
+     "Orders to collect: today, tomorrow, late, ready; deposits."),
+    ("get_cash_status", "Caisses ouvertes et clôturées, écarts de caisse.", "Open and closed tills, till differences."),
+]
+VERSIONS_IA = {"fr": "/assistant-ia/", "en": "/en/ai-assistant/"}
+VERSIONS_DONNEES = {"fr": "/confidentialite/", "en": "/en/privacy/"}
+VERSIONS_CONDITIONS = {"fr": "/conditions/", "en": "/en/terms/"}
+FIL_IA = [ACCUEIL, ("Assistant IA", "/assistant-ia/")]
+
+ecrire("/assistant-ia/", "Assistant IA : vos chiffres de boutique dans Claude ou ChatGPT | GestiMarket",
+       "Posez vos questions sur votre boutique à Claude ou ChatGPT : ventes du jour, ruptures, dettes des clients, commandes, "
+       "caisses. Connecteur GestiMarket en lecture seule, formules PRO et BUSINESS.",
+       fil=FIL_IA, priorite="0.7", versions=VERSIONS_IA,
+       ld=[APP, {"@type": "WebPage", "url": f"{SITE}/assistant-ia/", "name": "Assistant IA de GestiMarket", "inLanguage": "fr"}],
+       corps=f"""
+<div class="wrap page-head">
+  <h1>Assistant IA : demandez vos chiffres à Claude ou ChatGPT</h1>
+  <p>Depuis GestiMarket 0.41, votre assistant IA peut lire votre boutique au moment où vous lui posez une question. Il ne peut rien vendre, rien modifier, rien effacer. Inclus dans les formules PRO et BUSINESS.</p>
+</div>
+<section class="block">
+  <div class="wrap prose">
+    <h2>Ce que vous pouvez demander</h2>
+    {coches(["« Combien j'ai vendu aujourd'hui, et combien en Orange Money ? »",
+             "« Quels produits sont en rupture ou bientôt périmés ? »",
+             "« Où est rangé le lait en poudre, et combien il en reste ? »",
+             "« Qui me doit de l'argent ? Montre-moi le relevé d'Awa. »",
+             "« Quelles commandes sont à retirer demain ? »",
+             "« La caisse d'hier soir avait-elle un écart ? »",
+             "« Quels sont mes 10 produits les plus vendus ce mois-ci ? »"])}
+    <p>L'assistant répond avec les chiffres de la boutique, dans votre langue. Il peut aussi les comparer, les expliquer ou en faire un tableau.</p>
+    <h2>Ce qu'il ne peut pas faire</h2>
+    {coches(["Vendre, modifier ou effacer quoi que ce soit : il lit seulement.",
+             "Voir le téléphone ou l'adresse de vos clients : seulement leur nom et les montants.",
+             "Voir une catégorie que vous n'avez pas cochée (ventes, stock et produits, clients, commandes, caisses).",
+             "Lire la boutique quand son appareil serveur est éteint ou sans Internet."])}
+    <h2>Mettre en marche, en 3 étapes</h2>
+    <h3>1. Dans GestiMarket</h3>
+    <p>Sur l'appareil serveur de la boutique, avec le compte administrateur : <strong>Paramètres → Réseau & mobile → Assistant IA</strong>. Cochez « Autoriser un assistant IA à lire la boutique », choisissez ce qu'il peut voir, puis enregistrez. L'accès depuis Internet doit être en marche.</p>
+    <h3>2. Dans votre assistant</h3>
+    <p><strong>Claude</strong> (claude.ai ou application) : Paramètres → Connecteurs → Ajouter un connecteur personnalisé. Nom : GestiMarket. Adresse :</p>
+    <p><code>{MCP_URL}</code></p>
+    <p><strong>ChatGPT</strong> : l'ajout d'un connecteur par son adresse dépend de votre abonnement ChatGPT (mode développeur). Utilisez la même adresse.</p>
+    <h3>3. Connectez-vous</h3>
+    <p>L'assistant ouvre la page d'accord de GestiMarket. Connectez-vous avec le compte GestiMarket de la boutique (e-mail ou numéro WhatsApp), puis cliquez « Autoriser ». C'est fait : posez votre question.</p>
+    <h2>Sécurité et confidentialité</h2>
+    {coches(["<strong>Seul le compte propriétaire</strong> de la boutique peut connecter un assistant. L'appareil serveur vérifie le compte à chaque question.",
+             "<strong>Rien n'est gardé chez Eden Dev</strong> : la passerelle fait passer la question et la réponse sans les enregistrer. Elle garde seulement l'heure des questions, une heure, pour limiter leur nombre (120 par heure).",
+             "Les chiffres demandés partent chez l'éditeur de l'assistant choisi (Anthropic pour Claude, OpenAI pour ChatGPT), selon ses propres règles.",
+             "<strong>Chaque question est notée</strong> dans le journal d'activité de la boutique, et GestiMarket affiche le nombre de questions des 30 derniers jours.",
+             "<strong>Couper l'accès</strong> : décochez la case dans GestiMarket et enregistrez, c'est immédiat. Retirez aussi le connecteur dans l'assistant."])}
+    <p>Les réponses sont rédigées par l'assistant et peuvent contenir des erreurs : avant une décision importante, vérifiez dans GestiMarket. Détails : <a href="/confidentialite/">données personnelles</a> et <a href="/conditions/">conditions d'utilisation</a>.</p>
+    <h2>Les outils du connecteur</h2>
+    <p>Tous en lecture seule. L'assistant choisit lui-même l'outil qui répond à votre question.</p>
+    <div class="tablewrap"><table class="t"><tr><th>Outil</th><th>Ce qu'il lit</th></tr>
+      {"".join(f"<tr><td><code>{n}</code></td><td>{fr}</td></tr>" for n, fr, _ in OUTILS_IA)}
+    </table></div>
+    <h2>Prix</h2>
+    <p>Inclus sans supplément dans les formules <a href="/tarifs/">PRO et BUSINESS</a>. L'assistant lui-même (Claude, ChatGPT) a ses propres formules, gratuites ou payantes, chez son éditeur.</p>
+    <p lang="en"><a href="/en/ai-assistant/">Read this page in English</a></p>
+  </div>
+</section>
+{bandeau_demo()}""")
+
+ecrire("/en/ai-assistant/", "AI assistant: your shop's figures in Claude or ChatGPT | GestiMarket",
+       "Ask Claude or ChatGPT about your shop: today's sales, out-of-stock products, customer debts, orders, tills. "
+       "Read-only GestiMarket connector, PRO and BUSINESS plans.",
+       lang="en", versions=VERSIONS_IA, priorite="0.5",
+       fil=[("Home", "/"), ("AI assistant", "/en/ai-assistant/")],
+       ld=[APP, {"@type": "WebPage", "url": f"{SITE}/en/ai-assistant/", "name": "GestiMarket AI assistant", "inLanguage": "en"}],
+       corps=f"""
+<div class="wrap page-head">
+  <h1>AI assistant: ask Claude or ChatGPT for your shop's figures</h1>
+  <p>Since GestiMarket 0.41, your AI assistant can read your shop at the moment you ask a question. It cannot sell, change or delete anything. Included in the PRO and BUSINESS plans.</p>
+</div>
+<section class="block">
+  <div class="wrap prose">
+    <p>GestiMarket is point-of-sale, stock and shop-layout software by Eden Dev (Mali), used by shops, mini-markets, supermarkets and wholesalers in West Africa. It works on Windows PCs and Android phones and tablets, even without Internet: one device is the shop's server and keeps the data.</p>
+    <h2>What you can ask</h2>
+    {coches(["“How much did I sell today, and how much by Orange Money?”",
+             "“Which products are out of stock or expiring soon?”",
+             "“Where is the powdered milk, and how much is left?”",
+             "“Who owes me money? Show me Awa's statement.”",
+             "“Which orders are to be collected tomorrow?”",
+             "“Was there a difference in last night's till?”",
+             "“What are my 10 best-selling products this month?”"])}
+    <h2>What it cannot do</h2>
+    {coches(["Sell, change or delete anything: it only reads.",
+             "See your customers' phone numbers or addresses: only their name and amounts.",
+             "See a category you have not ticked (sales, stock and products, customers, orders, tills).",
+             "Read the shop when its server device is off or offline."])}
+    <h2>Set it up in 3 steps</h2>
+    <h3>1. In GestiMarket</h3>
+    <p>On the shop's server device, with the administrator account: <strong>Settings → Network & mobile → AI assistant</strong>. Tick “Allow an AI assistant to read the shop”, choose what it can see, then save. Internet access must be running.</p>
+    <h3>2. In your assistant</h3>
+    <p><strong>Claude</strong> (claude.ai or app): Settings → Connectors → Add custom connector. Name: GestiMarket. URL:</p>
+    <p><code>{MCP_URL}</code></p>
+    <p><strong>ChatGPT</strong>: adding a connector by its URL depends on your ChatGPT plan (developer mode). Use the same URL.</p>
+    <h3>3. Sign in</h3>
+    <p>The assistant opens GestiMarket's consent page. Sign in with the shop's GestiMarket account (e-mail or WhatsApp number), then click “Allow”. Done: ask your question.</p>
+    <h2>Security and privacy</h2>
+    {coches(["<strong>Only the account that owns the shop</strong> can connect an assistant. The server device checks the account on every question.",
+             "<strong>Nothing is kept at Eden Dev</strong>: the gateway passes the question and answer through without storing them. It only keeps the time of the questions, for one hour, to limit their number (120 per hour).",
+             "The figures asked for go to the publisher of the chosen assistant (Anthropic for Claude, OpenAI for ChatGPT), under its own rules.",
+             "<strong>Each question is recorded</strong> in the shop's activity log, and GestiMarket shows the number of questions in the last 30 days.",
+             "<strong>Cutting access</strong>: untick the box in GestiMarket and save, it is immediate. Also remove the connector in the assistant."])}
+    <p>Answers are written by the assistant and may contain mistakes: before an important decision, check in GestiMarket. Details: <a href="/en/privacy/">privacy policy</a> and <a href="/en/terms/">terms of use</a>.</p>
+    <h2>Connector tools</h2>
+    <p>All read-only. The assistant picks the tool that answers your question.</p>
+    <div class="tablewrap"><table class="t"><tr><th>Tool</th><th>What it reads</th></tr>
+      {"".join(f"<tr><td><code>{n}</code></td><td>{en}</td></tr>" for n, _, en in OUTILS_IA)}
+    </table></div>
+    <h2>Price and support</h2>
+    <p>Included at no extra cost in the PRO and BUSINESS plans. The assistant itself (Claude, ChatGPT) has its own free or paid plans from its publisher.</p>
+    <p>Support: WhatsApp <a href="https://wa.me/{WA_NUM}" rel="noopener">{TEL_LISIBLE}</a> or <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+  </div>
+</section>""")
+
+titre_fr, donnees_fr = texte_app("fr", "3-donnees.md")
+titre_en, donnees_en = texte_app("en", "3-privacy.md")
+ecrire("/confidentialite/", "Données personnelles et confidentialité | GestiMarket",
+       "Quelles données Eden Dev reçoit pour GestiMarket, pourquoi, où elles sont et combien de temps ; les données de vos "
+       "clients ; l'assistant IA ; vos droits.",
+       fil=[ACCUEIL, (titre_fr, "/confidentialite/")], priorite="0.4", versions=VERSIONS_DONNEES, corps=f"""
+<div class="wrap page-head">
+  <h1>{html.escape(titre_fr)}</h1>
+  <p>Le texte livré avec l'application GestiMarket (Paramètres → Aide, conditions et licence).</p>
+</div>
+<section class="block">
+  <div class="wrap prose">
+    {md_html(donnees_fr)}
+    <p lang="en"><a href="/en/privacy/">English version</a></p>
+  </div>
+</section>""")
+ecrire("/en/privacy/", "Privacy policy | GestiMarket",
+       "What data Eden Dev receives for GestiMarket, why, where it is kept and for how long; your customers' data; the AI "
+       "assistant; your rights.",
+       lang="en", versions=VERSIONS_DONNEES, priorite="0.3", fil=[("Home", "/"), ("Privacy policy", "/en/privacy/")], corps=f"""
+<div class="wrap page-head">
+  <h1>Privacy policy</h1>
+  <p>The text shipped with the GestiMarket app (Settings → Help, terms and licence). The French version prevails.</p>
+</div>
+<section class="block">
+  <div class="wrap prose">
+    <h2>{html.escape(titre_en)}</h2>
+    {md_html(donnees_en, 1)}
+  </div>
+</section>""")
+
+cgu_fr, licence_fr = texte_app("fr", "1-conditions.md"), texte_app("fr", "2-licence.md")
+cgu_en, licence_en = texte_app("en", "1-terms.md"), texte_app("en", "2-licence.md")
+ecrire("/conditions/", "Conditions d'utilisation et licence | GestiMarket",
+       "Conditions générales d'utilisation et contrat de licence de GestiMarket, le logiciel de caisse et de stock d'Eden Dev.",
+       fil=[ACCUEIL, ("Conditions d'utilisation", "/conditions/")], priorite="0.4", versions=VERSIONS_CONDITIONS, corps=f"""
+<div class="wrap page-head">
+  <h1>Conditions d'utilisation et licence</h1>
+  <p>Les textes livrés avec l'application GestiMarket (Paramètres → Aide, conditions et licence). Voir aussi les <a href="/confidentialite/">données personnelles</a>.</p>
+</div>
+<section class="block">
+  <div class="wrap prose">
+    <h2>{html.escape(cgu_fr[0])}</h2>
+    {md_html(cgu_fr[1], 1)}
+    <h2>{html.escape(licence_fr[0])}</h2>
+    {md_html(licence_fr[1], 1)}
+    <p lang="en"><a href="/en/terms/">English version</a></p>
+  </div>
+</section>""")
+ecrire("/en/terms/", "Terms of use and licence | GestiMarket",
+       "Terms of use and licence agreement of GestiMarket, point-of-sale and stock software by Eden Dev.",
+       lang="en", versions=VERSIONS_CONDITIONS, priorite="0.3", fil=[("Home", "/"), ("Terms of use", "/en/terms/")], corps=f"""
+<div class="wrap page-head">
+  <h1>Terms of use and licence</h1>
+  <p>The texts shipped with the GestiMarket app (Settings → Help, terms and licence). The French version prevails. See also the <a href="/en/privacy/">privacy policy</a>.</p>
+</div>
+<section class="block">
+  <div class="wrap prose">
+    <h2>{html.escape(cgu_en[0])}</h2>
+    {md_html(cgu_en[1], 1)}
+    <h2>{html.escape(licence_en[0])}</h2>
+    {md_html(licence_en[1], 1)}
+  </div>
+</section>""")
+
 # ───────────────────────────── en-tête de la page Télécharger (écrite à la main) ─────────────────────────────
 tel_page = os.path.join(RACINE, "telecharger", "index.html")
 with open(tel_page, encoding="utf-8") as f:
@@ -1085,11 +1379,11 @@ ROBOTS_IA = ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "GPTBot", 
              "ClaudeBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended"]
 with open(os.path.join(RACINE, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
     f.write("# gestimarket.shop : moteurs de recherche et assistants IA bienvenus.\n"
-            "# Seules les pages des liens personnels (/t/) restent privées.\n\n"
-            "User-agent: *\nDisallow: /t/\nAllow: /\n\n"
+            "# Seules les pages des liens personnels (/t/) et la page d'accord de l'assistant IA (/autoriser/) restent privées.\n\n"
+            "User-agent: *\nDisallow: /t/\nDisallow: /autoriser/\nAllow: /\n\n"
             "# Recherche et assistants IA (ChatGPT, Claude, Perplexity, Gemini, Apple) : tout le site public.\n")
     f.write("".join(f"User-agent: {r}\n" for r in ROBOTS_IA))
-    f.write(f"Disallow: /t/\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    f.write(f"Disallow: /t/\nDisallow: /autoriser/\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
 GUIDES_LLMS = "\n".join(f"- [{g['h1']}]({SITE}/guides/{g['slug']}/): {g['court']}" for g in GUIDES)
 LLMS = f"""# GestiMarket
@@ -1103,6 +1397,7 @@ Points clés :
 - Stock : alertes de rupture et de péremption, inventaire, réceptions fournisseurs (prix d'achat moyen), vente au carton ou à l'unité, déclinaisons (couleur, taille…).
 - Plan 2D et 3D du magasin : meubles à leurs dimensions, plan du bâtiment en fond, générateur de plan. Chaque produit est rangé dans un meuble, à un étage du meuble et dans une case. La recherche « Où est ce produit ? » montre le meuble sur le plan, en 3D avec le chemin, ou en visite guidée.
 - Fonctionnement local : un appareil (PC, tablette ou téléphone) est le serveur de la boutique et garde les données ; les autres caisses s'y relient par le Wi-Fi ou le partage de connexion d'un téléphone, sans Internet. Les données restent dans la boutique, jamais chez Eden Dev.
+- Assistant IA (0.41, formules PRO et BUSINESS, désactivé au départ) : connecteur MCP {MCP_URL} pour Claude, ChatGPT et les autres assistants. En lecture seule : ventes, meilleures ventes, alertes de stock, recherche de produit avec sa place dans le magasin, dettes et relevés des clients (nom et montants seulement), commandes à retirer, caisses. Connexion par le compte GestiMarket du propriétaire ; l'appareil serveur de la boutique répond lui-même, la passerelle d'Eden Dev ne garde rien.
 - Sécurité : rôles (administrateur, gestionnaire, caissier), codes PIN, journal d'activité, sauvegarde automatique quotidienne, copies chiffrées par mot de passe, restauration.
 - Langues : français et anglais.
 - Prix (par mois, en FCFA) : STARTER 5 000 (1 poste), PRO 18 000 (3 postes, serveur, accès par Internet, écran client), BUSINESS 50 000 (10 postes). Téléchargement gratuit, 14 jours d'essai de la formule PRO, sans frais de mise en place.
@@ -1121,6 +1416,8 @@ Points clés :
 - [Magasin spécialisé]({SITE}/logiciel-magasin-specialise/)
 - [Dépôt et grossiste]({SITE}/logiciel-gestion-depot/)
 - [Pays et paiements]({SITE}/pays-et-paiements/): monnaies, opérateurs de mobile money, PI-SPI, langues, abonnement depuis l'étranger.
+- [Assistant IA]({SITE}/assistant-ia/): poser ses questions sur la boutique à Claude ou ChatGPT (connecteur en lecture seule). En anglais : {SITE}/en/ai-assistant/
+- [Données personnelles]({SITE}/confidentialite/) et [Conditions d'utilisation]({SITE}/conditions/) ; en anglais : {SITE}/en/privacy/ et {SITE}/en/terms/
 - [À propos d'Eden Dev]({SITE}/a-propos/): l'éditeur, ses engagements, les étapes récentes, les contacts.
 
 ## Guides pratiques
