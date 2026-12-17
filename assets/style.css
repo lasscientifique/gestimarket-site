@@ -124,6 +124,7 @@ footer a { font-weight: 600; }
 .shot img { width: 100%; height: auto; }
 figure { margin: 0; }
 figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+.shots { display: grid; gap: 28px; }
 .band { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; align-items: center; }
 .split.rev > :first-child { order: 2; }

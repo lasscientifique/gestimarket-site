@@ -856,10 +856,15 @@ ecrire("/faq/", "Questions fréquentes sur GestiMarket : prix, sans Internet, ap
 {bandeau_demo()}""")
 
 # ───────────────────────────── pages par type de commerce ─────────────────────────────
-def page_segment(chemin, titre_page, h1, intro, points, image, legende, alt, dims, formule, description, limite=None):
+def page_segment(chemin, titre_page, h1, intro, points, image, legende, alt, dims, formule, description, limite=None, image2=None):
+    """`image2` : seconde capture sous la première (src, légende, alt, dimensions)."""
     autres = "".join(carte(i, n, "Voir ce que GestiMarket apporte.", c) for c, n, i in SEGMENTS if c != chemin)
     note = f'<p class="note-box">{limite}</p>' if limite else ""
     nom_fil = next(n for c, n, _ in SEGMENTS if c == chemin)
+    captures = capture(image, alt, legende, *dims)
+    if image2:
+        src2, leg2, alt2, dims2 = image2
+        captures = f'<div class="shots">{captures}{capture(src2, alt2, leg2, *dims2)}</div>'
     ecrire(chemin, titre_page, description, fil=[ACCUEIL, (nom_fil, chemin)], ld=[APP], priorite="0.7", corps=f"""
 <div class="wrap page-head">
   <h1>{h1}</h1>
@@ -873,7 +878,7 @@ def page_segment(chemin, titre_page, h1, intro, points, image, legende, alt, dim
       {note}
       <p style="margin-top:14px"><strong>Formule conseillée :</strong> {formule} · <a href="/tarifs/">voir les tarifs</a></p>
     </div>
-    {capture(image, alt, legende, *dims)}
+    {captures}
   </div>
 </section>
 <section class="block band">
@@ -959,10 +964,13 @@ page_segment(
      "<strong>Plan de la salle en 2D et 3D</strong> : restaurant à table, fast-food, pâtisserie avec salon de thé, bar ou maquis avec terrasse. Tables numérotées, couverts comptés, cuisine ou laboratoire au fond.",
      "<strong>Caisse rapide</strong> : plats, boissons et gâteaux en vignettes, article libre pour ce qui n'a pas de fiche, espèces, Orange Money, Wave, Moov ou PI-SPI.",
      "<strong>Stock</strong> des boissons et des produits revendus, avec alertes de rupture et de péremption."],
-    "caisse.jpg", "L'écran de caisse.", "Écran de caisse de GestiMarket", (1400, 788),
+    "plan-patisserie-3d.jpg", "Une pâtisserie avec salon de thé, dessinée par l'assistant du plan : laboratoire, vitrines à gâteaux, caisse et tables numérotées.",
+    "Plan 3D d'une pâtisserie dans GestiMarket : four et étagères du laboratoire, vitrines à gâteaux, caisse, quatre tables de deux couverts près de l'entrée", (1400, 885),
     "STARTER pour un poste, PRO pour plusieurs",
     "Logiciel de caisse pour restaurant, pâtisserie, boulangerie et maquis : commandes à l'avance avec acompte, fiche de préparation, plan de la salle avec tables et couverts, mobile money, sans Internet.",
-    limite="Bon à savoir : la prise de commande à table par les serveurs, l'écran de cuisine et le stock des ingrédients par recette ne sont pas encore dans GestiMarket.")
+    limite="Bon à savoir : la prise de commande à table par les serveurs, l'écran de cuisine et le stock des ingrédients par recette ne sont pas encore dans GestiMarket.",
+    image2=("commandes-patisserie.jpg", "Les commandes à l'avance : date de retrait, acompte, reste à payer, « Prévenir » et fiche de préparation.",
+            "Liste des commandes à l'avance d'une pâtisserie dans GestiMarket : gâteau d'anniversaire prêt, plateau à livrer demain, gâteau de mariage, avec acompte et reste à payer", (1400, 710)))
 
 # ───────────────────────────── pays et paiements ─────────────────────────────
 UEMOA = ["Mali", "Sénégal", "Côte d'Ivoire", "Burkina Faso", "Niger", "Togo", "Bénin", "Guinée-Bissau"]
