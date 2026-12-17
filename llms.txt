@@ -1,6 +1,6 @@
 # GestiMarket
 
-> GestiMarket est un logiciel de caisse (point de vente), de gestion de stock et de plan 2D/3D du magasin, édité par Eden Dev (Mali). Il est fait pour les boutiques, supérettes, supermarchés, grossistes, pharmacies, quincailleries et magasins spécialisés d'Afrique de l'Ouest. Il fonctionne sur PC Windows et sur téléphones, tablettes et TV Android, même sans Internet.
+> GestiMarket est un logiciel de caisse (point de vente), de gestion de stock et de plan 2D/3D du magasin, édité par Eden Dev (Mali). Il est fait pour les boutiques, supérettes, supermarchés, grossistes, pharmacies, quincailleries, magasins spécialisés, restaurants et pâtisseries d'Afrique de l'Ouest. Il fonctionne sur PC Windows et sur téléphones, tablettes et TV Android, même sans Internet.
 
 Points clés :
 
@@ -27,6 +27,7 @@ Points clés :
 - [Supérette et supermarché](https://gestimarket.shop/logiciel-superette-supermarche/)
 - [Magasin spécialisé](https://gestimarket.shop/logiciel-magasin-specialise/)
 - [Dépôt et grossiste](https://gestimarket.shop/logiciel-gestion-depot/)
+- [Restaurant et pâtisserie](https://gestimarket.shop/logiciel-restaurant-patisserie/): commandes à l'avance avec acompte, plan de la salle (restaurant, fast-food, pâtisserie, bar, maquis).
 - [Pays et paiements](https://gestimarket.shop/pays-et-paiements/): monnaies, opérateurs de mobile money, PI-SPI, langues, abonnement depuis l'étranger.
 - [Assistant IA](https://gestimarket.shop/assistant-ia/): poser ses questions sur la boutique à Claude ou ChatGPT (connecteur en lecture seule). En anglais : https://gestimarket.shop/en/ai-assistant/
 - [Données personnelles](https://gestimarket.shop/confidentialite/) et [Conditions d'utilisation](https://gestimarket.shop/conditions/) ; en anglais : https://gestimarket.shop/en/privacy/ et https://gestimarket.shop/en/terms/

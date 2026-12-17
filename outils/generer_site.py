@@ -24,7 +24,7 @@ from guides import GUIDES, PUBLIE as GUIDES_PUBLIE
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://gestimarket.shop"
-DATE = "2026-12-16"  # dernière mise à jour du contenu (sitemap)
+DATE = "2026-12-17"  # dernière mise à jour du contenu (sitemap)
 WA_NUM = "22397126202"
 TEL = "+22397126202"
 TEL_LISIBLE = "+223 97 12 62 02"
@@ -68,6 +68,7 @@ I = {
     "store": '<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/>',
     "cart": '<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>',
     "tag": '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',
+    "utensils": '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
     "truck": '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
     "download": '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
     "chat": '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
@@ -145,7 +146,7 @@ APP = {
     "name": "GestiMarket",
     "alternateName": "GestiMarket par Eden Dev",
     "description": ("Logiciel de caisse, de gestion de stock et de plan 2D/3D du magasin pour boutiques, "
-                    "supérettes, supermarchés, grossistes et magasins spécialisés. Fonctionne sans Internet, "
+                    "supérettes, supermarchés, grossistes, magasins spécialisés, restaurants et pâtisseries. Fonctionne sans Internet, "
                     "avec plusieurs caisses sur le Wi-Fi de la boutique."),
     "applicationCategory": "BusinessApplication",
     "applicationSubCategory": "Logiciel de caisse (point de vente) et gestion de stock",
@@ -215,6 +216,7 @@ SEGMENTS = [
     ("/logiciel-superette-supermarche/", "Supérette et supermarché", "cart"),
     ("/logiciel-magasin-specialise/", "Magasin spécialisé", "tag"),
     ("/logiciel-gestion-depot/", "Dépôt et grossiste", "truck"),
+    ("/logiciel-restaurant-patisserie/", "Restaurant et pâtisserie", "utensils"),
 ]
 
 
@@ -458,6 +460,7 @@ ecrire("/", "GestiMarket : logiciel de caisse, de stock et plan 3D du magasin ·
       {carte("cart", "Supérette et supermarché", "Plusieurs caisses, l'écran client, les rayons sur le plan, la localisation des produits et l'inventaire.", SEGMENTS[1][0])}
       {carte("tag", "Magasin spécialisé", "Recherche rapide, références, couleurs et tailles, emplacements en rayon et en réserve.", SEGMENTS[2][0])}
       {carte("truck", "Dépôt et grossiste", "Racks et palettes sur le plan, réceptions fournisseurs, inventaire et prix de gros.", SEGMENTS[3][0])}
+      {carte("utensils", "Restaurant et pâtisserie", "Commandes à l'avance avec acompte, fiche de préparation, plan de la salle avec ses tables et ses couverts.", SEGMENTS[4][0])}
     </div>
     <h2 style="margin-top:34px">Guides pratiques</h2>
     <p class="sub">Des conseils pour tenir la boutique, avec ou sans logiciel.</p>
@@ -945,6 +948,22 @@ page_segment(
     "Gestion de stock pour dépôt et grossiste : emplacements sur racks et palettes, réceptions fournisseurs, inventaire, prix de gros, sans Internet.",
     limite="Bon à savoir : GestiMarket est fait pour un dépôt qui vend (grossiste, demi-gros). Il n'a pas de module de préparation de commandes ni de suivi des livraisons.")
 
+page_segment(
+    "/logiciel-restaurant-patisserie/",
+    "Logiciel de caisse pour restaurant, pâtisserie et maquis · GestiMarket",
+    "GestiMarket pour le restaurant et la pâtisserie",
+    "Restaurant, fast-food, pâtisserie, boulangerie, bar ou maquis : encaisser vite, préparer les commandes à l'avance sans rien oublier, et dessiner la salle.",
+    ["<strong>Commandes à l'avance</strong> : gâteau d'anniversaire, plateau traiteur, repas de fête… avec la date et l'heure de retrait, la livraison, une note par article et la photo du modèle.",
+     "<strong>Acompte</strong> en espèces ou en paiement mobile, réservé à la commande : au retrait, la caisse reprend le prix de la commande et le client paie le reste. Pas à pas : <a href=\"/guides/commandes-a-l-avance-acompte/\">commandes à l'avance et acompte</a>.",
+     "<strong>Fiche de préparation</strong> pour le laboratoire ou la cuisine, liste à préparer, et <strong>« Prévenir »</strong> : un message WhatsApp prêt pour le client quand sa commande est prête.",
+     "<strong>Plan de la salle en 2D et 3D</strong> : restaurant à table, fast-food, pâtisserie avec salon de thé, bar ou maquis avec terrasse. Tables numérotées, couverts comptés, cuisine ou laboratoire au fond.",
+     "<strong>Caisse rapide</strong> : plats, boissons et gâteaux en vignettes, article libre pour ce qui n'a pas de fiche, espèces, Orange Money, Wave, Moov ou PI-SPI.",
+     "<strong>Stock</strong> des boissons et des produits revendus, avec alertes de rupture et de péremption."],
+    "caisse.jpg", "L'écran de caisse.", "Écran de caisse de GestiMarket", (1400, 788),
+    "STARTER pour un poste, PRO pour plusieurs",
+    "Logiciel de caisse pour restaurant, pâtisserie, boulangerie et maquis : commandes à l'avance avec acompte, fiche de préparation, plan de la salle avec tables et couverts, mobile money, sans Internet.",
+    limite="Bon à savoir : la prise de commande à table par les serveurs, l'écran de cuisine et le stock des ingrédients par recette ne sont pas encore dans GestiMarket.")
+
 # ───────────────────────────── pays et paiements ─────────────────────────────
 UEMOA = ["Mali", "Sénégal", "Côte d'Ivoire", "Burkina Faso", "Niger", "Togo", "Bénin", "Guinée-Bissau"]
 OPERATEURS = ["Orange Money", "Wave", "Moov Money", "MTN MoMo", "Airtel Money", "Free Money", "Mixx by Yas", "T-Money",
@@ -1211,7 +1230,8 @@ ecrire("/assistant-ia/", "Assistant IA : vos chiffres de boutique dans Claude ou
     <h3>1. Dans GestiMarket</h3>
     <p>Sur l'appareil serveur de la boutique, avec le compte administrateur : <strong>Paramètres → Réseau & mobile → Assistant IA</strong>. Cochez « Autoriser un assistant IA à lire la boutique », choisissez ce qu'il peut voir, puis enregistrez. L'accès depuis Internet doit être en marche.</p>
     <h3>2. Dans votre assistant</h3>
-    <p><strong>Claude</strong> (claude.ai ou application) : Paramètres → Connecteurs → Ajouter un connecteur personnalisé. Nom : GestiMarket. Adresse :</p>
+    <p><strong>Claude</strong> (claude.ai ou application) : GestiMarket est dans le <strong>répertoire des connecteurs de Claude</strong>. Ouvrez <a href="https://claude.ai/directory/gestimarket" rel="noopener">claude.ai/directory/gestimarket</a> (ou Répertoire, puis cherchez « GestiMarket »), puis cliquez « Connecter ».</p>
+    <p>Sinon, ajoutez-le comme connecteur personnalisé (Paramètres → Connecteurs → Ajouter → connecteur personnalisé). Nom : GestiMarket. Adresse :</p>
     <p><code>{MCP_URL}</code></p>
     <p><strong>ChatGPT</strong> : l'ajout d'un connecteur par son adresse dépend de votre abonnement ChatGPT (mode développeur). Utilisez la même adresse.</p>
     <h3>3. Connectez-vous</h3>
@@ -1266,7 +1286,8 @@ ecrire("/en/ai-assistant/", "AI assistant: your shop's figures in Claude or Chat
     <h3>1. In GestiMarket</h3>
     <p>On the shop's server device, with the administrator account: <strong>Settings → Network & mobile → AI assistant</strong>. Tick “Allow an AI assistant to read the shop”, choose what it can see, then save. Internet access must be running.</p>
     <h3>2. In your assistant</h3>
-    <p><strong>Claude</strong> (claude.ai or app): Settings → Connectors → Add custom connector. Name: GestiMarket. URL:</p>
+    <p><strong>Claude</strong> (claude.ai or app): GestiMarket is in <strong>Claude's connector directory</strong>. Open <a href="https://claude.ai/directory/gestimarket" rel="noopener">claude.ai/directory/gestimarket</a> (or Directory, then search for “GestiMarket”), then click “Connect”.</p>
+    <p>Otherwise, add it as a custom connector (Settings → Connectors → Add → custom connector). Name: GestiMarket. URL:</p>
     <p><code>{MCP_URL}</code></p>
     <p><strong>ChatGPT</strong>: adding a connector by its URL depends on your ChatGPT plan (developer mode). Use the same URL.</p>
     <h3>3. Sign in</h3>
@@ -1388,7 +1409,7 @@ with open(os.path.join(RACINE, "robots.txt"), "w", encoding="utf-8", newline="\n
 GUIDES_LLMS = "\n".join(f"- [{g['h1']}]({SITE}/guides/{g['slug']}/): {g['court']}" for g in GUIDES)
 LLMS = f"""# GestiMarket
 
-> GestiMarket est un logiciel de caisse (point de vente), de gestion de stock et de plan 2D/3D du magasin, édité par Eden Dev (Mali). Il est fait pour les boutiques, supérettes, supermarchés, grossistes, pharmacies, quincailleries et magasins spécialisés d'Afrique de l'Ouest. Il fonctionne sur PC Windows et sur téléphones, tablettes et TV Android, même sans Internet.
+> GestiMarket est un logiciel de caisse (point de vente), de gestion de stock et de plan 2D/3D du magasin, édité par Eden Dev (Mali). Il est fait pour les boutiques, supérettes, supermarchés, grossistes, pharmacies, quincailleries, magasins spécialisés, restaurants et pâtisseries d'Afrique de l'Ouest. Il fonctionne sur PC Windows et sur téléphones, tablettes et TV Android, même sans Internet.
 
 Points clés :
 
@@ -1415,6 +1436,7 @@ Points clés :
 - [Supérette et supermarché]({SITE}/logiciel-superette-supermarche/)
 - [Magasin spécialisé]({SITE}/logiciel-magasin-specialise/)
 - [Dépôt et grossiste]({SITE}/logiciel-gestion-depot/)
+- [Restaurant et pâtisserie]({SITE}/logiciel-restaurant-patisserie/): commandes à l'avance avec acompte, plan de la salle (restaurant, fast-food, pâtisserie, bar, maquis).
 - [Pays et paiements]({SITE}/pays-et-paiements/): monnaies, opérateurs de mobile money, PI-SPI, langues, abonnement depuis l'étranger.
 - [Assistant IA]({SITE}/assistant-ia/): poser ses questions sur la boutique à Claude ou ChatGPT (connecteur en lecture seule). En anglais : {SITE}/en/ai-assistant/
 - [Données personnelles]({SITE}/confidentialite/) et [Conditions d'utilisation]({SITE}/conditions/) ; en anglais : {SITE}/en/privacy/ et {SITE}/en/terms/
