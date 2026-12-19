@@ -1,0 +1,100 @@
+1|Eden Dev
+2|A Eden Dev é a editora maliana do GestiMarket, software de caixa, de gestão de stock e de planta 2D/3D da loja para os comércios da África Ocidental.
+3|GestiMarket
+4|GestiMarket da Eden Dev
+5|Software de caixa, de gestão de stock e de planta 2D/3D da loja para lojas, minimercados, supermercados, grossistas, lojas especializadas, restaurantes e pastelarias. Funciona sem Internet, com várias caixas no Wi-Fi da loja.
+6|Plano STARTER
+7|1 posto (um PC ou um telemóvel), por mês
+8|Plano PRO
+9|3 postos, servidor da loja, acesso pela Internet, ecrã do cliente, por mês
+10|Plano BUSINESS
+11|10 postos, todas as funções, por mês
+12|Apresentação do GestiMarket
+13|A caixa, o ecrã do cliente, a planta 3D e a pesquisa de um produto no GestiMarket, em menos de 2 minutos.
+14|GestiMarket: software de caixa, de stock e planta 3D da loja · Eden Dev
+15|<img1><div><strong>GestiMarket</strong><span>da Eden Dev</span></div>
+16|Planta 3D
+17|Preços
+18|Funcionamento
+19|Vídeos
+20|Guias
+21|Perguntas
+22|Descarregar
+23|A sua loja. Em 3D. Sob controlo.
+24|O GestiMarket é o software de caixa, de stock e de planta 3D da loja. Venda depressa, acompanhe o seu stock e encontre cada produto nas suas prateleiras, em PC Windows, telemóveis e tablets Android, mesmo sem Internet.
+25|⟦1⟧Pedir uma demonstração
+26|Descobrir as funcionalidades
+27|<a1>Descarregar o GestiMarket</a> · 14 dias de teste grátis
+28|Windows 10 ou 11 · Android 7 ou mais recente · Aplicação em francês e inglês
+29|Captura real do GestiMarket: a planta 3D de um minimercado de demonstração.
+30|Mais do que uma caixa: a sua loja, os seus produtos e as suas prateleiras no mesmo lugar
+31|As vendas, o stock, a equipa e o espaço da loja, num só software.
+32|<span2>⟦1⟧</span>A planta 2D e 3D
+33|Desenhe a loja ou parta da planta do edifício. Cada móvel conhece os seus produtos, o stock e as vendas.
+34|Saber mais →
+35|<span2>⟦1⟧</span>«Onde está este produto?»
+36|Escreva um nome ou leia um código: o GestiMarket mostra o móvel, a prateleira e o compartimento.
+37|<span2>⟦1⟧</span>Na loja, sem Internet
+38|PC, telemóveis e tablets trabalham juntos no Wi-Fi da loja. Os seus dados ficam consigo.
+39|<span2>⟦1⟧</span>PC, telemóvel, tablet, TV
+40|A caixa no PC ou no telemóvel, o ecrã do cliente numa TV Android, o proprietário no seu telemóvel.
+41|Encontre um produto num segundo
+42|Um empregado novo, um cliente com pressa, um produto guardado no armazém: a pesquisa mostra-o na planta.
+43|<strong>De cima</strong>: o móvel pisca na planta.
+44|<strong>3D e caminho</strong>: a loja em 3D, com o caminho desde a entrada.
+45|<strong>Visita</strong>: a câmara caminha até ao móvel e depois mostra a prateleira e o compartimento.
+46|Pelo nome, pela marca ou pelo código de barras, no teclado (Ctrl + K) ou com a câmara.
+47|Ver a planta 2D e 3D
+48|Pesquisa «Arroz»: estante do armazém RK1, prateleira E3, compartimento C1.
+49|Todas as funções para gerir a loja
+50|Para lojas de bairro, minimercados, supermercados, grossistas, farmácias, drogarias e 22 tipos de comércio.
+51|<span2>⟦1⟧</span>Caixa rápida
+52|Leia com o leitor de código de barras ou com a câmara do telemóvel: o total calcula-se sozinho. Talão, ecrã do cliente, talões em espera.
+53|<span2>⟦1⟧</span>Stock sempre certo
+54|Cada venda desconta o stock. Alertas de stock baixo e de validade, venda à caixa ou à unidade, importação a partir do Excel.
+55|<span2>⟦1⟧</span>Dinheiro e mobile money
+56|Dinheiro com troco, Orange Money, Wave, Moov, código QR PI-SPI, ou vários meios para a mesma venda.
+57|<span2>⟦1⟧</span>Clientes, crédito e fidelização
+58|Conta de cliente com adiantamento ou dívida com limite, cartão de fidelização e bónus, preços de grosso para os grossistas.
+59|<span2>⟦1⟧</span>Várias caixas, sem Internet
+60|PC, tablets e telemóveis trabalham juntos no Wi-Fi da loja. As vendas continuam quando a Internet cai.
+61|<span2>⟦1⟧</span>A sua loja em 2D e em 3D
+62|Desenhe as suas prateleiras, encontre um produto num segundo, veja o stock e as vendas de cada móvel.
+63|<span2>⟦1⟧</span>Contas claras
+64|Volume de negócios, margens, dívidas de clientes, relatórios X e Z: sabe sempre como está a loja.
+65|<span2>⟦1⟧</span>Seguro
+66|Cada empregado tem o seu identificador e o seu PIN, descontos e devoluções validados por um responsável, cópias de segurança protegidas.
+67|O GestiMarket em imagens
+68|Capturas reais da aplicação, com uma loja de demonstração.
+69|A caixa: miniaturas, talão em curso, pagamento.
+70|O ecrã do cliente, numa TV Android ou num segundo ecrã.
+71|Os produtos, com a sua localização, margem e stock.
+72|Painel
+73|Stock e alertas
+74|Ligado ao servidor, por Wi-Fi
+75|Para o seu negócio
+76|O GestiMarket adapta-se ao tamanho e à atividade da loja.
+77|<span2>⟦1⟧</span>Pequena loja
+78|Uma caixa simples num telemóvel ou num PC, o acompanhamento das vendas, das saídas de caixa e do stock.
+79|<span2>⟦1⟧</span>Minimercado e supermercado
+80|Várias caixas, o ecrã do cliente, as prateleiras na planta, a localização dos produtos e o inventário.
+81|<span2>⟦1⟧</span>Loja especializada
+82|Pesquisa rápida, referências, cores e tamanhos, localizações na loja e no armazém.
+83|<span2>⟦1⟧</span>Armazém e grossista
+84|Estantes e paletes na planta, receções de fornecedores, inventário e preços de grosso.
+85|<span2>⟦1⟧</span>Restaurante e pastelaria
+86|Encomendas antecipadas com sinal, ficha de preparação, planta da sala com as mesas e os lugares.
+87|Guias práticos (em francês)
+88|Conselhos para gerir a loja, com ou sem software.
+89|<span2>⟦1⟧</span>Como gerir o stock de uma loja
+90|Fichas de produtos, entradas e saídas, limite de alerta, datas de validade e contagem: o método simples.
+91|<span2>⟦1⟧</span>Venda a crédito
+92|Limite por cliente, pagamentos, adiantamentos e extrato: controlar o crédito para deixar de perder dinheiro.
+93|<span2>⟦1⟧</span>Fazer o inventário de um minimercado, passo a passo
+94|Preparar, contar zona a zona, registar as diferenças e tirar lições.
+95|<span2>⟦1⟧</span>Receber Orange Money, Wave, Moov e PI-SPI na caixa
+96|QR de comerciante, verificação do pagamento, referência da transação e controlo ao fim do dia.
+97|<a1>Todos os guias</a>
+98|A apresentação em vídeo
+99|A caixa, o ecrã do cliente, a planta 3D e a pesquisa de um produto, em menos de 2 minutos.
+100|<a1>Todos os vídeos</a> <a2>Ver os preços</a>

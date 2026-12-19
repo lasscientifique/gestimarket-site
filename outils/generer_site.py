@@ -20,11 +20,12 @@ import os
 import re
 from urllib.parse import quote
 
+import langues
 from guides import GUIDES, PUBLIE as GUIDES_PUBLIE
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://gestimarket.shop"
-DATE = "2026-12-17"  # dernière mise à jour du contenu (sitemap)
+DATE = "2026-12-19"  # dernière mise à jour du contenu (sitemap)
 WA_NUM = "22397126202"
 TEL = "+22397126202"
 TEL_LISIBLE = "+223 97 12 62 02"
@@ -231,6 +232,7 @@ def entete(actif):
     return f"""<header class="top">
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="40" height="40"><div><strong>GestiMarket</strong><span>par Eden Dev</span></div></a>
+    <!--langues-->
     <nav aria-label="Menu principal">
       {liens}
       <a class="cta" href="/telecharger/">Télécharger</a>
@@ -274,51 +276,13 @@ PIED = f"""<footer id="contact">
 </footer>"""
 
 
-def entete_en():
-    return """<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="40" height="40"><div><strong>GestiMarket</strong><span>by Eden Dev</span></div></a>
-    <nav aria-label="Main menu">
-      <a href="/en/ai-assistant/">AI assistant</a>
-      <a href="/en/videos/">Videos</a>
-      <a href="/en/privacy/">Privacy</a>
-      <a href="/en/terms/">Terms</a>
-      <a href="/" lang="fr">Français</a>
-    </nav>
-  </div>
-</header>"""
-
-
-PIED_EN = f"""<footer id="contact">
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <strong style="color:var(--ink)">Eden Dev</strong><br>
-        WhatsApp and phone: <a href="https://wa.me/{WA_NUM}" rel="noopener">{TEL_LISIBLE}</a><br>
-        E-mail: <a href="mailto:{EMAIL}">{EMAIL}</a><br>
-        <a href="{YOUTUBE}" rel="noopener">GestiMarket on YouTube</a><br>
-        Bamako, Mali
-      </div>
-      <div>
-        <strong style="color:var(--ink)">GestiMarket</strong><br>
-        <a href="/en/ai-assistant/">AI assistant (Claude, ChatGPT)</a><br>
-        <a href="/en/videos/">Videos</a><br>
-        <a href="/en/privacy/">Privacy policy</a><br>
-        <a href="/en/terms/">Terms of use and licence</a><br>
-        <a href="/" lang="fr">Site in French</a>
-      </div>
-    </div>
-    <p class="legal">GestiMarket is point-of-sale, stock and shop-layout software by Eden Dev (Mali), in French and English.</p>
-  </div>
-</footer>"""
-
-
 PAGES = []  # (chemin, priorité) pour le sitemap
 
 
 def ecrire(chemin, titre, description, corps, *, partage="partage-accueil.jpg", ld=(), fil=None,
            priorite="0.8", titre_og=None, type_og="website", lang="fr", versions=None):
-    """versions : {"fr": "/chemin/", "en": "/en/chemin/"} pour les liens hreflang entre les deux langues."""
+    """versions : {"fr": "/chemin/", "en": "/en/chemin/"} pour une page anglaise écrite ici à la main : l'en-tête et le
+    pied sont ceux de la page française, traduits ensuite par langues.py (menu de langue et hreflang aussi)."""
     url = SITE + chemin
     graph = [ORG, WEBSITE, *ld]
     if fil:
@@ -359,12 +323,12 @@ def ecrire(chemin, titre, description, corps, *, partage="partage-accueil.jpg", 
 </script>
 </head>
 <body>
-{entete_en() if lang == "en" else entete(chemin)}
+{entete((versions or {}).get("fr", chemin))}
 {miettes}
 <main>
 {corps}
 </main>
-{PIED_EN if lang == "en" else PIED}
+{PIED}
 </body>
 </html>
 """
@@ -1288,7 +1252,7 @@ ecrire("/en/videos/", "GestiMarket videos: overview and demos of the point-of-sa
     <div><h2>See GestiMarket in your shop</h2><p>Eden Dev shows you GestiMarket with your own products. Message us on WhatsApp.</p></div>
     <div class="btns">
       <a class="btn btn-primary" href="https://wa.me/{WA_NUM}" rel="noopener">{ico("chat")}WhatsApp {TEL_LISIBLE}</a>
-      <a class="btn btn-outline" href="/telecharger/" lang="fr">{ico("download")}Download</a>
+      <a class="btn btn-outline" href="/telecharger/">{ico("download")}Download</a>
     </div></div></div></section>""")
 
 # ───────────────────────────── assistant IA (0.41), données personnelles, conditions ─────────────────────────────
@@ -1552,6 +1516,9 @@ with open(tel_page, "w", encoding="utf-8", newline="\n") as f:
     f.write(t)
 PAGES.append(("/telecharger/", "0.9"))
 
+# ───────────────────────────── autres langues (outils/langues.py) ─────────────────────────────
+PAGES += langues.generer(PAGES)
+
 # ───────────────────────────── sitemap, robots, llms.txt, IndexNow ─────────────────────────────
 with open(os.path.join(RACINE, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
@@ -1583,7 +1550,7 @@ Points clés :
 - Fonctionnement local : un appareil (PC, tablette ou téléphone) est le serveur de la boutique et garde les données ; les autres caisses s'y relient par le Wi-Fi ou le partage de connexion d'un téléphone, sans Internet. Les données restent dans la boutique, jamais chez Eden Dev.
 - Assistant IA (0.41, formules PRO et BUSINESS, désactivé au départ) : connecteur MCP {MCP_URL} pour Claude, ChatGPT et les autres assistants. En lecture seule : ventes, meilleures ventes, alertes de stock, recherche de produit avec sa place dans le magasin, dettes et relevés des clients (nom et montants seulement), commandes à retirer, caisses. Connexion par le compte GestiMarket du propriétaire ; l'appareil serveur de la boutique répond lui-même, la passerelle d'Eden Dev ne garde rien.
 - Sécurité : rôles (administrateur, gestionnaire, caissier), codes PIN, journal d'activité, sauvegarde automatique quotidienne, copies chiffrées par mot de passe, restauration.
-- Langues : français et anglais.
+- Langues du logiciel : français et anglais. Le site existe en français, en anglais (https://gestimarket.shop/en/), en arabe (https://gestimarket.shop/ar/) et en portugais (https://gestimarket.shop/pt/).
 - Prix (par mois, en FCFA) : STARTER 5 000 (1 poste), PRO 18 000 (3 postes, serveur, accès par Internet, écran client), BUSINESS 50 000 (10 postes). Téléchargement gratuit, 14 jours d'essai de la formule PRO, sans frais de mise en place.
 - Appareils : Windows 10 ou 11 (64 bits), Android 7 ou plus récent ; iPhone et iPad par Safari, reliés au serveur de la boutique.
 

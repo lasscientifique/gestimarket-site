@@ -1,0 +1,100 @@
+201|Moving a fixture changes neither the stock, nor the sales, nor the history.
+202|Deleting a fixture that holds products requires a supervisor's PIN code. The products move to another of their places, or become “not stored”: their stock and sales remain.
+203|Every change is recorded in the activity log (who, what, when).
+204|8. On modest computers and phones
+205|The 3D has two quality settings: <strong>Simple</strong> (light, chosen by default on phones) and <strong>Realistic</strong>. The till and the stock do not need the 3D: the plan is a bonus, never a requirement.
+206|See the 3D plan with your own aisles
+207|Eden Dev draws your shop's plan with you during the demo.
+208|› 2D and 3D plan
+209|Draw your shop in 2D and 3D, link each product to its fixture, shelf level and slot, and find it in a second. Stock and sales shown on the plan. GestiMarket by Eden Dev.
+210|Breadcrumb
+211|3D plan of a minimarket in GestiMarket
+212|Product list with the Location column (e.g. FR4·É3) and the stock
+213|Search “Rice”: storage rack RK1 highlighted in 3D, level E3, slot C1
+214|GestiMarket pricing: STARTER 5,000, PRO 18,000, BUSINESS 50,000 FCFA per month
+215|Prices per month, in CFA francs. The download is free and every new installation starts with a 14-day trial of the PRO plan.
+216|1 device: a PC or a phone
+217|Till, stock, customers, reports
+218|2D and 3D plan, product search
+219|No Internet needed
+220|For several devices
+221|3 devices: PCs, phones, tablets
+222|Shop server (PC or phone), local network
+223|Customer display on an Android TV
+224|Shop Internet address and owner space
+225|Your logo, loyal customers (stars and bonus)
+226|10 devices
+227|All PRO features
+228|For large stores and shops with several tills
+229|Good to know
+230|<strong>14-day free trial</strong> (PRO plan, 3 devices), even without Internet and without creating an account.
+231|<strong>No setup fees</strong>: you install GestiMarket yourself, and Eden Dev helps you on WhatsApp.
+232|<strong>One device = one connected device</strong> (PC, phone or tablet). A device that is switched off frees its place after 3 minutes.
+233|<strong>End of subscription</strong>: reminders 7, 3 and 1 days before. After that GestiMarket switches to read-only: your data can still be viewed, nothing is lost, and sales resume as soon as you pay.
+234|<strong>FREE plan</strong>: viewing only, no sales or changes (for example at the end of a subscription).
+235|Paying for the subscription
+236|Directly in GestiMarket (Subscription and licence):
+237|<strong>Voucher card</strong> bought from a reseller: the subscription is activated right away.
+238|<strong>Orange Money</strong>: with the merchant code or by QR code.
+239|<strong>PI-SPI (BCEAO)</strong>: from the app of any bank or wallet in the WAEMU (UEMOA).
+240|The licence is then checked on the device, without Internet.
+241|Which plan should you choose?
+242|Your shop
+243|Plan
+244|A single device (a PC or a phone)
+245|One till and a customer display, or 2 to 3 devices
+246|The owner wants to follow the shop from a distance
+247|More than 3 tills or devices
+248|A question about the plans?
+249|Message Eden Dev on WhatsApp: we will advise you on the right plan for your shop.
+250|› Pricing
+251|Prices of GestiMarket, point-of-sale and stock software: STARTER 5,000 FCFA, PRO 18,000 FCFA, BUSINESS 50,000 FCFA per month. 14-day free trial, free download, no setup fees.
+252|How GestiMarket works: without Internet, local network, security, backups
+253|How GestiMarket works
+254|The devices, the shop's network, what works without Internet, security and backups.
+255|Compatible devices
+256|Device
+257|Version
+258|Possible role
+259|Windows PC
+260|Windows 10 or 11, 64-bit. Installation without administrator rights, or portable version (USB stick).
+261|Single device, shop server, till
+262|Android phone or tablet
+263|Android 7 and newer
+264|Shop on the phone, shop server, till, owner space
+265|Android TV
+266|The same app
+267|Customer display for the till
+268|iPhone, iPad
+269|Safari (no iPhone app for now)
+270|Till or viewing, connected to the shop server
+271|Till hardware
+272|<strong>Barcode reader</strong> (handheld scanner) or the phone's camera.
+273|<strong>Receipt printer</strong> on the PC: the receipt prints by itself after the sale if you want.
+274|<strong>Cash drawer</strong> plugged into the printer: it opens when cash is taken (optional).
+275|<strong>Android TV</strong> as a customer display: items, total, Orange Money QR code and promotions.
+276|Old phone or TV box: update “Android System WebView” and “Google Chrome” in the Play Store.
+277|With or without a computer
+278|Situation
+279|Server (keeps the data)
+280|Other devices
+281|Internet
+282|A single phone
+283|The phone
+284|No
+285|Phone + TV (customer display)
+286|The phone, with its hotspot
+287|Phone + several tills
+288|Phones, tablets, TVs, iPhones
+289|Server PC in the shop
+290|The PC
+291|PCs, phones, tablets, TVs, iPhones, over Wi-Fi
+292|The owner checks from a distance
+293|PC with its Internet address
+294|Owner space, Safari
+295|Yes
+296|Connecting other devices requires the PRO plan (3 devices) or BUSINESS (10 devices).
+297|The shop's local network
+298|One device is the <strong>shop server</strong>: it keeps the data. The others work on it, live, over the shop's Wi-Fi or a phone's hotspot (no Internet bundle needed).
+299|A new device finds the shop on its own; otherwise, it scans the QR code shown on the server.
+300|Without Internet: what works, what waits

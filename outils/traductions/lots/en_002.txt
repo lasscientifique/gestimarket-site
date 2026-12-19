@@ -1,0 +1,100 @@
+101|Simple to pay, simple to try
+102|STARTER
+103|/ month
+104|1 device (a PC or a phone).
+105|PRO
+106|3 devices, shop server, Internet access, customer display.
+107|BUSINESS
+108|10 devices, all features.
+109|Free download, <strong>14-day trial</strong> of the PRO plan, no setup fees. <a1>All the plan details</a>.
+110|Install GestiMarket
+111|The software and the app come from Eden Dev, signed by Eden Dev.
+112|<span2>⟦1⟧</span>Windows PC
+113|The shop's main device. Windows 10 or 11 (64-bit), no administrator rights needed, or a portable version.
+114|<span2>⟦1⟧</span>Android phones, tablets and TVs
+115|Mobile till, shop server without a PC, or customer display on the TV. Android 7 and newer.
+116|<a1>See the downloads</a>
+117|See GestiMarket in your shop
+118|Eden Dev shows you GestiMarket with your own products, on your PC or your phone. Message us on WhatsApp.
+119|⟦1⟧Download
+120|edendev.gestimarket@gmail.com
+121|Ask for a demo
+122|GestiMarket YouTube channel
+123|About Eden Dev
+124|2D and 3D plan
+125|How it works, security, backups
+126|Frequently asked questions
+127|Countries and payments
+128|AI assistant (Claude, ChatGPT)
+129|User manual (PDF, in French)
+130|Small shop
+131|Minimarket and supermarket
+132|Specialty store
+133|Depot and wholesaler
+134|Restaurant and bakery
+135|GestiMarket is software by Eden Dev (Mali). The screenshots come from the real app, with a demo shop. · <a1>Privacy</a> · <a2>Terms of use</a>
+136|5,000 FCFA
+137|18,000 FCFA
+138|50,000 FCFA
+139|WhatsApp and phone:
+140|E-mail:
+141|GestiMarket, Eden Dev's point-of-sale and stock management software, with a 2D/3D plan of your shop. Shops, minimarkets, supermarkets, wholesalers. Windows PC and Android, even without Internet.
+142|GestiMarket: your shop. In 3D. Under control.
+143|Main menu
+144|Hello Eden Dev, I would like a demo of GestiMarket for my shop.
+145|3D plan of a minimarket in GestiMarket: aisles, fridges, storage rack and till
+146|Search “Rice” in GestiMarket: the storage rack is highlighted in 3D, with level E3 and slot C1
+147|GestiMarket till screen: product tiles, ticket and Pay button
+148|GestiMarket customer display: scanned items and total to pay
+149|Product list with each product's location in the shop, its margin and its stock
+150|Dashboard on an Android phone: turnover and today's sales
+151|Stock and stock count on an Android phone: stock value and alerts
+152|Phone connected to the shop server over the local network
+153|GestiMarket 3D plan demo
+154|A demo minimarket: the plan generated from the room size, the building plan imported and scaled, a fixture placed, a product stored in its slot, sugar found in 3D with the route from the entrance, then the sale at the till, the stock going down and the sale on the manager's phone, over the shop's Wi-Fi.
+155|Home
+156|2D and 3D shop plan and product location · GestiMarket
+157|The 2D and 3D plan of your shop
+158|In GestiMarket, the plan is not just a drawing: each fixture knows its products, their stock and their sales.
+159|The video demo
+160|A demo minimarket, in 1 min 41:
+161|the plan suggested from the room size;
+162|the building plan imported (photo or PDF) and scaled with one known measurement;
+163|a fixture added, then dragged into place;
+164|a product stored in its slot;
+165|sugar found in 3D, with the route from the entrance;
+166|the sale at the till, the stock going down, and the sale already on the manager's phone, over the shop's Wi-Fi.
+167|<a1>All GestiMarket videos</a>
+168|1. Create the plan, in three ways
+169|<strong>Draw freely</strong>: place fixtures at their real size, on one or several levels (ground floor, upper floor, back room).
+170|<strong>Start from the building plan</strong>: put the photo or PDF of the plan in the background, then place the fixtures on top.
+171|<strong>Generate a plan</strong>: enter the room size, the ceiling height and the entrance side. GestiMarket suggests a complete layout (aisles, till, back room if you want one), with a preview before you confirm.
+172|While you edit the plan, every action can be undone or redone.
+173|A demo minimarket in 3D.
+174|2. Your shop's fixtures
+175|Gondolas, shelves, fridges, freezers, display cases, stands, clothes racks, bulk bins, storage racks and pallets, tills, counters, walls, doors and stairs. Missing a fixture? Create your own (e.g. “Spice shelf”) with its size, shelf levels and slots.
+176|3. Link products to their place
+177|Each product is stored in a fixture, on a <strong>shelf level</strong> and in a <strong>slot</strong>.
+178|A product can have several places (shop floor and back room, for example), one of them the main one.
+179|The product list shows each product's location, and the products not yet “stored”.
+180|Stock stays with the product: storing or moving a product does not change quantities.
+181|The “Location” column of the product list.
+182|4. Find a product
+183|Open <strong>Locate a product</strong> (or Ctrl + K), type the name or scan the barcode:
+184|<strong>Top view</strong>: the fixture flashes on the plan seen from above.
+185|<strong>Walk-through</strong>: the camera starts at the entrance, at eye level, and walks on its own to the fixture, then shows the shelf level and the slot. Pause, ×2 speed, full screen on a phone.
+186|Search “Rice”: rack RK1, level E3, slot C1.
+187|5. Stock and sales on the plan
+188|The plan can be coloured by <strong>stock status</strong> (out of stock, low stock, expiring soon) or by each fixture's <strong>sales</strong>: you see at a glance the aisles to refill and the ones that sell the most.
+189|6. How precise the location is
+190|GestiMarket tells you where a product is on four levels. It does not give a position to the centimetre.
+191|Level
+192|Example
+193|Building level
+194|Ground floor, upper floor, back room
+195|Fixture, with its code
+196|Storage rack RK1, fridge FR4, gondola GO2
+197|Shelf level
+198|E1 (bottom), E2, E3…
+199|Slot on the shelf
+200|7. Changing the plan loses nothing

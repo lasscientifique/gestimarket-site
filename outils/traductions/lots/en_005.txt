@@ -1,0 +1,90 @@
+421|Simple POS software for small shops: sales, stock, customer credit and mobile money on a phone or a PC, even without Internet. 5,000 FCFA per month.
+422|GestiMarket till screen
+423|POS software for minimarkets and supermarkets, multi-till · GestiMarket
+424|GestiMarket for minimarkets and supermarkets
+425|Several tills, a customer display, tidy aisles and an accurate stock count, even when the Internet is down.
+426|<strong>Several tills</strong> on the shop's Wi-Fi: 3 devices with PRO, 10 with BUSINESS.
+427|<strong>Customer display</strong> on an Android TV: items, total and promotions.
+428|<strong>Aisles on the 2D and 3D plan</strong>: every product in its place, fixture, shelf level and slot.
+429|<strong>Product location</strong>: an employee finds an item in a second.
+430|<strong>Stock counts</strong> and adjustments recorded with their author, supplier deliveries, average purchase price recalculated.
+431|<strong>Control</strong>: till sessions, X and Z reports, roles, PIN codes, activity log.
+432|<strong>Promotions</strong> and loyalty (stars and bonus).
+433|<strong>Recommended plan:</strong> PRO (3 devices) or BUSINESS (10 devices) · <a1>see pricing</a>
+434|› Minimarket and supermarket
+435|Multi-till POS software for minimarkets and supermarkets: customer display, aisles on the 3D plan, product location, stock counts, no Internet needed.
+436|Software for specialty stores: references, sizes, locations · GestiMarket
+437|GestiMarket for specialty stores
+438|Hardware stores, spare parts, cosmetics, clothes, shoes…: lots of references, and you need to find them fast.
+439|<strong>Quick search</strong> by name, barcode, brand, reference or category.
+440|<strong>Variants</strong>: colour, size, shoe size, capacity, volume or model, each with its own stock.
+441|<strong>Locations</strong>: shop floor and back room for the same product, with one main place.
+442|<strong>“Where is this product?”</strong>: the fixture, the shelf level and the slot on the plan.
+443|<strong>Product sheets</strong> with photo and barcode, import from Excel.
+444|<strong>Low-stock alerts</strong> so you stop losing sales.
+445|<strong>Recommended plan:</strong> STARTER for one device, PRO for several · <a1>see pricing</a>
+446|Searching for a product on the plan.
+447|› Specialty store
+448|Software for specialty stores: search by reference, colours and sizes, locations on the shop floor and in the back room, 3D plan. GestiMarket by Eden Dev.
+449|Searching for a product in GestiMarket
+450|Stock management for depots and wholesalers: locations, stock counts · GestiMarket
+451|GestiMarket for depots and wholesalers
+452|Know where every item is in the depot, receive suppliers and count accurately.
+453|<strong>Racks and pallets on the plan</strong>, with their levels and slots.
+454|<strong>Item location</strong>: rack, level and slot, in 2D or 3D.
+455|<strong>Supplier deliveries</strong>: stock goes up and the average purchase price is recalculated.
+456|<strong>Stock counts</strong> and stock movements recorded with their author.
+457|<strong>Wholesale prices</strong> and sale by the carton or by the unit.
+458|<strong>Several devices</strong>: at the counter and in the depot, on a PC, tablet or phone.
+459|Good to know: GestiMarket is made for a depot that sells (wholesaler, semi-wholesaler). It has no order-picking module and no delivery tracking.
+460|Products and their location.
+461|› Depot and wholesaler
+462|Stock management for depots and wholesalers: locations on racks and pallets, supplier deliveries, stock counts, wholesale prices, no Internet needed.
+463|Product list with their location
+464|POS software for restaurants, bakeries and maquis · GestiMarket
+465|GestiMarket for restaurants and bakeries
+466|Restaurant, fast food, pastry shop, bakery, bar or maquis: take payments fast, prepare advance orders without forgetting anything, and draw your dining room.
+467|<strong>Advance orders</strong>: birthday cake, catering tray, party meal… with the pickup date and time, delivery, a note per item and a photo of the model.
+468|<strong>Deposit</strong> in cash or by mobile payment, set aside for the order: at pickup, the till takes over the order's price and the customer pays the balance. Step by step: <a1>advance orders and deposits</a>.
+469|<strong>Preparation sheet</strong> for the bakehouse or the kitchen, a to-prepare list, and <strong>“Notify”</strong>: a WhatsApp message ready for the customer when their order is ready.
+470|<strong>Dining room plan in 2D and 3D</strong>: table-service restaurant, fast food, pastry shop with tea room, bar or maquis with a terrace. Numbered tables, seats counted, kitchen or bakehouse at the back.
+471|<strong>Fast till</strong>: dishes, drinks and cakes as tiles, a free item for anything without a product sheet, cash, Orange Money, Wave, Moov or PI-SPI.
+472|<strong>Stock</strong> of drinks and resold products, with out-of-stock and expiry alerts.
+473|Good to know: order taking at the table by waiters, a kitchen display and ingredient stock per recipe are not in GestiMarket yet.
+474|A pastry shop with a tea room, drawn by the plan assistant: bakehouse, cake display cases, till and numbered tables.
+475|Advance orders: pickup date, deposit, balance due, “Notify” and preparation sheet.
+476|› Restaurant and bakery
+477|POS software for restaurants, pastry shops, bakeries and maquis: advance orders with deposits, preparation sheet, dining room plan with tables and seats, mobile money, no Internet needed.
+478|3D plan of a pastry shop in GestiMarket: oven and bakehouse shelves, cake display cases, till, four tables for two near the entrance
+479|List of a pastry shop's advance orders in GestiMarket: birthday cake ready, tray to deliver tomorrow, wedding cake, with deposit and balance due
+480|GestiMarket in West Africa: countries, currencies and payments
+481|Countries, currencies and payments
+482|GestiMarket is made in Mali for West African businesses. It can be used elsewhere too: the currency, the payment operators and the language are set in the shop.
+483|The shop's currency
+484|The country chosen when the shop is created sets the currency: CFA franc in the WAEMU (UEMOA), Guinean franc in Guinea, ouguiya in Mauritania, euro, dollar… The currency, its symbol and the number of decimals can then be changed in the settings.
+485|Country
+486|Currency
+487|BCEAO PI-SPI QR
+488|Mali
+489|CFA franc (XOF)
+490|Senegal
+491|Côte d'Ivoire
+492|Burkina Faso
+493|Niger
+494|Togo
+495|Benin
+496|Guinea-Bissau
+497|Guinea
+498|Guinean franc (GNF)
+499|Mauritania
+500|Ouguiya (MRU)
+501|Other countries
+502|The country's currency
+503|Payments at the till
+504|<strong>Cash</strong>, with the change worked out.
+505|<strong>Mobile money</strong>: GestiMarket already knows Orange Money, Wave, Moov Money, MTN MoMo, Airtel Money, Free Money, Mixx by Yas, T-Money, Flooz, Celtiis Cash, Telecel Money, M-Pesa. You add the ones your shop accepts, with your merchant number and your QR, which is shown on the customer display.
+506|<strong>PI-SPI (BCEAO)</strong>: a QR with the exact amount, paid from the app of any bank or wallet in the WAEMU (UEMOA), in CFA francs.
+507|<strong>Card</strong>, <strong>customer account</strong> (deposited funds or capped credit), <strong>loyalty bonus</strong>, or several methods for the same sale.
+508|GestiMarket never handles the money: the customer pays straight into the shop's account. Step by step: <a1>taking Orange Money, Wave, Moov and PI-SPI payments</a>.
+509|Languages
+510|GestiMarket is in <strong>French</strong> and <strong>English</strong>, as each user prefers.

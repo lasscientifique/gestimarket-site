@@ -1,0 +1,100 @@
+1|Eden Dev
+2|Eden Dev is the Malian publisher of GestiMarket, point-of-sale, stock management and 2D/3D shop-plan software for businesses in West Africa.
+3|GestiMarket
+4|GestiMarket by Eden Dev
+5|Point-of-sale, stock management and 2D/3D shop-plan software for shops, minimarkets, supermarkets, wholesalers, specialty stores, restaurants and bakeries. Works without Internet, with several tills on the shop's Wi-Fi.
+6|STARTER plan
+7|1 device (a PC or a phone), per month
+8|PRO plan
+9|3 devices, shop server, Internet access, customer display, per month
+10|BUSINESS plan
+11|10 devices, all features, per month
+12|GestiMarket overview
+13|The till, the customer display, the 3D plan and product search in GestiMarket, in under 2 minutes.
+14|GestiMarket: point-of-sale, stock and 3D shop-plan software · Eden Dev
+15|<img1><div><strong>GestiMarket</strong><span>by Eden Dev</span></div>
+16|3D plan
+17|Pricing
+18|How it works
+19|Videos
+20|Guides
+21|FAQ
+22|Download
+23|Your shop. In 3D. Under control.
+24|GestiMarket is point-of-sale, stock and 3D shop-plan software. Sell fast, keep track of your stock and find every product on your shelves, on Windows PCs and Android phones and tablets, even without Internet.
+25|⟦1⟧Ask for a demo
+26|Discover the features
+27|<a1>Download GestiMarket</a> · 14-day free trial
+28|Windows 10 or 11 · Android 7 and newer · French and English
+29|Real GestiMarket screenshot: the 3D plan of a demo minimarket.
+30|More than a till: your shop, its products and its aisles in one place
+31|Sales, stock, staff and shop space, in a single program.
+32|<span2>⟦1⟧</span>The 2D and 3D plan
+33|Draw the shop or start from the building plan. Each fixture knows its products, their stock and their sales.
+34|Learn more →
+35|<span2>⟦1⟧</span>“Where is this product?”
+36|Type a name or scan a code: GestiMarket shows the fixture, the shelf level and the slot.
+37|<span2>⟦1⟧</span>In the shop, without Internet
+38|PCs, phones and tablets work together on the shop's Wi-Fi. Your data stays with you.
+39|<span2>⟦1⟧</span>PC, phone, tablet, TV
+40|The till on the PC or the phone, the customer display on an Android TV, the owner on their phone.
+41|Find a product in a second
+42|A new employee, a customer in a hurry, a product stored in the back room: search shows it on the plan.
+43|<strong>Top view</strong>: the fixture flashes on the plan.
+44|<strong>3D and route</strong>: the shop in 3D, with the route from the entrance.
+45|<strong>Walk-through</strong>: the camera walks to the fixture, then shows the shelf level and the slot.
+46|By name, brand or barcode, with the keyboard (Ctrl + K) or the camera.
+47|See the 2D and 3D plan
+48|Search “Rice”: storage rack RK1, level E3, slot C1.
+49|Every feature you need to run the shop
+50|For neighbourhood shops, minimarkets, supermarkets, wholesalers, pharmacies, hardware stores and 22 types of business.
+51|<span2>⟦1⟧</span>Fast till
+52|Scan with a barcode scanner or the phone's camera: the total adds up by itself. Receipt, customer display, parked tickets.
+53|<span2>⟦1⟧</span>Stock always right
+54|Every sale updates the stock. Low-stock and expiry alerts, sale by the carton or by the unit, import from Excel.
+55|<span2>⟦1⟧</span>Cash and mobile money
+56|Cash with change, Orange Money, Wave, Moov, PI-SPI QR code, or several methods for the same sale.
+57|<span2>⟦1⟧</span>Customers, credit and loyalty
+58|Customer account with prepayment or capped debt, loyalty card and bonus, wholesale prices for wholesalers.
+59|<span2>⟦1⟧</span>Several tills, no Internet needed
+60|PCs, tablets and phones work together on the shop's Wi-Fi. Sales go on when the Internet is down.
+61|<span2>⟦1⟧</span>Your shop in 2D and 3D
+62|Draw your aisles, find a product in a second, see the stock and sales of each fixture.
+63|<span2>⟦1⟧</span>Clear accounts
+64|Turnover, margins, receivables, X and Z reports: you always know where the shop stands.
+65|<span2>⟦1⟧</span>Secure
+66|Each employee has their own login and PIN, discounts and returns approved by a supervisor, protected backups.
+67|GestiMarket in pictures
+68|Real screenshots of the app, with a demo shop.
+69|The till: product tiles, current ticket, payment.
+70|The customer display, on an Android TV or a second screen.
+71|Products, with their location, margin and stock.
+72|Dashboard
+73|Stock and alerts
+74|Connected to the server, over Wi-Fi
+75|For your business
+76|GestiMarket adapts to the size and trade of the shop.
+77|<span2>⟦1⟧</span>Small shop
+78|A simple till on a phone or a PC, tracking of sales, cash withdrawals and stock.
+79|<span2>⟦1⟧</span>Minimarket and supermarket
+80|Several tills, the customer display, aisles on the plan, product location and stock counts.
+81|<span2>⟦1⟧</span>Specialty store
+82|Fast search, references, colours and sizes, locations on the shop floor and in the back room.
+83|<span2>⟦1⟧</span>Depot and wholesaler
+84|Racks and pallets on the plan, supplier deliveries, stock counts and wholesale prices.
+85|<span2>⟦1⟧</span>Restaurant and bakery
+86|Advance orders with a deposit, preparation sheet, dining-room plan with its tables and seats.
+87|Practical guides
+88|Advice for running a shop, with or without software.
+89|<span2>⟦1⟧</span>How to manage a shop's stock
+90|Product records, stock in and out, alert threshold, expiry dates and counting: the simple method.
+91|<span2>⟦1⟧</span>Selling on credit
+92|A limit per customer, payments, prepayments and statements: keep credit under control so you stop losing money.
+93|<span2>⟦1⟧</span>Counting a minimarket's stock, step by step
+94|Prepare, count area by area, record the differences and learn from them.
+95|<span2>⟦1⟧</span>Taking Orange Money, Wave, Moov and PI-SPI at the till
+96|Merchant QR code, payment check, transaction reference and the evening check.
+97|<a1>All guides</a>
+98|The video overview
+99|The till, the customer display, the 3D plan and product search, in under 2 minutes.
+100|<a1>All videos</a> <a2>See pricing</a>

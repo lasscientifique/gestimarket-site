@@ -1,0 +1,79 @@
+511|A assinatura
+512|Os preços estão em francos CFA: STARTER 5 000, PRO 18 000, BUSINESS 50 000 FCFA por mês (<a1>preços</a>). A assinatura paga-se no GestiMarket com cartão de vale, Orange Money ou PI-SPI. A partir de outro país, escreva à Eden Dev no WhatsApp para encontrar a forma mais simples.
+513|A assistência
+514|A Eden Dev ajuda as lojas à distância, por WhatsApp, telefone e e-mail, em francês e em inglês: +223 97 12 62 02, edendev.gestimarket@gmail.com.
+515|› Países e pagamentos
+516|GestiMarket no Mali, no Senegal, na Costa do Marfim, no Burkina Faso, no Níger, na Guiné, no Togo e no Benim: moeda, Orange Money, Wave, Moov, MTN MoMo, PI-SPI do BCEAO, línguas e assistência.
+517|GestiMarket na África Ocidental: países, moedas e pagamentos
+518|Sobre a Eden Dev, a editora maliana do GestiMarket
+519|Eden Dev, a editora do GestiMarket
+520|A Eden Dev é uma editora de software do Mali. Criamos o GestiMarket, o software de caixa, de stock e de planta 3D da loja para lojas, minimercados, supermercados, grossistas e restaurantes da África Ocidental.
+521|Porquê o GestiMarket
+522|Muitos comércios ainda registam as vendas, o stock e os créditos em cadernos, com cortes de Internet frequentes e clientes que pagam cada vez mais pelo telemóvel. O GestiMarket foi pensado para estas condições: funciona sem Internet, num simples telemóvel Android como num PC, e conhece o mobile money da região.
+523|Os nossos compromissos
+524|<strong>Os seus dados ficam na loja</strong>, no seu PC, tablet ou telemóvel, nunca guardados na Eden Dev.
+525|<strong>A loja não para</strong> quando a Internet cai.
+526|<strong>Software assinado</strong> pela Eden Dev, e atualizações verificadas antes de serem instaladas.
+527|<strong>Preços públicos</strong>, em francos CFA, sem custos de instalação.
+528|<strong>Sem falsas opiniões</strong>: os testemunhos virão de lojas reais, com o seu acordo escrito.
+529|<strong>Ajuda em francês e em inglês</strong>, por WhatsApp, telefone e e-mail.
+530|Algumas etapas recentes
+531|Novembro de 2026
+532|Conta de cliente: dívidas, fundos depositados, cliente fiel com estrelas e bónus (0.19)
+533|Um telemóvel ou um tablet como servidor da loja, a TV como ecrã do cliente, o espaço do proprietário (0.21)
+534|Atualização com um clique no Windows, assinada pela Eden Dev (0.28)
+535|Cores e tamanhos, cada um com o seu stock (0.32)
+536|QR de pagamento PI-SPI do BCEAO (0.35)
+537|Dezembro de 2026
+538|Artigo livre: vender um artigo que ainda não tem ficha (0.36)
+539|O site gestimarket.shop e a aplicação Android assinada pela Eden Dev (0.37)
+540|Versões da planta da loja (0.38)
+541|Plantas para restaurantes, pastelarias e bares, e encomendas antecipadas com sinal (0.39 e 0.40)
+542|Assistente de IA: faça perguntas sobre a loja ao Claude ou ao ChatGPT, só em leitura (0.41)
+543|Todas as versões e as suas notas: <a1>GitHub</a>.
+544|Contactar-nos
+545|WhatsApp e telefone: <a1>+223 97 12 62 02</a>
+546|E-mail: <a1>edendev.gestimarket@gmail.com</a>
+547|Os nossos vídeos: <a1>canal YouTube do GestiMarket</a>
+548|País: Mali. Ajudamos as lojas à distância em toda a África Ocidental.
+549|<a1>Manual de utilização (PDF, em francês)</a>
+550|› Sobre a Eden Dev
+551|A Eden Dev é a editora maliana do GestiMarket, software de caixa, de stock e de planta 3D da loja para os comércios da África Ocidental. Os nossos compromissos, as etapas recentes e os nossos contactos.
+552|Sobre a Eden Dev, a editora maliana do GestiMarket
+553|A caixa e o ecrã do cliente, o pagamento em dinheiro, Orange Money, Moov ou PI-SPI, o talão, a planta 2D e 3D, as funções e os códigos PIN, a cópia de segurança diária, e as vendas acompanhadas no telemóvel.
+554|Demonstração da planta 2D e 3D
+555|Um minimercado de demonstração: a planta proposta a partir das dimensões, a planta do edifício importada e posta à escala, um móvel colocado, um produto arrumado no seu compartimento, o açúcar encontrado em 3D com o caminho desde a entrada, e depois a venda, o stock a descer e a venda no telemóvel do gerente.
+556|Vídeos do GestiMarket: apresentação e demonstrações do software de caixa · Eden Dev
+557|Os vídeos do GestiMarket
+558|Filmados no software real, com lojas de demonstração. Partilhe-os no WhatsApp com o endereço desta página: <strong>gestimarket.shop/pt/videos</strong>
+559|<a2>⟦1⟧O nosso canal YouTube</a>
+560|1 min 46
+561|<a1>Como funciona o GestiMarket</a>
+562|1 min 41
+563|<a1>A planta 2D e 3D</a>
+564|› Vídeos
+565|Os vídeos do GestiMarket, filmados no software real com lojas de demonstração: apresentação, planta 2D e 3D, restaurante e pastelaria. Caixa, stock e planta da loja, da Eden Dev.
+566|Descarregar o GestiMarket · Eden Dev
+567|Descarregar o GestiMarket
+568|Última versão, publicada e assinada pela Eden Dev. Gratuito para descarregar; a assinatura paga-se no software.
+569|Para este aparelho
+570|Windows 10 ou 11 (64 bits). O posto principal da loja: guarda os dados e serve as outras caixas pelo Wi-Fi.
+571|⟦1⟧ Descarregar para Windows
+572|Abra o ficheiro descarregado «GestiMarket_windows_setup.exe».
+573|Se o Windows mostrar «O Windows protegeu o computador», clique em «Mais informações» e depois em «Executar mesmo assim».
+574|Siga a instalação, depois abra o GestiMarket e crie a sua loja.
+575|<span2>⟦1⟧</span>Telemóveis e tablets Android
+576|Android 7 ou mais recente. Caixa móvel ligada ao posto da loja, ou loja completa no telemóvel.
+577|⟦1⟧ Descarregar para Android
+578|Abra o ficheiro descarregado (cerca de 60 MB).
+579|Se o Android pedir, autorize «Instalar aplicações desconhecidas» para o Chrome e depois toque em «Instalar».
+580|Numa loja que já tem o GestiMarket, leia o código QR da loja (Paramètres → Réseau &amp; mobile, ou Settings → Network &amp; mobile em inglês) para ligar o telemóvel.
+581|No Wi-Fi da loja, o mais simples: Paramètres → Mise à jour → «Application Android» (em inglês: Settings → Update → «Android app») mostra um código QR que instala a aplicação sem dados móveis.
+582|iPhone e iPad
+583|Não há aplicação para instalar: abra o endereço da sua loja no Safari (Paramètres → Réseau &amp; mobile, no posto da loja).
+584|Precisa de ajuda?
+585|O <a1>manual de utilização (PDF, em francês)</a> explica a instalação passo a passo. A Eden Dev também responde no WhatsApp.
+586|Escrever à Eden Dev no WhatsApp
+587|WhatsApp:
+588|Descarregar o GestiMarket: o software para PC Windows e a aplicação para telemóveis e tablets Android. Última versão, assinada pela Eden Dev.
+589|Olá Eden Dev, preciso de ajuda para instalar o GestiMarket.

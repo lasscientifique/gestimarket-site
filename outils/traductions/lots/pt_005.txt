@@ -1,0 +1,90 @@
+421|Software de caixa simples para pequena loja: vendas, stock, crédito de clientes e mobile money num telemóvel ou num PC, mesmo sem Internet. 5 000 FCFA por mês.
+422|Ecrã de caixa do GestiMarket
+423|Software de caixa para minimercado e supermercado, com várias caixas · GestiMarket
+424|GestiMarket para o minimercado e o supermercado
+425|Várias caixas, um ecrã do cliente, prateleiras bem arrumadas e um inventário certo, mesmo quando a Internet cai.
+426|<strong>Várias caixas</strong> no Wi-Fi da loja: 3 postos com o PRO, 10 com o BUSINESS.
+427|<strong>Ecrã do cliente</strong> numa TV Android: artigos, total e promoções.
+428|<strong>Prateleiras na planta 2D e 3D</strong>: cada produto no seu lugar, móvel, prateleira e compartimento.
+429|<strong>Localização dos produtos</strong>: um empregado encontra um artigo num segundo.
+430|<strong>Inventário</strong> e ajustes registados com o seu autor, receções de fornecedores, preço médio de compra recalculado.
+431|<strong>Controlo</strong>: sessões de caixa, relatórios X e Z, funções, códigos PIN, registo de atividade.
+432|<strong>Promoções</strong> e fidelização (estrelas e bónus).
+433|<strong>Plano aconselhado:</strong> PRO (3 postos) ou BUSINESS (10 postos) · <a1>ver os preços</a>
+434|› Minimercado e supermercado
+435|Software de caixa com várias caixas para minimercado e supermercado: ecrã do cliente, prateleiras na planta 3D, localização dos produtos, inventário, sem Internet.
+436|Software para loja especializada: referências, tamanhos, localizações · GestiMarket
+437|GestiMarket para a loja especializada
+438|Drogaria, peças de substituição, cosméticos, roupa, calçado…: muitas referências, e é preciso encontrá-las depressa.
+439|<strong>Pesquisa rápida</strong> por nome, código de barras, marca, referência ou categoria.
+440|<strong>Variantes</strong>: cor, tamanho, número de calçado, capacidade, volume ou modelo, cada uma com o seu stock.
+441|<strong>Localizações</strong>: loja e armazém para o mesmo produto, com um lugar principal.
+442|<strong>«Onde está este produto?»</strong>: o móvel, a prateleira e o compartimento na planta.
+443|<strong>Fichas de produtos</strong> com fotografia e código de barras, importação a partir do Excel.
+444|<strong>Alertas</strong> de stock baixo para deixar de perder vendas.
+445|<strong>Plano aconselhado:</strong> STARTER para um posto, PRO para vários · <a1>ver os preços</a>
+446|Pesquisa de um produto na planta.
+447|› Loja especializada
+448|Software para loja especializada: pesquisa por referência, cores e tamanhos, localizações na loja e no armazém, planta 3D. GestiMarket da Eden Dev.
+449|Pesquisa de um produto no GestiMarket
+450|Gestão de stock para armazém e grossista: localizações, inventário · GestiMarket
+451|GestiMarket para o armazém e o grossista
+452|Saber onde está cada artigo no armazém, receber os fornecedores e contar certo.
+453|<strong>Estantes e paletes na planta</strong>, com as suas prateleiras e compartimentos.
+454|<strong>Localização dos artigos</strong>: estante, prateleira e compartimento, em 2D ou em 3D.
+455|<strong>Receções de fornecedores</strong>: o stock aumenta e o preço médio de compra é recalculado.
+456|<strong>Inventário</strong> e movimentos de stock registados com o seu autor.
+457|<strong>Preços de grosso</strong> e venda à caixa ou à unidade.
+458|<strong>Vários postos</strong>: no balcão e no armazém, em PC, tablet ou telemóvel.
+459|Bom saber: o GestiMarket é feito para um armazém que vende (grossista, meio-grosso). Não tem módulo de preparação de encomendas nem de acompanhamento de entregas.
+460|Os produtos e a sua localização.
+461|› Armazém e grossista
+462|Gestão de stock para armazém e grossista: localizações em estantes e paletes, receções de fornecedores, inventário, preços de grosso, sem Internet.
+463|Lista dos produtos com a sua localização
+464|Software de caixa para restaurante, pastelaria e maquis · GestiMarket
+465|GestiMarket para o restaurante e a pastelaria
+466|Restaurante, fast-food, pastelaria, padaria, bar ou maquis: cobrar depressa, preparar as encomendas antecipadas sem esquecer nada, e desenhar a sala.
+467|<strong>Encomendas antecipadas</strong>: bolo de aniversário, tabuleiro de catering, refeição de festa… com a data e a hora de levantamento, a entrega, uma nota por artigo e a fotografia do modelo.
+468|<strong>Sinal</strong> em dinheiro ou por pagamento móvel, reservado para a encomenda: no levantamento, a caixa retoma o preço da encomenda e o cliente paga o resto. Passo a passo: <a1>encomendas antecipadas e sinal</a>.
+469|<strong>Ficha de preparação</strong> para o laboratório ou a cozinha, lista a preparar, e <strong>«Avisar»</strong>: uma mensagem WhatsApp pronta para o cliente quando a encomenda estiver pronta.
+470|<strong>Planta da sala em 2D e 3D</strong>: restaurante com mesas, fast-food, pastelaria com salão de chá, bar ou maquis com esplanada. Mesas numeradas, lugares contados, cozinha ou laboratório ao fundo.
+471|<strong>Caixa rápida</strong>: pratos, bebidas e bolos em miniaturas, artigo livre para o que não tem ficha, dinheiro, Orange Money, Wave, Moov ou PI-SPI.
+472|<strong>Stock</strong> das bebidas e dos produtos revendidos, com alertas de rutura e de validade.
+473|Bom saber: o registo de pedidos à mesa pelos empregados, o ecrã de cozinha e o stock dos ingredientes por receita ainda não estão no GestiMarket.
+474|Uma pastelaria com salão de chá, desenhada pelo assistente de plantas: laboratório, vitrinas de bolos, caixa e mesas numeradas.
+475|As encomendas antecipadas: data de levantamento, sinal, resto a pagar, «Avisar» e ficha de preparação.
+476|› Restaurante e pastelaria
+477|Software de caixa para restaurante, pastelaria, padaria e maquis: encomendas antecipadas com sinal, ficha de preparação, planta da sala com mesas e lugares, mobile money, sem Internet.
+478|Planta 3D de uma pastelaria no GestiMarket: forno e estantes do laboratório, vitrinas de bolos, caixa, quatro mesas de dois lugares perto da entrada
+479|Lista das encomendas antecipadas de uma pastelaria no GestiMarket: bolo de aniversário pronto, tabuleiro a entregar amanhã, bolo de casamento, com sinal e resto a pagar
+480|GestiMarket na África Ocidental: países, moedas e pagamentos
+481|Países, moedas e pagamentos
+482|O GestiMarket é feito no Mali para os comércios da África Ocidental. Também se usa noutros lugares: a moeda, os operadores de pagamento e a língua definem-se na loja.
+483|A moeda da loja
+484|O país escolhido ao criar a loja define a moeda: franco CFA na UEMOA, franco guineense na Guiné, ouguiya na Mauritânia, euro, dólar… A moeda, o seu símbolo e o número de casas decimais alteram-se depois nas definições.
+485|País
+486|Moeda
+487|QR PI-SPI do BCEAO
+488|Mali
+489|Franco CFA (XOF)
+490|Senegal
+491|Costa do Marfim
+492|Burkina Faso
+493|Níger
+494|Togo
+495|Benim
+496|Guiné-Bissau
+497|Guiné
+498|Franco guineense (GNF)
+499|Mauritânia
+500|Ouguiya (MRU)
+501|Outros países
+502|A moeda do país
+503|Os pagamentos na caixa
+504|<strong>Dinheiro</strong>, com o troco calculado.
+505|<strong>Mobile money</strong>: o GestiMarket já conhece Orange Money, Wave, Moov Money, MTN MoMo, Airtel Money, Free Money, Mixx by Yas, T-Money, Flooz, Celtiis Cash, Telecel Money, M-Pesa. Acrescenta os que a sua loja aceita, com o seu número de comerciante e o seu QR, que aparece no ecrã do cliente.
+506|<strong>PI-SPI (BCEAO)</strong>: um QR com o montante exato, pago a partir da aplicação de qualquer banco ou carteira da UEMOA, em francos CFA.
+507|<strong>Cartão</strong>, <strong>conta de cliente</strong> (fundos depositados ou crédito com limite), <strong>bónus de fidelização</strong>, ou vários meios para a mesma venda.
+508|O GestiMarket não toca no dinheiro: o cliente paga diretamente na conta da loja. Passo a passo: <a1>receber Orange Money, Wave, Moov e PI-SPI</a>.
+509|Línguas
+510|A aplicação GestiMarket está em <strong>francês</strong> e em <strong>inglês</strong>, à escolha de cada utilizador.

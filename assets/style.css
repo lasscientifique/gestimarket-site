@@ -180,3 +180,28 @@ footer .legal { width: 100%; font-size: 13px; margin: 10px 0 0; }
   .phones { gap: 8px; }
   .cta-band .btns { width: 100%; }
 }
+
+/* ── 2026-12-20 : site en plusieurs langues (menu de langue, arabe de droite à gauche) ── */
+.top .wrap > nav { margin-inline-start: auto; }
+.langues { position: relative; order: 3; }
+.langues summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; padding: 6px 10px;
+  border: 1px solid var(--line); border-radius: 9px; font-weight: 700; font-size: 14px; color: var(--ink); background: #fff; }
+.langues summary::-webkit-details-marker { display: none; }
+.langues[open] summary, .langues summary:hover { background: var(--green-soft); }
+.langues > div { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 30; min-width: 170px; padding: 6px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .12); }
+.langues > div a { display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--ink); font-weight: 600; }
+.langues > div a:hover { background: var(--green-soft); }
+.langues > div a[aria-current] { background: var(--green-soft); color: var(--green-dark); }
+.note-langue { margin-top: 14px; margin-bottom: 0; padding: 10px 14px; background: #fff7e8; border: 1px solid #f4d9a6;
+  border-radius: 10px; font-size: 14.5px; color: var(--ink); }
+@media (max-width: 760px) {
+  .langues { order: 0; margin-inline-start: auto; }
+  .top .wrap > nav { margin-inline-start: 0; }
+}
+[lang="ar"] body { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Naskh Arabic", Arial, sans-serif; line-height: 1.75; }
+[dir="rtl"] ol.steps, [dir="rtl"] .price ul { padding-left: 0; padding-right: 20px; }
+[dir="rtl"] .checks li { padding-left: 0; padding-right: 26px; }
+[dir="rtl"] .checks li::before { left: auto; right: 3px; }
+[dir="rtl"] table.t th, [dir="rtl"] table.t td { text-align: right; }
+@media (max-width: 760px) { [dir="rtl"] .top nav a.cta { margin-right: 0; margin-left: 4px; } }

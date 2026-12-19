@@ -1,0 +1,88 @@
+590|GestiMarket practical guides
+591|How to manage a shop's stock
+592|Selling on credit: tracking customer debts without a notebook
+593|Doing a minimarket stock count, step by step
+594|Taking Orange Money, Wave, Moov and PI-SPI at the till
+595|A till that works without Internet: how it works
+596|Organising a shop's aisles well, with the shop plan
+597|Choosing POS software in Mali: 10 questions to ask
+598|Advance orders and deposits: pastry shop, caterer, restaurant
+599|Practical guides for shopkeepers: stock, credit, stock counts, mobile money · GestiMarket
+600|Practical advice for running a shop, a minimarket or a restaurant. It works with or without software; each guide then shows how to do it in GestiMarket.
+601|<span2>⟦1⟧</span>Selling on credit: tracking customer debts without a notebook
+602|<span2>⟦1⟧</span>A till that works without Internet: how it works
+603|Online or local software, several tills on Wi-Fi without a data bundle, backups: what you need to know.
+604|<span2>⟦1⟧</span>Organising a shop's aisles well, with the shop plan
+605|Eye level, product families, aisles, till: the simple rules, then the 2D/3D plan to apply them.
+606|<span2>⟦1⟧</span>Choosing POS software in Mali: 10 questions to ask
+607|No Internet, devices, mobile money, credit, stock, data, total price in FCFA: the checklist before you buy.
+608|<span2>⟦1⟧</span>Advance orders and deposits: pastry shop, caterer, restaurant
+609|Record the order, the deposit and the pickup date, prepare, notify the customer and handle cancellations.
+610|› Practical guides
+611|Free guides for shops, minimarkets and restaurants in West Africa: managing stock, selling on credit, doing a stock count, taking Orange Money and Wave, a till without Internet, aisles, advance orders.
+612|Managing the stock of a shop or minimarket: one sheet per product, every incoming and outgoing movement recorded, a well-calculated alert threshold, expiry dates and regular counts. Examples in FCFA.
+613|How do I calculate a product's alert threshold?
+614|Multiply the average daily sales by the number of days delivery takes, then add a small buffer. Example: 6 packets a day × 3 days = 18, plus a buffer of 6: a threshold of 24 packets.
+615|Do I need a computer to manage my stock?
+616|No. GestiMarket works on an Android phone or tablet, even without Internet. A Windows PC can be added later.
+617|How often should I count the stock?
+618|The important products every month, the whole shop at least once a year, and whenever a gap looks abnormal.
+620|Know what is left, what is missing and what is being lost: four habits are enough, whether you keep a notebook or use software.
+621|Eden Dev guide · <time1>16 December 2026</time>
+622|In short
+623|One sheet per product: purchase price, selling price, stock, alert threshold.
+624|Every incoming movement (delivery) and every outgoing one (sale, loss, breakage) is recorded.
+625|An alert threshold per product tells you when to reorder.
+626|Regular counts correct the gaps and show where they come from.
+627|Why stock “disappears”
+628|In a shop, the gap between what you think you have and what you really have almost always comes from the same causes: sales forgotten in the notebook, broken or expired products thrown away without being recorded, mistakes when receiving a delivery, and sometimes theft. The goal is not zero gap, but knowing where it comes from so you can reduce it.
+629|1. A sheet for every product
+630|Every item sold has its own sheet: name, category, purchase price, selling price, starting stock and alert threshold. For a product sold by the carton and by the unit, record both formats (a carton of 24 = 24 units): the stock stays right whichever way you sell.
+631|2. Record every incoming and outgoing movement
+632|<strong>Supplier delivery</strong>: an incoming movement, with the quantity received and the price paid. Count the delivery before signing the delivery note.
+633|<strong>Sale</strong>: an outgoing movement, at the time of the sale, not in the evening from memory.
+634|<strong>Loss, breakage, expired product, theft</strong>: an outgoing movement with its reason.
+635|<strong>Customer return</strong>: an incoming movement if the item can be sold again.
+636|3. Set an alert threshold
+637|The alert threshold is the quantity below which you need to reorder. A simple rule: <strong>average daily sales × delivery days + a small buffer</strong>.
+638|Example: you sell 6 packets of sugar a day and the wholesaler delivers in 3 days. 6 × 3 = 18, plus a buffer of 6: the threshold is <strong>24 packets</strong>. Below 24, you order.
+639|4. Watch expiry dates
+640|Put the products that expire first at the front: <strong>first expired, first out</strong>. Every week, look at the products expiring within the month so you can put them forward or on promotion before it is too late.
+641|5. Count regularly
+642|Every month, count the products that matter most (the best sellers, the expensive ones, the ones that often go missing) and, once a year, the whole shop. The guide <a1>Doing a minimarket stock count</a> explains how.
+643|With GestiMarket
+644|Every sale at the till updates the stock, by the carton or by the unit.
+645|A supplier delivery increases the stock and recalculates the average purchase price.
+646|<strong>Adjust</strong>: stock count, or loss, breakage, expiry, theft. Each movement is recorded with its author.
+647|The <strong>Stock &amp; stock count</strong> page shows out-of-stock products, those below their threshold, those expiring soon, and the stock value at purchase price and at selling price.
+648|Colours and sizes: each combination (for example Red, M) has its own stock.
+649|An existing catalogue can be imported from Excel (CSV file).
+650|Everything works on an Android phone or a PC, even without Internet.
+653|Read also
+654|› How to manage a shop's stock
+655|How to manage a shop's stock without a notebook · GestiMarket guide
+656|Selling on credit without losing money: a limit per customer, every purchase and payment recorded, customer prepayments, a clear statement and the total debt tracked every week.
+657|How do I set a customer's credit limit?
+658|Start small, for example the equivalent of one week of their usual purchases, then raise it if they repay on time.
+659|What happens if a customer pays more than their debt?
+660|In GestiMarket, the payment first clears the debt; the rest becomes funds on the customer's account, used for their next purchases.
+661|Can I sell on credit without Internet?
+662|Yes. Customer accounts, credit and payments work without Internet, like the rest of the till.
+663|Selling on credit: tracking customer debts without a notebook · GestiMarket guide
+664|Credit keeps good neighbourhood customers loyal, but a badly kept notebook loses money. Here is how to keep it under control.
+665|A credit limit per customer, decided in advance.
+666|Every credit purchase and every payment recorded, with the date.
+667|A clear statement to show the customer.
+668|The shop's total debt tracked every week.
+669|The risks of a credit notebook
+670|Lost or wet pages, unreadable writing, disputed amounts (“I already paid you last week”), debts forgotten when the seller changes… And above all, nobody sees the total that customers owe the shop. Yet that is money missing to buy new goods.
+671|1. Set a limit for each customer
+672|Before selling on credit, set the maximum amount a customer can owe. Start small, for example one week of their usual purchases, and raise it for customers who repay on time. No limit, no credit.
+673|2. Record every transaction
+674|Every purchase put on credit (date, items, amount), every payment and every returned item. The balance must be worked out automatically from these transactions, never rewritten by hand.
+675|3. Accept prepayments too
+676|Some customers prefer to deposit money in advance, for example at the start of the month. It is the opposite of a debt: funds the shop keeps for the customer and deducts from their next purchases.
+677|4. Show a statement
+678|A statement that lists every purchase and every payment avoids arguments: the customer sees where the amount they are asked for comes from.
+679|5. Track the total debt
+680|Every week, look at the total customers owe the shop and the largest balances. Follow up before a debt grows beyond what the customer can pay.

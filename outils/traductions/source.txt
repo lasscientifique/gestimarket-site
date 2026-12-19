@@ -1,0 +1,944 @@
+1|Eden Dev
+2|Eden Dev est l'éditeur malien de GestiMarket, logiciel de caisse, de gestion de stock et de plan 2D/3D du magasin pour les commerces d'Afrique de l'Ouest.
+3|GestiMarket
+4|GestiMarket par Eden Dev
+5|Logiciel de caisse, de gestion de stock et de plan 2D/3D du magasin pour boutiques, supérettes, supermarchés, grossistes, magasins spécialisés, restaurants et pâtisseries. Fonctionne sans Internet, avec plusieurs caisses sur le Wi-Fi de la boutique.
+6|Formule STARTER
+7|1 poste (un PC ou un téléphone), par mois
+8|Formule PRO
+9|3 postes, serveur de la boutique, accès par Internet, écran client, par mois
+10|Formule BUSINESS
+11|10 postes, toutes les fonctions, par mois
+12|Présentation de GestiMarket
+13|La caisse, l'écran client, le plan 3D et la recherche d'un produit dans GestiMarket, en moins de 2 minutes.
+14|GestiMarket : logiciel de caisse, de stock et plan 3D du magasin · Eden Dev
+15|<img1><div><strong>GestiMarket</strong><span>par Eden Dev</span></div>
+16|Plan 3D
+17|Tarifs
+18|Fonctionnement
+19|Vidéos
+20|Guides
+21|FAQ
+22|Télécharger
+23|Votre boutique. En 3D. Sous contrôle.
+24|GestiMarket est le logiciel de caisse, de stock et de plan 3D du magasin. Vendez vite, suivez votre stock et retrouvez chaque produit dans vos rayons, sur PC Windows, téléphones et tablettes Android, même sans Internet.
+25|⟦1⟧Demander une démonstration
+26|Découvrir les fonctionnalités
+27|<a1>Télécharger GestiMarket</a> · 14 jours d'essai gratuit
+28|Windows 10 ou 11 · Android 7 et plus récent · Français et anglais
+29|Vraie capture de GestiMarket : le plan 3D d'une supérette de démonstration.
+30|Plus qu'une caisse : votre magasin, ses produits et ses rayons au même endroit
+31|Les ventes, le stock, l'équipe et l'espace de la boutique, dans un seul logiciel.
+32|<span2>⟦1⟧</span>Le plan 2D et 3D
+33|Dessinez la boutique ou partez du plan du bâtiment. Chaque meuble connaît ses produits, leur stock et leurs ventes.
+34|En savoir plus →
+35|<span2>⟦1⟧</span>« Où est ce produit ? »
+36|Tapez un nom ou scannez un code : GestiMarket montre le meuble, l'étage du meuble et la case.
+37|<span2>⟦1⟧</span>Dans la boutique, sans Internet
+38|PC, téléphones et tablettes travaillent ensemble sur le Wi-Fi de la boutique. Vos données restent chez vous.
+39|<span2>⟦1⟧</span>PC, téléphone, tablette, TV
+40|La caisse sur le PC ou le téléphone, l'écran client sur une TV Android, le propriétaire sur son téléphone.
+41|Retrouvez un produit en une seconde
+42|Un nouvel employé, un client pressé, un produit rangé en réserve : la recherche le montre sur le plan.
+43|<strong>Dessus</strong> : le meuble clignote sur le plan.
+44|<strong>3D et chemin</strong> : la boutique en 3D, avec le chemin depuis l'entrée.
+45|<strong>Visite</strong> : la caméra marche jusqu'au meuble, puis montre l'étage et la case.
+46|Par le nom, la marque ou le code-barres, au clavier (Ctrl + K) ou à la caméra.
+47|Voir le plan 2D et 3D
+48|Recherche « Riz » : rack de réserve RK1, étage E3, case C1.
+49|Toutes les fonctions pour tenir la boutique
+50|Pour boutiques de quartier, supérettes, supermarchés, grossistes, pharmacies, quincailleries et 22 types de commerce.
+51|<span2>⟦1⟧</span>Caisse rapide
+52|Scannez à la douchette ou à la caméra du téléphone : le total se calcule tout seul. Ticket, écran client, tickets en attente.
+53|<span2>⟦1⟧</span>Stock toujours juste
+54|Chaque vente décompte le stock. Alertes de stock bas et de péremption, vente au carton ou à l'unité, import depuis Excel.
+55|<span2>⟦1⟧</span>Espèces et mobile money
+56|Espèces avec monnaie rendue, Orange Money, Wave, Moov, QR code PI-SPI, ou plusieurs moyens pour une même vente.
+57|<span2>⟦1⟧</span>Clients, crédit et fidélité
+58|Compte client avec avance ou dette plafonnée, carte de fidélité et bonus, prix de gros pour les grossistes.
+59|<span2>⟦1⟧</span>Plusieurs caisses, sans Internet
+60|PC, tablettes et téléphones travaillent ensemble sur le Wi-Fi de la boutique. Les ventes continuent quand Internet est coupé.
+61|<span2>⟦1⟧</span>Votre boutique en 2D et en 3D
+62|Dessinez vos rayons, retrouvez un produit en une seconde, voyez le stock et les ventes de chaque meuble.
+63|<span2>⟦1⟧</span>Comptes clairs
+64|Chiffre d'affaires, marges, créances, rapports X et Z : vous savez à tout moment où en est la boutique.
+65|<span2>⟦1⟧</span>Sûr
+66|Chaque employé a son identifiant et son PIN, remises et retours validés par un responsable, sauvegardes protégées.
+67|GestiMarket en images
+68|De vraies captures de l'application, avec une boutique de démonstration.
+69|La caisse : vignettes, ticket en cours, encaissement.
+70|L'écran client, sur une TV Android ou un second écran.
+71|Les produits, avec leur emplacement, leur marge et leur stock.
+72|Tableau de bord
+73|Stock et alertes
+74|Relié au serveur, en Wi-Fi
+75|Pour votre commerce
+76|GestiMarket s'adapte à la taille et au métier de la boutique.
+77|<span2>⟦1⟧</span>Petite boutique
+78|Une caisse simple sur un téléphone ou un PC, le suivi des ventes, des sorties de caisse et du stock.
+79|<span2>⟦1⟧</span>Supérette et supermarché
+80|Plusieurs caisses, l'écran client, les rayons sur le plan, la localisation des produits et l'inventaire.
+81|<span2>⟦1⟧</span>Magasin spécialisé
+82|Recherche rapide, références, couleurs et tailles, emplacements en rayon et en réserve.
+83|<span2>⟦1⟧</span>Dépôt et grossiste
+84|Racks et palettes sur le plan, réceptions fournisseurs, inventaire et prix de gros.
+85|<span2>⟦1⟧</span>Restaurant et pâtisserie
+86|Commandes à l'avance avec acompte, fiche de préparation, plan de la salle avec ses tables et ses couverts.
+87|Guides pratiques
+88|Des conseils pour tenir la boutique, avec ou sans logiciel.
+89|<span2>⟦1⟧</span>Comment gérer le stock d'une boutique
+90|Fiches produits, entrées et sorties, seuil d'alerte, dates de péremption et comptage : la méthode simple.
+91|<span2>⟦1⟧</span>Vente à crédit
+92|Plafond par client, versements, avances et relevé : encadrer le crédit pour ne plus perdre d'argent.
+93|<span2>⟦1⟧</span>Faire l'inventaire d'une supérette, pas à pas
+94|Préparer, compter zone par zone, saisir les écarts et en tirer des leçons.
+95|<span2>⟦1⟧</span>Encaisser Orange Money, Wave, Moov et PI-SPI à la caisse
+96|QR marchand, vérification du paiement, référence de la transaction et contrôle du soir.
+97|<a1>Tous les guides</a>
+98|La présentation en vidéo
+99|La caisse, l'écran client, le plan 3D et la recherche d'un produit, en moins de 2 minutes.
+100|<a1>Toutes les vidéos</a> <a2>Voir les tarifs</a>
+101|Simple à payer, simple à essayer
+102|STARTER
+103|/ mois
+104|1 poste (un PC ou un téléphone).
+105|PRO
+106|3 postes, serveur de la boutique, accès par Internet, écran client.
+107|BUSINESS
+108|10 postes, toutes les fonctions.
+109|Téléchargement gratuit, <strong>14 jours d'essai</strong> de la formule PRO, sans frais de mise en place. <a1>Tous les détails des formules</a>.
+110|Installer GestiMarket
+111|Le logiciel et l'application viennent d'Eden Dev, signés par Eden Dev.
+112|<span2>⟦1⟧</span>PC Windows
+113|Le poste principal de la boutique. Windows 10 ou 11 (64 bits), sans droits d'administrateur, ou en version portable.
+114|<span2>⟦1⟧</span>Téléphones, tablettes et TV Android
+115|Caisse mobile, serveur de la boutique sans PC, ou écran client sur la TV. Android 7 et plus récent.
+116|<a1>Voir les téléchargements</a>
+117|Voir GestiMarket dans votre boutique
+118|Eden Dev vous montre GestiMarket avec vos produits, sur votre PC ou votre téléphone. Écrivez-nous sur WhatsApp.
+119|⟦1⟧Télécharger
+120|edendev.gestimarket@gmail.com
+121|Demander une démonstration
+122|Chaîne YouTube GestiMarket
+123|À propos d'Eden Dev
+124|Plan 2D et 3D
+125|Fonctionnement, sécurité, sauvegardes
+126|Questions fréquentes
+127|Pays et paiements
+128|Assistant IA (Claude, ChatGPT)
+129|Manuel d'utilisation (PDF)
+130|Petite boutique
+131|Supérette et supermarché
+132|Magasin spécialisé
+133|Dépôt et grossiste
+134|Restaurant et pâtisserie
+135|GestiMarket est un logiciel d'Eden Dev (Mali). Les captures viennent de la vraie application, avec une boutique de démonstration. · <a1>Données personnelles</a> · <a2>Conditions d'utilisation</a>
+136|5 000 FCFA
+137|18 000 FCFA
+138|50 000 FCFA
+139|WhatsApp et téléphone :
+140|E-mail :
+141|GestiMarket, le logiciel de caisse et de gestion de stock d'Eden Dev, avec le plan 2D/3D de votre magasin. Boutiques, supérettes, supermarchés, grossistes. PC Windows et Android, même sans Internet.
+142|GestiMarket : votre boutique. En 3D. Sous contrôle.
+143|Menu principal
+144|Bonjour Eden Dev, je voudrais une démonstration de GestiMarket pour ma boutique.
+145|Plan 3D d'une supérette dans GestiMarket : rayons, frigos, rack de réserve et caisse
+146|Recherche « Riz » dans GestiMarket : le rack de réserve est surligné en 3D, avec l'étage E3 et la case C1
+147|Écran de caisse de GestiMarket : vignettes des produits, ticket et bouton Encaisser
+148|Écran client de GestiMarket : articles scannés et total à payer
+149|Liste des produits avec leur emplacement dans la boutique, leur marge et leur stock
+150|Tableau de bord sur téléphone Android : chiffre d'affaires et ventes du jour
+151|Stock et inventaire sur téléphone Android : valeur du stock et alertes
+152|Téléphone relié au serveur de la boutique par le réseau local
+153|Démo du plan 3D de GestiMarket
+154|Une supérette de démonstration : le plan généré à partir des dimensions, le plan du bâtiment importé et mis à l'échelle, un meuble posé, un produit rangé dans sa case, le sucre retrouvé en 3D avec le chemin depuis l'entrée, puis la vente à la caisse, le stock qui baisse et la vente sur le téléphone du gérant, par le Wi-Fi de la boutique.
+155|Accueil
+156|Plan 2D et 3D du magasin et localisation des produits · GestiMarket
+157|Le plan 2D et 3D de votre boutique
+158|Dans GestiMarket, le plan n'est pas un simple dessin : chaque meuble connaît ses produits, leur stock et leurs ventes.
+159|La démo en vidéo
+160|Une supérette de démonstration, en 1 min 41 :
+161|le plan proposé à partir des dimensions de la salle ;
+162|le plan du bâtiment importé (photo ou PDF) et mis à l'échelle avec une mesure connue ;
+163|un meuble ajouté puis glissé à sa place ;
+164|un produit rangé dans sa case ;
+165|le sucre retrouvé en 3D, avec le chemin depuis l'entrée ;
+166|la vente à la caisse, le stock qui baisse, et la vente déjà sur le téléphone du gérant, par le Wi-Fi de la boutique.
+167|<a1>Toutes les vidéos de GestiMarket</a>
+168|1. Créer le plan, de trois façons
+169|<strong>Dessiner librement</strong> : posez les meubles à leurs dimensions, sur un ou plusieurs niveaux (rez-de-chaussée, étage, réserve).
+170|<strong>Partir du plan du bâtiment</strong> : mettez la photo ou le PDF du plan en fond, puis placez les meubles par-dessus.
+171|<strong>Générer un plan</strong> : indiquez les dimensions de la salle, la hauteur sous plafond et le côté de l'entrée. GestiMarket propose une disposition complète (rayons, caisse, réserve si vous voulez), avec un aperçu avant de valider.
+172|Pendant la modification du plan, chaque geste peut être annulé ou rétabli.
+173|Une supérette de démonstration en 3D.
+174|2. Les meubles de votre boutique
+175|Gondoles, étagères, frigos, congélateurs, vitrines, présentoirs, portants, bacs vrac, racks et palettes de réserve, caisses, comptoirs, murs, portes et escaliers. Il vous manque un meuble ? Créez le vôtre (ex. « Étagère à épices ») avec ses dimensions, ses étages et ses cases.
+176|3. Relier les produits à leur place
+177|Chaque produit est rangé dans un meuble, à un <strong>étage du meuble</strong> et dans une <strong>case</strong>.
+178|Un produit peut avoir plusieurs places (rayon et réserve, par exemple), dont une principale.
+179|La liste des produits montre l'emplacement de chacun, et les produits encore « non rangés ».
+180|Le stock reste celui du produit : ranger ou déplacer un produit ne change pas les quantités.
+181|La colonne « Emplacement » de la liste des produits.
+182|4. Retrouver un produit
+183|Ouvrez <strong>Localiser un produit</strong> (ou Ctrl + K), tapez le nom ou scannez le code-barres :
+184|<strong>Dessus</strong> : le meuble clignote sur le plan vu de dessus.
+185|<strong>Visite</strong> : la caméra part de l'entrée, à hauteur d'homme, et marche toute seule jusqu'au meuble, puis montre l'étage et la case. Pause, vitesse ×2, plein écran sur téléphone.
+186|Recherche « Riz » : rack RK1, étage E3, case C1.
+187|5. Le stock et les ventes sur le plan
+188|Le plan peut se colorer selon <strong>l'état du stock</strong> (rupture, stock bas, bientôt périmé) ou selon <strong>les ventes</strong> de chaque meuble : vous voyez d'un coup d'œil les rayons à remplir et ceux qui vendent le plus.
+189|6. La précision de la localisation
+190|GestiMarket indique où se trouve un produit à quatre niveaux. Il ne donne pas de position au centimètre.
+191|Niveau
+192|Exemple
+193|Niveau du bâtiment
+194|Rez-de-chaussée, étage, réserve
+195|Meuble, avec son code
+196|Rack de réserve RK1, frigo FR4, gondole GO2
+197|Étage du meuble
+198|E1 (en bas), E2, E3…
+199|Case de l'étage
+200|7. Changer le plan ne fait rien perdre
+201|Déplacer un meuble ne change ni le stock, ni les ventes, ni l'historique.
+202|Supprimer un meuble qui contient des produits demande le code PIN d'un responsable. Les produits passent à une autre de leurs places, ou deviennent « non rangés » : leur stock et leurs ventes restent.
+203|Chaque modification est notée dans le journal d'activité (qui, quoi, quand).
+204|8. Sur les ordinateurs et téléphones modestes
+205|La 3D a deux qualités : <strong>Simple</strong> (légère, choisie d'office sur téléphone) et <strong>Réaliste</strong>. La caisse et le stock n'ont pas besoin de la 3D : le plan est un plus, jamais une obligation.
+206|Voir le plan 3D avec vos rayons
+207|Eden Dev dessine avec vous le plan de votre boutique pendant la démonstration.
+208|› Plan 2D et 3D
+209|Dessinez votre boutique en 2D et en 3D, reliez chaque produit à son meuble, son étage et sa case, et retrouvez-le en une seconde. Stock et ventes affichés sur le plan. GestiMarket par Eden Dev.
+210|Fil d'Ariane
+211|Plan 3D d'une supérette dans GestiMarket
+212|Liste des produits avec la colonne Emplacement (ex. FR4·É3) et le stock
+213|Recherche « Riz » : le rack de réserve RK1 surligné en 3D, étage E3, case C1
+214|Tarifs GestiMarket : STARTER 5 000, PRO 18 000, BUSINESS 50 000 FCFA par mois
+215|Prix par mois, en francs CFA. Le téléchargement est gratuit et chaque nouvelle installation commence par 14 jours d'essai de la formule PRO.
+216|1 poste : un PC ou un téléphone
+217|Caisse, stock, clients, rapports
+218|Plan 2D et 3D, recherche des produits
+219|Sans Internet
+220|Pour plusieurs appareils
+221|3 postes : PC, téléphones, tablettes
+222|Serveur de la boutique (PC ou téléphone), réseau local
+223|Écran client sur TV Android
+224|Adresse Internet de la boutique et espace propriétaire
+225|Votre logo, client fidèle (étoiles et bonus)
+226|10 postes
+227|Toutes les fonctions de PRO
+228|Pour les grandes surfaces et les boutiques à plusieurs caisses
+229|Bon à savoir
+230|<strong>Essai gratuit de 14 jours</strong> (formule PRO, 3 postes), même sans Internet et sans créer de compte.
+231|<strong>Aucuns frais de mise en place</strong> : vous installez GestiMarket vous-même, et Eden Dev vous aide sur WhatsApp.
+232|<strong>Un poste = un appareil connecté</strong> (PC, téléphone ou tablette). Un appareil éteint libère sa place au bout de 3 minutes.
+233|<strong>Fin d'abonnement</strong> : rappels 7, 3 et 1 jours avant. Ensuite GestiMarket passe en lecture seule : vos données restent consultables, rien n'est perdu, les ventes reprennent dès le paiement.
+234|<strong>Formule FREE</strong> : consultation seulement, sans vente ni modification (par exemple à la fin d'un abonnement).
+235|Payer l'abonnement
+236|Directement dans GestiMarket (Abonnement et licence) :
+237|<strong>Carte de bon</strong> achetée chez un revendeur : l'abonnement est activé tout de suite.
+238|<strong>Orange Money</strong> : au code marchand ou par QR code.
+239|<strong>PI-SPI (BCEAO)</strong> : depuis l'application de n'importe quelle banque ou portefeuille de l'UEMOA.
+240|La licence est ensuite vérifiée sur le poste, sans Internet.
+241|Quelle formule choisir ?
+242|Votre boutique
+243|Formule
+244|Un seul appareil (un PC ou un téléphone)
+245|Une caisse et un écran client, ou 2 à 3 appareils
+246|Le propriétaire veut suivre la boutique de loin
+247|Plus de 3 caisses ou postes
+248|Une question sur les formules ?
+249|Écrivez à Eden Dev sur WhatsApp : nous vous conseillons la formule adaptée à votre boutique.
+250|› Tarifs
+251|Prix de GestiMarket, logiciel de caisse et de stock : STARTER 5 000 FCFA, PRO 18 000 FCFA, BUSINESS 50 000 FCFA par mois. 14 jours d'essai gratuit, téléchargement gratuit, sans frais de mise en place.
+252|Comment fonctionne GestiMarket : sans Internet, réseau local, sécurité, sauvegardes
+253|Comment fonctionne GestiMarket
+254|Les appareils, le réseau de la boutique, ce qui marche sans Internet, la sécurité et les sauvegardes.
+255|Appareils compatibles
+256|Appareil
+257|Version
+258|Rôle possible
+259|PC Windows
+260|Windows 10 ou 11, 64 bits. Installation sans droits d'administrateur, ou version portable (clé USB).
+261|Poste unique, serveur de la boutique, caisse
+262|Téléphone ou tablette Android
+263|Android 7 et plus récent
+264|Boutique sur le téléphone, serveur de la boutique, caisse, espace propriétaire
+265|TV Android
+266|La même application
+267|Écran client de la caisse
+268|iPhone, iPad
+269|Safari (pas d'application iPhone pour l'instant)
+270|Caisse ou consultation, relié au serveur de la boutique
+271|Matériel de caisse
+272|<strong>Lecteur de codes-barres</strong> (douchette) ou caméra du téléphone.
+273|<strong>Imprimante de tickets</strong> sur le PC : ticket imprimé tout seul après la vente si vous le voulez.
+274|<strong>Tiroir-caisse</strong> branché sur l'imprimante : il s'ouvre quand des espèces sont encaissées (au choix).
+275|<strong>TV Android</strong> comme écran client : articles, total, QR code Orange Money et promotions.
+276|Vieux téléphone ou boîtier TV : mettez à jour « Android System WebView » et « Google Chrome » dans le Play Store.
+277|Avec ou sans ordinateur
+278|Situation
+279|Serveur (garde les données)
+280|Autres appareils
+281|Internet
+282|Un seul téléphone
+283|Le téléphone
+284|Non
+285|Téléphone + TV (écran client)
+286|Le téléphone, avec son partage de connexion
+287|Téléphone + plusieurs caisses
+288|Téléphones, tablettes, TV, iPhone
+289|PC serveur dans la boutique
+290|Le PC
+291|PC, téléphones, tablettes, TV, iPhone, par le Wi-Fi
+292|Le propriétaire regarde de loin
+293|PC avec son adresse Internet
+294|Espace propriétaire, Safari
+295|Oui
+296|Relier d'autres appareils demande la formule PRO (3 postes) ou BUSINESS (10 postes).
+297|Le réseau local de la boutique
+298|Un appareil est le <strong>serveur de la boutique</strong> : il garde les données. Les autres travaillent dessus, en direct, par le Wi-Fi de la boutique ou par le partage de connexion d'un téléphone (sans forfait Internet).
+299|Un nouvel appareil trouve la boutique tout seul ; sinon, il scanne le QR code affiché sur le serveur.
+300|Sans Internet : ce qui marche, ce qui attend
+301|<span2>⟦1⟧</span>Marche sans Internet
+302|Ventes, tickets, retours, sessions de caisse
+303|Stock, réceptions, inventaire, alertes
+304|Clients, crédit, fidélité
+305|Rapports et tableau de bord
+306|Plusieurs caisses sur le Wi-Fi de la boutique
+307|Sauvegarde automatique chaque jour
+308|Vérification de la licence
+309|<span2>⟦1⟧</span>Demande Internet
+310|Créer le compte de la boutique (possible plus tard)
+311|Payer ou prolonger l'abonnement
+312|Suivre la boutique de loin (PRO et BUSINESS)
+313|Recevoir les mises à jour
+314|Envoyer une copie de sauvegarde vers Google Drive ou WhatsApp
+315|Et quand le réseau revient ?
+316|Dans la boutique, il n'y a rien à « synchroniser » : tous les appareils travaillent sur la même base, celle du serveur, en temps réel. Il n'y a donc pas de conflit entre deux caisses. Si un appareil perd le Wi-Fi, il affiche « Serveur injoignable » et reprend dès que le Wi-Fi revient. Une vente déjà enregistrée n'est jamais comptée deux fois.
+317|Sécurité
+318|Rôle
+319|Peut
+320|Administrateur
+321|Tout : paramètres, personnel, rapports, abonnement
+322|Gestionnaire
+323|Produits, stock, achats, plan, clients, valider les remises et les retours
+324|Caissier
+325|Caisse, ses ventes, clients, retours (selon les réglages)
+326|Chaque employé a son identifiant et son <strong>code PIN</strong>.
+327|Remises, annulations, retours et changements de paramètres sont confirmés par un code PIN.
+328|Le <strong>journal d'activité</strong> note chaque action importante : qui, quoi, quand.
+329|Un appareil qui se connecte depuis Internet doit d'abord être autorisé par l'administrateur.
+330|Les mises à jour sont signées par Eden Dev et vérifiées avant d'être installées.
+331|Les pannes du programme sont envoyées à Eden Dev sans aucune donnée commerciale (désactivable).
+332|Sauvegardes et restauration
+333|<strong>Copie automatique chaque jour</strong>, vérifiée avant d'être gardée. Vous choisissez combien de copies garder.
+334|Sur PC, le dossier de votre choix : clé USB, disque externe, Google Drive ou OneDrive.
+335|Sur téléphone, un rappel chaque semaine pour envoyer une copie ailleurs (WhatsApp, Google Drive, ordinateur).
+336|Une alerte s'affiche si aucune sauvegarde n'a réussi depuis 48 heures.
+337|<strong>Protection par mot de passe</strong> au choix : chaque copie est chiffrée, illisible sans ce mot de passe, même perdue avec une clé USB.
+338|<strong>Restauration</strong> en quelques étapes, avec le code PIN de l'administrateur. Les données actuelles sont d'abord mises de côté. Elle sert aussi à changer de téléphone ou à passer du téléphone au PC.
+339|Vos données restent chez vous
+340|Les ventes, produits, stocks et clients sont enregistrés dans la boutique (sur l'appareil serveur : PC, tablette ou téléphone), jamais chez Eden Dev. Seuls le compte de la boutique (e-mail, nom, pays, ville) et la licence passent par Internet.
+341|Si vous activez l'<a1>assistant IA</a> (PRO et BUSINESS), les chiffres que vous lui demandez passent par la passerelle d'Eden Dev sans y être gardés, puis partent chez l'assistant choisi (Claude, ChatGPT…). Détails : <a2>données personnelles</a>.
+342|› Fonctionnement
+343|Appareils compatibles, boutique avec ou sans PC, plusieurs caisses sur le Wi-Fi sans Internet, ce qui marche hors ligne, rôles et codes PIN, sauvegardes chiffrées et restauration. GestiMarket par Eden Dev.
+344|Qu'est-ce que GestiMarket ?
+345|GestiMarket est le logiciel de caisse et de gestion de boutique d'Eden Dev : caisse, stock, clients, rapports et plan 2D/3D du magasin. Il marche sur PC Windows et sur téléphones, tablettes et TV Android.
+346|GestiMarket marche-t-il sans Internet ?
+347|Oui. Les ventes, le stock, les clients, le plan et les rapports marchent sans Internet, et plusieurs appareils travaillent ensemble sur le Wi-Fi de la boutique ou le partage de connexion d'un téléphone. Internet sert seulement à créer le compte, payer l'abonnement, suivre la boutique de loin et recevoir les mises à jour.
+348|Faut-il un ordinateur ?
+349|Non. Un téléphone ou une tablette Android peut garder toute la boutique, et relier d'autres caisses et une TV comme écran client (formule PRO pour relier plusieurs appareils).
+350|Sur quels appareils marche GestiMarket ?
+351|PC Windows 10 ou 11 (64 bits), téléphones et tablettes Android 7 ou plus récents, TV Android comme écran client. Les iPhone et iPad se relient au serveur de la boutique par Safari.
+352|Combien coûte GestiMarket ?
+353|STARTER 5 000 FCFA par mois (1 poste), PRO 18 000 FCFA par mois (3 postes, serveur, accès par Internet, écran client), BUSINESS 50 000 FCFA par mois (10 postes). Le téléchargement est gratuit et il n'y a pas de frais de mise en place.
+354|Y a-t-il un essai gratuit ?
+355|Oui : chaque nouvelle installation a 14 jours d'essai de la formule PRO (3 postes), même sans Internet et sans créer de compte.
+356|Comment payer l'abonnement ?
+357|Dans GestiMarket : carte de bon achetée chez un revendeur, Orange Money (code marchand ou QR code), ou PI-SPI de la BCEAO depuis l'application de n'importe quelle banque ou portefeuille de l'UEMOA.
+358|Que se passe-t-il à la fin de l'abonnement ?
+359|GestiMarket prévient 7, 3 et 1 jours avant. Ensuite il passe en lecture seule : les données restent consultables, les ventes sont bloquées jusqu'au paiement. Rien n'est perdu.
+360|Où sont enregistrées mes données ?
+361|Dans la boutique, sur le PC ou le téléphone serveur, jamais chez Eden Dev. Seuls le compte de la boutique (e-mail, nom, pays, ville) et la licence passent par Internet.
+362|Comment sont faites les sauvegardes ?
+363|Une copie automatique chaque jour, vérifiée, dans le dossier de votre choix (clé USB, disque externe, Google Drive). Elle peut être protégée par un mot de passe (copie chiffrée). Une alerte s'affiche si aucune sauvegarde n'a réussi depuis 48 heures.
+364|Comment retrouver un produit dans le magasin ?
+365|Ouvrez « Localiser un produit » (ou Ctrl + K), tapez le nom ou scannez le code-barres : le meuble clignote sur le plan, la 3D montre le chemin depuis l'entrée, et la visite guidée marche jusqu'au meuble et montre l'étage et la case.
+366|Le plan 3D est-il obligatoire ?
+367|Non. La caisse et le stock marchent sans plan. Vous ajoutez le plan quand vous voulez, en le dessinant, à partir du plan du bâtiment, ou avec le générateur de plan.
+368|Si je déplace ou supprime un rayon, est-ce que je perds le stock ?
+369|Non. Déplacer un meuble ne change ni le stock ni les ventes. Supprimer un meuble qui contient des produits demande le code PIN d'un responsable : les produits passent à une autre de leurs places ou deviennent « non rangés », avec leur stock et leurs ventes.
+370|Peut-on avoir plusieurs caisses en même temps ?
+371|Oui : 3 postes avec PRO, 10 avec BUSINESS. Tous les appareils travaillent sur la même base, celle du serveur de la boutique : pas de doublons, et une vente déjà enregistrée n'est jamais comptée deux fois.
+372|Quels moyens de paiement en caisse ?
+373|Espèces avec monnaie rendue, Orange Money, Wave, Moov, QR code PI-SPI, carte, compte client, bonus de fidélité, ou plusieurs moyens pour une même vente.
+374|Quel matériel faut-il ?
+375|Aucun matériel spécial n'est obligatoire : un téléphone suffit. Vous pouvez ajouter une douchette (lecteur de codes-barres), une imprimante de tickets sur le PC, un tiroir-caisse branché sur l'imprimante et une TV Android comme écran client.
+376|Comment contrôler le personnel ?
+377|Chaque employé a son identifiant et son code PIN, avec un rôle (administrateur, gestionnaire, caissier). Les remises, annulations et retours sont confirmés par un code PIN, et le journal d'activité note qui a fait quoi et quand.
+378|Le propriétaire peut-il suivre la boutique à distance ?
+379|Oui, avec PRO et BUSINESS : le serveur de la boutique a une adresse Internet sécurisée, et le propriétaire suit les ventes depuis l'application « Espace propriétaire ». Chaque appareil distant doit d'abord être autorisé.
+380|GestiMarket est-il en anglais ?
+381|GestiMarket est en français et en anglais, au choix de chaque utilisateur.
+382|Comment demander une démonstration ?
+383|Écrivez à Eden Dev sur WhatsApp ou appelez le +223 97 12 62 02, ou envoyez un e-mail à edendev.gestimarket@gmail.com.
+384|Questions fréquentes sur GestiMarket : prix, sans Internet, appareils, sauvegardes
+385|Vous ne trouvez pas votre réponse ? <a1>Écrivez-nous sur WhatsApp</a>.
+386|Qu&#x27;est-ce que GestiMarket ?
+387|GestiMarket est le logiciel de caisse et de gestion de boutique d&#x27;Eden Dev : caisse, stock, clients, rapports et plan 2D/3D du magasin. Il marche sur PC Windows et sur téléphones, tablettes et TV Android.
+388|Oui. Les ventes, le stock, les clients, le plan et les rapports marchent sans Internet, et plusieurs appareils travaillent ensemble sur le Wi-Fi de la boutique ou le partage de connexion d&#x27;un téléphone. Internet sert seulement à créer le compte, payer l&#x27;abonnement, suivre la boutique de loin et recevoir les mises à jour.
+389|Non. Un téléphone ou une tablette Android peut garder toute la boutique, et relier d&#x27;autres caisses et une TV comme écran client (formule PRO pour relier plusieurs appareils).
+390|STARTER 5 000 FCFA par mois (1 poste), PRO 18 000 FCFA par mois (3 postes, serveur, accès par Internet, écran client), BUSINESS 50 000 FCFA par mois (10 postes). Le téléchargement est gratuit et il n&#x27;y a pas de frais de mise en place.
+391|Oui : chaque nouvelle installation a 14 jours d&#x27;essai de la formule PRO (3 postes), même sans Internet et sans créer de compte.
+392|Comment payer l&#x27;abonnement ?
+393|Dans GestiMarket : carte de bon achetée chez un revendeur, Orange Money (code marchand ou QR code), ou PI-SPI de la BCEAO depuis l&#x27;application de n&#x27;importe quelle banque ou portefeuille de l&#x27;UEMOA.
+394|Que se passe-t-il à la fin de l&#x27;abonnement ?
+395|GestiMarket prévient 7, 3 et 1 jours avant. Ensuite il passe en lecture seule : les données restent consultables, les ventes sont bloquées jusqu&#x27;au paiement. Rien n&#x27;est perdu.
+396|Une copie automatique chaque jour, vérifiée, dans le dossier de votre choix (clé USB, disque externe, Google Drive). Elle peut être protégée par un mot de passe (copie chiffrée). Une alerte s&#x27;affiche si aucune sauvegarde n&#x27;a réussi depuis 48 heures.
+397|Ouvrez « Localiser un produit » (ou Ctrl + K), tapez le nom ou scannez le code-barres : le meuble clignote sur le plan, la 3D montre le chemin depuis l&#x27;entrée, et la visite guidée marche jusqu&#x27;au meuble et montre l&#x27;étage et la case.
+398|Non. Déplacer un meuble ne change ni le stock ni les ventes. Supprimer un meuble qui contient des produits demande le code PIN d&#x27;un responsable : les produits passent à une autre de leurs places ou deviennent « non rangés », avec leur stock et leurs ventes.
+399|Oui : 3 postes avec PRO, 10 avec BUSINESS. Tous les appareils travaillent sur la même base, celle du serveur de la boutique : pas de doublons, et une vente déjà enregistrée n&#x27;est jamais comptée deux fois.
+400|Aucun matériel spécial n&#x27;est obligatoire : un téléphone suffit. Vous pouvez ajouter une douchette (lecteur de codes-barres), une imprimante de tickets sur le PC, un tiroir-caisse branché sur l&#x27;imprimante et une TV Android comme écran client.
+401|Chaque employé a son identifiant et son code PIN, avec un rôle (administrateur, gestionnaire, caissier). Les remises, annulations et retours sont confirmés par un code PIN, et le journal d&#x27;activité note qui a fait quoi et quand.
+402|Oui, avec PRO et BUSINESS : le serveur de la boutique a une adresse Internet sécurisée, et le propriétaire suit les ventes depuis l&#x27;application « Espace propriétaire ». Chaque appareil distant doit d&#x27;abord être autorisé.
+403|› Questions fréquentes
+404|Toutes les réponses sur GestiMarket : fonctionnement sans Internet, appareils compatibles, prix, essai gratuit, paiement de l'abonnement, sauvegardes, plan 3D, plusieurs caisses, sécurité.
+405|Logiciel de caisse pour petite boutique, sur téléphone ou PC · GestiMarket
+406|GestiMarket pour la petite boutique de quartier
+407|Une caisse simple sur votre téléphone ou votre PC, même sans Internet : vous savez chaque soir ce que vous avez vendu et ce qu'il reste.
+408|Ce que GestiMarket vous apporte
+409|<strong>Caisse simple</strong> : touchez les vignettes, ou scannez à la caméra du téléphone ou à la douchette. Le total et la monnaie se calculent tout seuls.
+410|<strong>Suivi des ventes</strong> : chiffre d'affaires du jour, marge, rapports X et Z.
+411|<strong>Sorties de caisse</strong> : dépenses et versements notés dans la session de caisse.
+412|<strong>Stock</strong> : chaque vente décompte le stock, alertes de rupture et de péremption, vente au carton ou à l'unité.
+413|<strong>Clients</strong> : crédit avec un plafond, avances, prix de gros.
+414|<strong>Mobile money</strong> : Orange Money, Wave, Moov, QR code PI-SPI.
+415|<strong>Un seul téléphone suffit</strong> : pas besoin d'ordinateur ni d'Internet.
+416|<strong>Formule conseillée :</strong> STARTER (5 000 FCFA par mois, 1 poste) · <a1>voir les tarifs</a>
+417|L'écran de caisse.
+418|Les autres commerces
+419|Voir ce que GestiMarket apporte.
+420|› Petite boutique
+421|Logiciel de caisse simple pour petite boutique : ventes, stock, crédit client et mobile money sur un téléphone ou un PC, même sans Internet. 5 000 FCFA par mois.
+422|Écran de caisse de GestiMarket
+423|Logiciel de caisse pour supérette et supermarché, multi-caisses · GestiMarket
+424|GestiMarket pour la supérette et le supermarché
+425|Plusieurs caisses, un écran client, des rayons bien rangés et un inventaire juste, même quand Internet est coupé.
+426|<strong>Plusieurs caisses</strong> sur le Wi-Fi de la boutique : 3 postes avec PRO, 10 avec BUSINESS.
+427|<strong>Écran client</strong> sur une TV Android : articles, total et promotions.
+428|<strong>Rayons sur le plan 2D et 3D</strong> : chaque produit à sa place, meuble, étage et case.
+429|<strong>Localisation des produits</strong> : un employé retrouve un article en une seconde.
+430|<strong>Inventaire</strong> et ajustements notés avec leur auteur, réceptions des fournisseurs, prix d'achat moyen recalculé.
+431|<strong>Contrôle</strong> : sessions de caisse, rapports X et Z, rôles, codes PIN, journal d'activité.
+432|<strong>Promotions</strong> et fidélité (étoiles et bonus).
+433|<strong>Formule conseillée :</strong> PRO (3 postes) ou BUSINESS (10 postes) · <a1>voir les tarifs</a>
+434|› Supérette et supermarché
+435|Logiciel de caisse multi-caisses pour supérette et supermarché : écran client, rayons sur le plan 3D, localisation des produits, inventaire, sans Internet.
+436|Logiciel pour magasin spécialisé : références, tailles, emplacements · GestiMarket
+437|GestiMarket pour le magasin spécialisé
+438|Quincaillerie, pièces détachées, cosmétiques, vêtements, chaussures… : beaucoup de références, et il faut les retrouver vite.
+439|<strong>Recherche rapide</strong> par nom, code-barres, marque, référence ou catégorie.
+440|<strong>Déclinaisons</strong> : couleur, taille, pointure, capacité, contenance ou modèle, chacune avec son stock.
+441|<strong>Emplacements</strong> : rayon et réserve pour le même produit, avec une place principale.
+442|<strong>« Où est ce produit ? »</strong> : le meuble, l'étage du meuble et la case sur le plan.
+443|<strong>Fiches produits</strong> avec photo et code-barres, import depuis Excel.
+444|<strong>Alertes</strong> de stock bas pour ne plus perdre de ventes.
+445|<strong>Formule conseillée :</strong> STARTER pour un poste, PRO pour plusieurs · <a1>voir les tarifs</a>
+446|Recherche d'un produit sur le plan.
+447|› Magasin spécialisé
+448|Logiciel pour magasin spécialisé : recherche par référence, couleurs et tailles, emplacements en rayon et en réserve, plan 3D. GestiMarket par Eden Dev.
+449|Recherche d'un produit dans GestiMarket
+450|Gestion de stock pour dépôt et grossiste : emplacements, inventaire · GestiMarket
+451|GestiMarket pour le dépôt et le grossiste
+452|Savoir où est chaque article dans le dépôt, recevoir les fournisseurs et compter juste.
+453|<strong>Racks et palettes sur le plan</strong>, avec leurs étages et leurs cases.
+454|<strong>Localisation des articles</strong> : rack, étage et case, en 2D ou en 3D.
+455|<strong>Réceptions des fournisseurs</strong> : le stock augmente et le prix d'achat moyen est recalculé.
+456|<strong>Inventaire</strong> et mouvements de stock notés avec leur auteur.
+457|<strong>Prix de gros</strong> et vente au carton ou à l'unité.
+458|<strong>Plusieurs postes</strong> : au comptoir et dans le dépôt, sur PC, tablette ou téléphone.
+459|Bon à savoir : GestiMarket est fait pour un dépôt qui vend (grossiste, demi-gros). Il n'a pas de module de préparation de commandes ni de suivi des livraisons.
+460|Les produits et leur emplacement.
+461|› Dépôt et grossiste
+462|Gestion de stock pour dépôt et grossiste : emplacements sur racks et palettes, réceptions fournisseurs, inventaire, prix de gros, sans Internet.
+463|Liste des produits avec leur emplacement
+464|Logiciel de caisse pour restaurant, pâtisserie et maquis · GestiMarket
+465|GestiMarket pour le restaurant et la pâtisserie
+466|Restaurant, fast-food, pâtisserie, boulangerie, bar ou maquis : encaisser vite, préparer les commandes à l'avance sans rien oublier, et dessiner la salle.
+467|<strong>Commandes à l'avance</strong> : gâteau d'anniversaire, plateau traiteur, repas de fête… avec la date et l'heure de retrait, la livraison, une note par article et la photo du modèle.
+468|<strong>Acompte</strong> en espèces ou en paiement mobile, réservé à la commande : au retrait, la caisse reprend le prix de la commande et le client paie le reste. Pas à pas : <a1>commandes à l'avance et acompte</a>.
+469|<strong>Fiche de préparation</strong> pour le laboratoire ou la cuisine, liste à préparer, et <strong>« Prévenir »</strong> : un message WhatsApp prêt pour le client quand sa commande est prête.
+470|<strong>Plan de la salle en 2D et 3D</strong> : restaurant à table, fast-food, pâtisserie avec salon de thé, bar ou maquis avec terrasse. Tables numérotées, couverts comptés, cuisine ou laboratoire au fond.
+471|<strong>Caisse rapide</strong> : plats, boissons et gâteaux en vignettes, article libre pour ce qui n'a pas de fiche, espèces, Orange Money, Wave, Moov ou PI-SPI.
+472|<strong>Stock</strong> des boissons et des produits revendus, avec alertes de rupture et de péremption.
+473|Bon à savoir : la prise de commande à table par les serveurs, l'écran de cuisine et le stock des ingrédients par recette ne sont pas encore dans GestiMarket.
+474|Une pâtisserie avec salon de thé, dessinée par l'assistant du plan : laboratoire, vitrines à gâteaux, caisse et tables numérotées.
+475|Les commandes à l'avance : date de retrait, acompte, reste à payer, « Prévenir » et fiche de préparation.
+476|› Restaurant et pâtisserie
+477|Logiciel de caisse pour restaurant, pâtisserie, boulangerie et maquis : commandes à l'avance avec acompte, fiche de préparation, plan de la salle avec tables et couverts, mobile money, sans Internet.
+478|Plan 3D d'une pâtisserie dans GestiMarket : four et étagères du laboratoire, vitrines à gâteaux, caisse, quatre tables de deux couverts près de l'entrée
+479|Liste des commandes à l'avance d'une pâtisserie dans GestiMarket : gâteau d'anniversaire prêt, plateau à livrer demain, gâteau de mariage, avec acompte et reste à payer
+480|GestiMarket en Afrique de l&#x27;Ouest : pays, monnaies et paiements
+481|Pays, monnaies et paiements
+482|GestiMarket est fait au Mali pour les commerces d'Afrique de l'Ouest. Il s'utilise aussi ailleurs : la monnaie, les opérateurs de paiement et la langue se règlent dans la boutique.
+483|La monnaie de la boutique
+484|Le pays choisi à la création de la boutique règle la monnaie : franc CFA dans l'UEMOA, franc guinéen en Guinée, ouguiya en Mauritanie, euro, dollar… La monnaie, son symbole et le nombre de décimales se changent ensuite dans les paramètres.
+485|Pays
+486|Monnaie
+487|QR PI-SPI de la BCEAO
+488|Mali
+489|Franc CFA (XOF)
+490|Sénégal
+491|Côte d'Ivoire
+492|Burkina Faso
+493|Niger
+494|Togo
+495|Bénin
+496|Guinée-Bissau
+497|Guinée
+498|Franc guinéen (GNF)
+499|Mauritanie
+500|Ouguiya (MRU)
+501|Autres pays
+502|La monnaie du pays
+503|Les paiements en caisse
+504|<strong>Espèces</strong>, avec la monnaie à rendre calculée.
+505|<strong>Mobile money</strong> : GestiMarket connaît déjà Orange Money, Wave, Moov Money, MTN MoMo, Airtel Money, Free Money, Mixx by Yas, T-Money, Flooz, Celtiis Cash, Telecel Money, M-Pesa. Vous ajoutez ceux que votre boutique accepte, avec votre numéro marchand et votre QR, qui s'affiche sur l'écran client.
+506|<strong>PI-SPI (BCEAO)</strong> : un QR avec le montant exact, payé depuis l'application de n'importe quelle banque ou portefeuille de l'UEMOA, en francs CFA.
+507|<strong>Carte</strong>, <strong>compte client</strong> (fonds déposés ou crédit plafonné), <strong>bonus de fidélité</strong>, ou plusieurs moyens pour une même vente.
+508|GestiMarket ne touche pas à l'argent : le client paie directement sur le compte de la boutique. Pas à pas : <a1>encaisser Orange Money, Wave, Moov et PI-SPI</a>.
+509|Langues
+510|GestiMarket est en <strong>français</strong> et en <strong>anglais</strong>, au choix de chaque utilisateur.
+511|L'abonnement
+512|Les prix sont en francs CFA : STARTER 5 000, PRO 18 000, BUSINESS 50 000 FCFA par mois (<a1>tarifs</a>). L'abonnement se paie dans GestiMarket par carte de bon, Orange Money ou PI-SPI. Depuis un autre pays, écrivez à Eden Dev sur WhatsApp pour trouver le moyen le plus simple.
+513|L'assistance
+514|Eden Dev aide les boutiques à distance, par WhatsApp, téléphone et e-mail, en français et en anglais : +223 97 12 62 02, edendev.gestimarket@gmail.com.
+515|› Pays et paiements
+516|GestiMarket au Mali, au Sénégal, en Côte d'Ivoire, au Burkina Faso, au Niger, en Guinée, au Togo, au Bénin : monnaie, Orange Money, Wave, Moov, MTN MoMo, PI-SPI de la BCEAO, langues et assistance.
+517|GestiMarket en Afrique de l'Ouest : pays, monnaies et paiements
+518|À propos d&#x27;Eden Dev, l&#x27;éditeur malien de GestiMarket
+519|Eden Dev, l'éditeur de GestiMarket
+520|Eden Dev est un éditeur de logiciels du Mali. Nous créons GestiMarket, le logiciel de caisse, de stock et de plan 3D du magasin pour les boutiques, supérettes, supermarchés, grossistes et restaurants d'Afrique de l'Ouest.
+521|Pourquoi GestiMarket
+522|Beaucoup de commerces tiennent encore leurs ventes, leur stock et leurs crédits dans des cahiers, avec des coupures d'Internet fréquentes et des clients qui paient de plus en plus par téléphone. GestiMarket est pensé pour ces conditions : il marche sans Internet, sur un simple téléphone Android comme sur un PC, et il connaît le mobile money de la région.
+523|Nos engagements
+524|<strong>Vos données restent dans la boutique</strong>, sur votre PC, votre tablette ou votre téléphone, jamais gardées chez Eden Dev.
+525|<strong>La boutique ne s'arrête pas</strong> quand Internet coupe.
+526|<strong>Des logiciels signés</strong> par Eden Dev, et des mises à jour vérifiées avant d'être installées.
+527|<strong>Des prix publics</strong>, en francs CFA, sans frais de mise en place.
+528|<strong>Pas de faux avis</strong> : les témoignages viendront de vraies boutiques, avec leur accord écrit.
+529|<strong>Une aide en français</strong>, par WhatsApp, téléphone et e-mail.
+530|Quelques étapes récentes
+531|Novembre 2026
+532|Compte client : dettes, fonds déposés, client fidèle avec étoiles et bonus (0.19)
+533|Un téléphone ou une tablette comme serveur de la boutique, la TV comme écran client, l'espace propriétaire (0.21)
+534|Mise à jour en un clic sur Windows, signée par Eden Dev (0.28)
+535|Couleurs et tailles, chacune avec son stock (0.32)
+536|QR de paiement PI-SPI de la BCEAO (0.35)
+537|Décembre 2026
+538|Article libre : vendre un article qui n'a pas encore de fiche (0.36)
+539|Le site gestimarket.shop et l'application Android signée par Eden Dev (0.37)
+540|Versions du plan du magasin (0.38)
+541|Plan pour restaurants, pâtisseries et bars, et commandes à l'avance avec acompte (0.39 et 0.40)
+542|Assistant IA : posez vos questions sur la boutique à Claude ou ChatGPT, en lecture seule (0.41)
+543|Toutes les versions et leurs notes : <a1>GitHub</a>.
+544|Nous contacter
+545|WhatsApp et téléphone : <a1>+223 97 12 62 02</a>
+546|E-mail : <a1>edendev.gestimarket@gmail.com</a>
+547|Nos vidéos : <a1>chaîne YouTube GestiMarket</a>
+548|Pays : Mali. Nous aidons les boutiques à distance dans toute l'Afrique de l'Ouest.
+549|<a1>Manuel d'utilisation (PDF)</a>
+550|› À propos d&#x27;Eden Dev
+551|Eden Dev est l'éditeur malien de GestiMarket, logiciel de caisse, de stock et de plan 3D du magasin pour les commerces d'Afrique de l'Ouest. Nos engagements, les étapes récentes et nos contacts.
+552|À propos d'Eden Dev, l'éditeur malien de GestiMarket
+553|La caisse et l'écran client, le paiement en espèces, Orange Money, Moov ou PI-SPI, le ticket, le plan 2D et 3D, les rôles et les codes PIN, la sauvegarde quotidienne, et les ventes suivies sur le téléphone.
+554|Démo du plan 2D et 3D
+555|Une supérette de démonstration : le plan proposé à partir des dimensions, le plan du bâtiment importé et mis à l'échelle, un meuble posé, un produit rangé dans sa case, le sucre retrouvé en 3D avec le chemin depuis l'entrée, puis la vente, le stock qui baisse et la vente sur le téléphone du gérant.
+556|Vidéos de GestiMarket : présentation et démos du logiciel de caisse · Eden Dev
+557|Les vidéos de GestiMarket
+558|Filmées dans le vrai logiciel, avec des boutiques de démonstration. Partagez-les sur WhatsApp avec l'adresse de cette page : <strong>gestimarket.shop/videos</strong>
+559|<a2>⟦1⟧Notre chaîne YouTube</a>
+560|1 min 46
+561|<a1>Comment fonctionne GestiMarket</a>
+562|1 min 41
+563|<a1>Le plan 2D et 3D</a>
+564|› Vidéos
+565|Les vidéos de GestiMarket, filmées dans le vrai logiciel avec des boutiques de démonstration : présentation, plan 2D et 3D, restaurant et pâtisserie. Caisse, stock et plan du magasin, par Eden Dev.
+566|Télécharger GestiMarket · Eden Dev
+567|Télécharger GestiMarket
+568|Dernière version, publiée et signée par Eden Dev. Gratuit à télécharger ; l'abonnement se règle dans le logiciel.
+569|Pour cet appareil
+570|Windows 10 ou 11 (64 bits). Le poste principal de la boutique : il garde les données et sert les autres caisses sur le Wi-Fi.
+571|⟦1⟧ Télécharger pour Windows
+572|Ouvrez le fichier téléchargé « GestiMarket_windows_setup.exe ».
+573|Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires », puis « Exécuter quand même ».
+574|Suivez l'installation, puis ouvrez GestiMarket et créez votre boutique.
+575|<span2>⟦1⟧</span>Téléphones et tablettes Android
+576|Android 7 et plus récent. Caisse mobile reliée au poste de la boutique, ou boutique complète sur le téléphone.
+577|⟦1⟧ Télécharger pour Android
+578|Ouvrez le fichier téléchargé (environ 60 Mo).
+579|Si Android le demande, autorisez « Installer des applis inconnues » pour Chrome, puis touchez « Installer ».
+580|Dans une boutique qui a déjà GestiMarket, scannez le QR code de la boutique (Paramètres → Réseau &amp; mobile) pour relier le téléphone.
+581|Sur le Wi-Fi de la boutique, le plus simple : Paramètres → Mise à jour → « Application Android » montre un QR code qui installe l'application sans données mobiles.
+582|iPhone et iPad
+583|Pas d'application à installer : ouvrez l'adresse de votre boutique dans Safari (Paramètres → Réseau &amp; mobile, sur le poste de la boutique).
+584|Besoin d'aide ?
+585|Le <a1>manuel d'utilisation (PDF)</a> explique l'installation pas à pas. Eden Dev répond aussi sur WhatsApp.
+586|Écrire à Eden Dev sur WhatsApp
+587|WhatsApp :
+588|Télécharger GestiMarket : le logiciel pour PC Windows et l'application pour téléphones et tablettes Android. Dernière version, signée par Eden Dev.
+589|Bonjour Eden Dev, j'ai besoin d'aide pour installer GestiMarket.
+590|Guides pratiques GestiMarket
+591|Comment gérer le stock d'une boutique
+592|Vente à crédit : suivre les dettes des clients sans cahier
+593|Faire l'inventaire d'une supérette, pas à pas
+594|Encaisser Orange Money, Wave, Moov et PI-SPI à la caisse
+595|Une caisse qui marche sans Internet : comment ça marche
+596|Bien organiser les rayons d'une boutique, avec le plan du magasin
+597|Choisir un logiciel de caisse au Mali : les 10 questions à poser
+598|Commandes à l'avance et acomptes : pâtisserie, traiteur, restaurant
+599|Guides pratiques pour les commerçants : stock, crédit, inventaire, mobile money · GestiMarket
+600|Des conseils concrets pour tenir une boutique, une supérette ou un restaurant. Ils valent avec ou sans logiciel ; chaque guide montre ensuite comment le faire dans GestiMarket.
+601|<span2>⟦1⟧</span>Vente à crédit : suivre les dettes des clients sans cahier
+602|<span2>⟦1⟧</span>Une caisse qui marche sans Internet : comment ça marche
+603|Logiciel en ligne ou local, plusieurs caisses sur le Wi-Fi sans forfait, sauvegardes : ce qu'il faut savoir.
+604|<span2>⟦1⟧</span>Bien organiser les rayons d'une boutique, avec le plan du magasin
+605|Hauteur des yeux, familles, allées, caisse : les règles simples, puis le plan 2D/3D pour les appliquer.
+606|<span2>⟦1⟧</span>Choisir un logiciel de caisse au Mali : les 10 questions à poser
+607|Sans Internet, appareils, mobile money, crédit, stock, données, prix total en FCFA : la liste avant d'acheter.
+608|<span2>⟦1⟧</span>Commandes à l'avance et acomptes : pâtisserie, traiteur, restaurant
+609|Noter la commande, l'acompte, la date de retrait, préparer, prévenir le client et gérer les annulations.
+610|› Guides pratiques
+611|Guides gratuits pour boutiques, supérettes et restaurants d'Afrique de l'Ouest : gérer le stock, vendre à crédit, faire l'inventaire, encaisser Orange Money et Wave, caisse sans Internet, rayons, commandes à l'avance.
+612|Gérer le stock d'une boutique ou d'une supérette : une fiche par produit, chaque entrée et sortie notée, un seuil d'alerte bien calculé, les dates de péremption et un comptage régulier. Exemples en FCFA.
+613|Comment calculer le seuil d'alerte d'un produit ?
+614|Multipliez les ventes moyennes par jour par le nombre de jours que met la livraison, puis ajoutez une petite réserve. Exemple : 6 paquets par jour × 3 jours = 18, plus 6 de réserve : seuil de 24 paquets.
+615|Faut-il un ordinateur pour gérer son stock ?
+616|Non. GestiMarket marche sur un téléphone ou une tablette Android, même sans Internet. Un PC Windows peut être ajouté plus tard.
+617|À quelle fréquence faut-il compter le stock ?
+618|Les produits importants chaque mois, tout le magasin au moins une fois par an, et dès qu'un écart paraît anormal.
+619|Comment gérer le stock d&#x27;une boutique, sans cahier · Guide GestiMarket
+620|Savoir ce qui reste, ce qui manque et ce qui se perd : quatre habitudes suffisent, qu'on tienne un cahier ou un logiciel.
+621|Guide Eden Dev · <time1>16 décembre 2026</time>
+622|En bref
+623|Une fiche par produit : prix d'achat, prix de vente, stock, seuil d'alerte.
+624|Chaque entrée (livraison) et chaque sortie (vente, perte, casse) est notée.
+625|Un seuil d'alerte par produit dit quand recommander.
+626|Un comptage régulier corrige les écarts et montre d'où ils viennent.
+627|Pourquoi le stock « disparaît »
+628|Dans une boutique, l'écart entre ce qu'on croit avoir et ce qu'on a vraiment vient presque toujours des mêmes causes : des ventes oubliées dans le cahier, des produits cassés ou périmés jetés sans être notés, des erreurs à la réception d'une livraison, et parfois du vol. Le but n'est pas d'avoir zéro écart, mais de savoir d'où il vient pour le réduire.
+629|1. Une fiche pour chaque produit
+630|Chaque article vendu a sa fiche : nom, catégorie, prix d'achat, prix de vente, stock de départ et seuil d'alerte. Pour un produit vendu au carton et à l'unité, notez les deux formats (un carton de 24 = 24 unités) : le stock reste juste quelle que soit la façon de vendre.
+631|2. Noter chaque entrée et chaque sortie
+632|<strong>Livraison du fournisseur</strong> : une entrée, avec la quantité reçue et le prix payé. Comptez la livraison avant de signer le bon.
+633|<strong>Vente</strong> : une sortie, au moment de la vente, pas le soir de mémoire.
+634|<strong>Perte, casse, produit périmé, vol</strong> : une sortie avec son motif.
+635|<strong>Retour d'un client</strong> : une entrée si l'article peut être revendu.
+636|3. Fixer un seuil d'alerte
+637|Le seuil d'alerte est la quantité en dessous de laquelle il faut recommander. Une règle simple : <strong>ventes moyennes par jour × jours de livraison + une petite réserve</strong>.
+638|Exemple : vous vendez 6 paquets de sucre par jour et le grossiste livre en 3 jours. 6 × 3 = 18, plus une réserve de 6 : le seuil est de <strong>24 paquets</strong>. Sous 24, vous commandez.
+639|4. Surveiller les dates de péremption
+640|Rangez devant les produits qui périment le plus tôt : <strong>premier périmé, premier sorti</strong>. Chaque semaine, regardez les produits qui périment dans le mois pour les mettre en avant ou en promotion avant qu'il ne soit trop tard.
+641|5. Compter régulièrement
+642|Comptez chaque mois les produits qui comptent le plus (ceux qui se vendent le plus, ceux qui coûtent cher, ceux qui disparaissent souvent) et, une fois par an, tout le magasin. Le guide <a1>Faire l'inventaire d'une supérette</a> donne la marche à suivre.
+643|Avec GestiMarket
+644|Chaque vente en caisse décompte le stock, au carton ou à l'unité.
+645|Une réception de fournisseur augmente le stock et recalcule le prix d'achat moyen.
+646|<strong>Ajuster</strong> : inventaire, ou perte, casse, péremption, vol. Chaque mouvement est noté avec son auteur.
+647|La page <strong>Stock &amp; inventaire</strong> montre les produits en rupture, ceux sous leur seuil, ceux qui périment bientôt, et la valeur du stock au prix d'achat et au prix de vente.
+648|Couleurs et tailles : chaque combinaison (par exemple Rouge, M) a son propre stock.
+649|Un catalogue existant s'importe depuis Excel (fichier CSV).
+650|Tout marche sur un téléphone Android ou un PC, même sans Internet.
+651|Comment calculer le seuil d&#x27;alerte d&#x27;un produit ?
+652|Les produits importants chaque mois, tout le magasin au moins une fois par an, et dès qu&#x27;un écart paraît anormal.
+653|À lire aussi
+654|› Comment gérer le stock d&#x27;une boutique
+655|Comment gérer le stock d'une boutique, sans cahier · Guide GestiMarket
+656|Vendre à crédit sans perdre d'argent : un plafond par client, chaque achat et versement noté, les avances des clients, un relevé clair et le total des dettes suivi chaque semaine.
+657|Comment fixer le plafond de crédit d'un client ?
+658|Commencez petit, par exemple l'équivalent d'une semaine de ses achats habituels, puis augmentez-le s'il rembourse à temps.
+659|Que se passe-t-il si un client verse plus que sa dette ?
+660|Dans GestiMarket, le versement rembourse d'abord la dette ; le reste devient des fonds sur le compte du client, utilisés pour ses prochains achats.
+661|Peut-on vendre à crédit sans Internet ?
+662|Oui. Les comptes clients, le crédit et les versements marchent sans Internet, comme le reste de la caisse.
+663|Vente à crédit : suivre les dettes des clients sans cahier · Guide GestiMarket
+664|Le crédit fidélise les bons clients du quartier, mais un cahier mal tenu fait perdre de l'argent. Voici comment l'encadrer.
+665|Un plafond de crédit par client, décidé à l'avance.
+666|Chaque achat à crédit et chaque versement noté, avec la date.
+667|Un relevé clair à montrer au client.
+668|Le total des dettes de la boutique suivi chaque semaine.
+669|Les risques du cahier de crédit
+670|Pages perdues ou mouillées, écritures illisibles, montants contestés (« je t'ai déjà payé la semaine dernière »), dettes oubliées quand le vendeur change… Et surtout, personne ne voit le total que les clients doivent à la boutique. C'est pourtant de l'argent qui manque pour racheter la marchandise.
+671|1. Décider un plafond pour chaque client
+672|Avant de vendre à crédit, fixez le montant maximum qu'un client peut devoir. Commencez petit, par exemple une semaine de ses achats habituels, et augmentez pour les clients qui remboursent à temps. Pas de plafond, pas de crédit.
+673|2. Noter chaque opération
+674|Chaque achat mis en dette (date, articles, montant), chaque versement et chaque retour d'article. Le solde doit se calculer tout seul à partir de ces opérations, jamais être réécrit à la main.
+675|3. Accepter aussi les avances
+676|Certains clients préfèrent déposer de l'argent à l'avance, par exemple en début de mois. C'est l'inverse d'une dette : des fonds que la boutique garde pour le client et qu'elle déduit de ses prochains achats.
+677|4. Montrer un relevé
+678|Un relevé qui liste chaque achat et chaque versement évite les disputes : le client voit d'où vient le montant qu'on lui demande.
+679|5. Suivre le total des dettes
+680|Chaque semaine, regardez la somme que les clients doivent à la boutique et les plus gros soldes. Relancez avant que la dette ne dépasse ce que le client peut payer.
+681|Chaque client a <strong>un seul solde</strong> : en rouge, il doit de l'argent (dette) ; en vert, il a déposé des fonds.
+682|En caisse, « <strong>Compte client</strong> » : les fonds servent d'abord, puis le reste devient une dette, dans la limite du <strong>plafond de crédit</strong> du client (0 = pas de crédit).
+683|<strong>Versement</strong> : l'argent rembourse d'abord la dette, le reste devient des fonds.
+684|Rendre des fonds à un client demande le code PIN d'un gestionnaire.
+685|Le <strong>relevé de compte</strong> montre les achats, les versements, les fonds rendus et les retours.
+686|Le total des créances s'affiche sur la page Clients et sur le tableau de bord ; un filtre montre les clients « avec une dette ».
+687|Avec les formules PRO et BUSINESS, le <strong>client fidèle</strong> gagne des étoiles et un bonus sur ses achats.
+688|Comment fixer le plafond de crédit d&#x27;un client ?
+689|Commencez petit, par exemple l&#x27;équivalent d&#x27;une semaine de ses achats habituels, puis augmentez-le s&#x27;il rembourse à temps.
+690|Dans GestiMarket, le versement rembourse d&#x27;abord la dette ; le reste devient des fonds sur le compte du client, utilisés pour ses prochains achats.
+691|› Vente à crédit : suivre les dettes des clients sans cahier
+692|Inventaire d'une supérette ou d'une boutique : quand le faire, comment le préparer, compter zone par zone, saisir les quantités comptées, expliquer les écarts et calculer la valeur du stock.
+693|Combien de temps dure l'inventaire d'une supérette ?
+694|Cela dépend du nombre de produits et de personnes. Le plus long est souvent la préparation : un magasin rangé, avec les produits identiques regroupés, se compte beaucoup plus vite.
+695|Faut-il fermer la boutique pendant l'inventaire ?
+696|C'est l'idéal. Sinon, comptez zone par zone et saisissez chaque zone tout de suite, avant que de nouvelles ventes ne changent le stock.
+697|Que faire des écarts trouvés ?
+698|Corrigez le stock avec la quantité comptée, notez la cause quand vous la connaissez, puis regardez quels produits reviennent souvent : ce sont eux qu'il faut mieux surveiller.
+699|Faire l&#x27;inventaire d&#x27;une supérette ou d&#x27;une boutique, pas à pas · Guide GestiMarket
+700|Un inventaire bien préparé dit exactement ce que vaut votre stock et où partent les pertes.
+701|Préparer : ranger, regrouper les produits identiques, choisir un moment calme.
+702|Compter zone par zone, réserve comprise, à deux.
+703|Saisir les quantités comptées et noter le motif de chaque écart.
+704|Analyser : valeur du stock, produits en écart, causes.
+705|Quand faire l'inventaire
+706|Au moins une fois par an pour tout le magasin, souvent en fin d'année. Entre-temps, des comptages plus courts chaque mois sur les produits qui comptent le plus : ceux qui se vendent beaucoup, ceux qui coûtent cher et ceux qui disparaissent souvent. Choisissez un moment calme : avant l'ouverture, après la fermeture ou un jour de faible affluence.
+707|1. Préparer
+708|Rangez les rayons et la réserve, et regroupez les produits identiques.
+709|Enregistrez toutes les livraisons reçues et toutes les ventes avant de commencer.
+710|Mettez de côté les produits abîmés ou périmés et comptez-les à part.
+711|Découpez le magasin en zones (rayon, frigo, réserve) et donnez une zone à chaque équipe de deux.
+712|2. Compter
+713|Une personne compte, l'autre note. Pour les produits chers, recomptez.
+714|Comptez séparément les cartons fermés et les unités au détail.
+715|Ne déplacez pas de produits d'une zone à l'autre pendant le comptage.
+716|Idéalement, la boutique est fermée. Sinon, comptez un rayon et saisissez-le tout de suite, avant qu'il ne se vende.
+717|3. Saisir et corriger
+718|Pour chaque produit, saisissez la quantité comptée : l'écart avec le stock prévu apparaît. Notez la cause quand vous la connaissez : casse, produit périmé, vol, erreur de réception ou vente non enregistrée.
+719|4. Analyser
+720|<strong>Valeur du stock</strong> au prix d'achat (ce que vous avez payé) et au prix de vente (ce que vous pouvez encaisser).
+721|<strong>Produits en écart</strong> : mieux les ranger, mieux contrôler les réceptions, ou les placer plus près de la caisse.
+722|<strong>Produits qui ne bougent pas</strong> : une promotion, puis ne plus en commander autant.
+723|<strong>Stock &amp; inventaire → Ajuster</strong> : choisissez « Inventaire / correction », puis saisissez la quantité comptée, ou ajoutez et retirez des unités.
+724|Les pertes, la casse, les produits périmés et le vol ont leur propre motif.
+725|Chaque mouvement est noté avec son auteur, sa date et une note (par exemple « inventaire mensuel »).
+726|Pour un produit à couleurs ou tailles, chaque combinaison est comptée à part ; le stock du produit suit.
+727|La valeur du stock s'affiche au prix d'achat et au prix de vente, avec l'historique des mouvements.
+728|Avec le <a1>plan du magasin</a>, chaque produit a son meuble, son étage et sa case : chaque équipe sait ce qu'elle doit trouver dans sa zone.
+729|Avec les formules PRO et BUSINESS, plusieurs gestionnaires saisissent en même temps, chacun sur son appareil relié au serveur de la boutique.
+730|Combien de temps dure l&#x27;inventaire d&#x27;une supérette ?
+731|Faut-il fermer la boutique pendant l&#x27;inventaire ?
+732|C&#x27;est l&#x27;idéal. Sinon, comptez zone par zone et saisissez chaque zone tout de suite, avant que de nouvelles ventes ne changent le stock.
+733|Corrigez le stock avec la quantité comptée, notez la cause quand vous la connaissez, puis regardez quels produits reviennent souvent : ce sont eux qu&#x27;il faut mieux surveiller.
+734|› Faire l&#x27;inventaire d&#x27;une supérette, pas à pas
+735|Faire l'inventaire d'une supérette ou d'une boutique, pas à pas · Guide GestiMarket
+736|Accepter Orange Money, Wave, Moov Money et PI-SPI (BCEAO) en boutique sans erreur : compte marchand, QR code, vérification du paiement, référence de la transaction, paiement en plusieurs moyens, contrôle du soir.
+737|Le client montre une capture d'écran du paiement : est-ce suffisant ?
+738|Non. Vérifiez toujours l'arrivée de l'argent sur le téléphone ou le compte de la boutique avant de valider la vente : une capture peut être fausse ou ancienne.
+739|Peut-on payer une partie en espèces et le reste par Orange Money ?
+740|Oui. Dans GestiMarket, « Paiement partiel » combine plusieurs moyens de paiement pour une même vente.
+741|GestiMarket prend-il une commission sur les paiements mobiles ?
+742|Non. L'argent va directement de l'opérateur au compte marchand de la boutique ; GestiMarket affiche le QR et enregistre la vente. Seuls les frais éventuels de l'opérateur s'appliquent.
+743|Encaisser Orange Money, Wave, Moov et PI-SPI à la caisse · Guide GestiMarket
+744|Les clients paient de plus en plus avec leur téléphone. Bien organisé, le paiement mobile est aussi rapide que les espèces et ne laisse pas d'écart dans la caisse.
+745|Afficher le QR marchand de chaque opérateur au comptoir ou sur l'écran client.
+746|Vérifier l'arrivée de l'argent sur le téléphone de la boutique avant de valider.
+747|Noter la référence de la transaction avec la vente.
+748|Le soir, comparer chaque opérateur avec ce qui est arrivé sur le compte.
+749|Un compte marchand plutôt qu'un numéro personnel
+750|Un compte marchand (code marchand) sépare l'argent de la boutique de l'argent personnel, et son QR code évite les erreurs de numéro. Renseignez-vous auprès de chaque opérateur sur ses conditions et ses frais : ils changent selon le pays et l'opérateur.
+751|Les étapes d'un paiement mobile sans erreur
+752|Annoncez le montant au client.
+753|Le client scanne le QR code, ou tape le code ou le numéro marchand.
+754|Vérifiez sur le téléphone de la boutique (SMS ou application de l'opérateur) que l'argent est bien arrivé.
+755|Notez la référence de la transaction.
+756|Validez la vente et donnez le ticket.
+757|Ne validez jamais une vente sur la foi d'un écran montré par le client : une capture d'écran peut être fausse ou ancienne. Seule l'arrivée de l'argent sur le compte de la boutique compte.
+758|PI-SPI : un seul QR pour toutes les banques et tous les portefeuilles de l'UEMOA
+759|PI-SPI est le système de paiement instantané de la BCEAO. Le client paie depuis l'application de sa banque ou de son portefeuille électronique, en francs CFA (XOF), dans les pays de l'UEMOA. Quand le QR contient le montant, le client n'a rien à taper : il scanne et confirme.
+760|Le contrôle du soir
+761|À la fermeture, comparez les espèces comptées aux ventes en espèces, puis, pour chaque opérateur, les ventes enregistrées à l'argent arrivé sur le compte marchand. Un écart se retrouve vite grâce aux références notées.
+762|<strong>Paramètres → Paiements</strong> : Orange Money, et les autres opérateurs à ajouter (Wave, Moov Money, MTN MoMo, Airtel Money, Free Money, Mixx by Yas, T-Money, Flooz, Celtiis Cash, Telecel Money, M-Pesa…), avec votre numéro marchand et votre QR.
+763|Le <strong>QR marchand s'affiche sur l'écran client</strong> : le client scanne et paie, la caissière saisit la référence reçue par SMS. La référence peut être rendue obligatoire.
+764|<strong>PI-SPI</strong> : GestiMarket affiche un QR avec le <strong>montant exact et la référence de la vente</strong>, aussi sur l'écran client. Un QR fixe du comptoir peut aussi être imprimé.
+765|<strong>Paiement partiel</strong> : une même vente peut combiner plusieurs moyens, par exemple espèces + Orange Money.
+766|GestiMarket ne touche pas à l'argent : le client paie directement sur le compte de la boutique.
+767|Pour la mise en place, voir aussi <a1>Pays et paiements</a>.
+768|Le client montre une capture d&#x27;écran du paiement : est-ce suffisant ?
+769|Non. Vérifiez toujours l&#x27;arrivée de l&#x27;argent sur le téléphone ou le compte de la boutique avant de valider la vente : une capture peut être fausse ou ancienne.
+770|Non. L&#x27;argent va directement de l&#x27;opérateur au compte marchand de la boutique ; GestiMarket affiche le QR et enregistre la vente. Seuls les frais éventuels de l&#x27;opérateur s&#x27;appliquent.
+771|› Encaisser Orange Money, Wave, Moov et PI-SPI à la caisse
+772|Logiciel de caisse sans Internet : la différence entre logiciel en ligne et logiciel local, plusieurs caisses sur le Wi-Fi de la boutique sans forfait, ce qui demande Internet, les questions à poser et les sauvegardes.
+773|Faut-il un ordinateur comme serveur ?
+774|Non. Avec GestiMarket, un téléphone ou une tablette Android peut être le serveur de la boutique et relier d'autres caisses et une TV comme écran client.
+775|Que se passe-t-il si le serveur s'éteint ?
+776|Les autres appareils affichent « Serveur injoignable » et reprennent dès qu'il est rallumé. Gardez le serveur branché pendant les heures d'ouverture.
+777|Le partage de connexion d'un téléphone consomme-t-il du forfait ?
+778|Pas pour le travail entre les caisses : les appareils se parlent sur le réseau local. Seules les tâches qui demandent Internet (mises à jour, suivi à distance) utilisent le forfait.
+779|Une caisse qui marche sans Internet : comment ça marche · Guide GestiMarket
+780|Réseau coupé, forfait épuisé, connexion lente : la caisse ne doit jamais s'arrêter. Voici ce qu'il faut savoir avant de choisir.
+781|Les données doivent être enregistrées dans la boutique, pas seulement sur Internet.
+782|Plusieurs caisses peuvent travailler ensemble sur le Wi-Fi local, sans forfait.
+783|Internet ne sert qu'à quelques tâches : mises à jour, suivi à distance, abonnement.
+784|Une sauvegarde automatique chaque jour, avec une copie hors de la boutique.
+785|Logiciel en ligne ou logiciel local : la différence
+786|Un logiciel <strong>en ligne</strong> garde les données sur un serveur, sur Internet. Sans connexion, la caisse s'arrête, ou passe dans un mode réduit qui devra tout envoyer plus tard. Un logiciel <strong>local</strong> garde les données dans la boutique : il marche de la même façon avec ou sans Internet.
+787|Plusieurs caisses sans Internet : le réseau local
+788|Un Wi-Fi n'a pas besoin d'Internet. Un routeur Wi-Fi, ou le partage de connexion d'un téléphone, même sans forfait, crée un réseau local dans la boutique. Les caisses, les téléphones et l'écran client se relient par ce réseau à l'appareil qui garde les données.
+789|Les questions à poser avant de choisir
+790|Que se passe-t-il si Internet coupe au milieu d'une vente ?
+791|Où sont enregistrées mes ventes : dans la boutique ou chez le vendeur du logiciel ?
+792|Combien de caisses peuvent travailler ensemble sans Internet ?
+793|Que faut-il faire quand le réseau revient ? Y a-t-il un risque de ventes en double ?
+794|Comment sont faites les sauvegardes, et où ?
+795|Un appareil est le <strong>serveur de la boutique</strong> : un PC, une tablette ou un téléphone Android. Il garde les données.
+796|Les ventes, le stock, les clients, le plan et les rapports marchent <strong>sans Internet</strong>.
+797|Les autres appareils se relient au serveur par le Wi-Fi ou le partage de connexion d'un téléphone (3 postes avec PRO, 10 avec BUSINESS).
+798|Il n'y a rien à « synchroniser » : tous les appareils travaillent en direct sur la même base. Une vente déjà enregistrée n'est jamais comptée deux fois.
+799|Si un appareil perd le Wi-Fi, il affiche « Serveur injoignable » et reprend dès que le Wi-Fi revient.
+800|La licence est vérifiée sur l'appareil, sans Internet.
+801|Une <strong>sauvegarde automatique</strong> est faite chaque jour, au besoin protégée par un mot de passe.
+802|Internet sert seulement à créer le compte, payer l'abonnement, suivre la boutique de loin, recevoir les mises à jour et envoyer une copie de sauvegarde vers Google Drive ou WhatsApp.
+803|Tous les détails : <a1>Comment fonctionne GestiMarket</a>.
+804|Non. Avec GestiMarket, un téléphone ou une tablette Android peut être le serveur de la boutique et relier d&#x27;autres caisses et une TV comme écran client.
+805|Que se passe-t-il si le serveur s&#x27;éteint ?
+806|Les autres appareils affichent « Serveur injoignable » et reprennent dès qu&#x27;il est rallumé. Gardez le serveur branché pendant les heures d&#x27;ouverture.
+807|Le partage de connexion d&#x27;un téléphone consomme-t-il du forfait ?
+808|› Une caisse qui marche sans Internet : comment ça marche
+809|Organiser les rayons d'une boutique ou d'une supérette : les produits à hauteur des yeux, les familles, la largeur des allées, la zone de caisse, puis un plan 2D et 3D pour ranger et retrouver chaque produit.
+810|Le plan 3D est-il obligatoire pour utiliser la caisse ?
+811|Non. La caisse et le stock marchent sans plan. Le plan s'ajoute quand vous voulez.
+812|Peut-on dessiner une boutique sur plusieurs étages, avec une réserve ?
+813|Oui. Le plan a plusieurs niveaux (rez-de-chaussée, étage, réserve) et un produit peut avoir plusieurs places.
+814|La 3D marche-t-elle sur un petit téléphone ?
+815|Oui, en qualité « Simple », choisie d'office sur téléphone. Si la 3D reste lente, le plan vu de dessus est proposé.
+816|Bien organiser les rayons d&#x27;une boutique avec le plan du magasin · Guide GestiMarket
+817|Un client qui trouve vite achète plus, et un employé qui sait où ranger perd moins de temps. Quelques règles simples, puis le plan pour les appliquer.
+818|À hauteur des yeux : les produits qui rapportent le plus.
+819|Les produits d'une même famille ensemble, ceux achetés ensemble côte à côte.
+820|Des allées d'au moins 0,90 m, 1,20 m pour un chariot.
+821|Chaque produit a une place fixe, connue de toute l'équipe.
+822|Les règles de base
+823|<strong>À hauteur des yeux</strong> : les produits qui rapportent le plus. <strong>En bas</strong> : les produits lourds et volumineux (sacs de riz, packs d'eau). <strong>En haut</strong> : les produits légers et le petit stock.
+824|<strong>Par famille</strong> : épicerie, boissons, hygiène, entretien… et, dans une famille, les produits achetés ensemble côte à côte.
+825|<strong>Les produits de tous les jours au fond</strong> ou à l'opposé de l'entrée : le client traverse la boutique et voit le reste.
+826|<strong>Près de la caisse</strong> : les petits achats d'impulsion.
+827|<strong>Les allées</strong> : au moins 0,90 m pour passer avec un panier, 1,20 m pour un chariot.
+828|<strong>Le frais et le froid</strong> : près des prises, à l'abri du soleil, et vérifiés en premier pour les dates.
+829|Pourquoi dessiner le plan
+830|Le plan sert à décider avant de déplacer les meubles, à former un nouvel employé, et à savoir où est chaque produit, en rayon comme en réserve. Il évite aussi le « je ne sais pas, demandez au patron ».
+831|Créer le plan dans GestiMarket
+832|<strong>Dessiner librement</strong> : posez les meubles à leurs dimensions (gondoles, étagères, frigos, vitrines, racks…), sur un ou plusieurs niveaux.
+833|<strong>Partir du plan du bâtiment</strong> : mettez la photo ou le PDF du plan en fond, recalez-le avec une mesure connue, puis placez les meubles dessus.
+834|<strong>Générer un plan</strong> : donnez les dimensions de la salle et le côté de l'entrée, GestiMarket propose une disposition complète, avec un aperçu avant de valider.
+835|GestiMarket signale une allée de moins de 0,90 m.
+836|Restaurants, pâtisseries et bars ont aussi les tables, chaises et meubles de cuisine.
+837|Les <strong>versions du plan</strong> gardent une disposition (par exemple « Avant les fêtes ») pour y revenir plus tard.
+838|Ranger les produits, puis les retrouver
+839|Chaque produit est rangé dans un meuble, à un <strong>étage du meuble</strong> et dans une <strong>case</strong> ; il peut avoir une place en rayon et une en réserve.
+840|<strong>Localiser un produit</strong> (Ctrl + K) : le meuble clignote sur le plan, la 3D montre le chemin depuis l'entrée, et la visite marche jusqu'au meuble.
+841|Le plan se colore selon l'état du stock (rupture, stock bas, bientôt périmé) ou selon les ventes de chaque meuble.
+842|Voir la démo en vidéo : <a1>le plan 2D et 3D de GestiMarket</a>.
+843|Non. La caisse et le stock marchent sans plan. Le plan s&#x27;ajoute quand vous voulez.
+844|Oui, en qualité « Simple », choisie d&#x27;office sur téléphone. Si la 3D reste lente, le plan vu de dessus est proposé.
+845|› Bien organiser les rayons d&#x27;une boutique, avec le plan du magasin
+846|Bien organiser les rayons d'une boutique avec le plan du magasin · Guide GestiMarket
+847|Choisir un logiciel de caisse au Mali, au Sénégal ou en Côte d'Ivoire : 10 questions à poser avant d'acheter (Internet, mobile money, crédit, stock, données, prix en FCFA) et les réponses de GestiMarket.
+848|Combien coûte un logiciel de caisse au Mali ?
+849|Les prix dépendent du modèle de vente (licence, abonnement, installation, matériel). GestiMarket coûte 5 000 FCFA par mois pour un poste, 18 000 FCFA pour 3 postes et 50 000 FCFA pour 10 postes, sans frais de mise en place.
+850|Peut-on essayer un logiciel de caisse avant de payer ?
+851|Avec GestiMarket, oui : chaque nouvelle installation a 14 jours d'essai de la formule PRO, même sans Internet et sans créer de compte.
+852|Faut-il acheter du matériel ?
+853|Pas pour GestiMarket : un téléphone Android suffit. Une douchette, une imprimante de tickets, un tiroir-caisse ou une TV comme écran client peuvent s'ajouter.
+854|Choisir un logiciel de caisse au Mali : 10 questions à poser · Guide GestiMarket
+855|Avant de payer, posez ces questions au vendeur. Elles valent pour tous les logiciels, GestiMarket compris : ses réponses sont à la fin.
+856|Marche-t-il sans Internet, sur les appareils que vous avez déjà ?
+857|Accepte-t-il le mobile money de vos clients et le crédit ?
+858|Combien coûte-t-il vraiment sur 12 mois : abonnement, installation, matériel ?
+859|Où sont vos données, et que se passe-t-il si vous arrêtez de payer ?
+860|Les 10 questions
+861|<strong>Marche-t-il sans Internet ?</strong> Les coupures arrivent : la caisse doit continuer à vendre.
+862|<strong>Sur quels appareils ?</strong> Pouvez-vous commencer avec votre téléphone, puis ajouter un PC ?
+863|<strong>Combien de caisses ?</strong> Et à quel prix pour chaque caisse en plus ?
+864|<strong>Quels paiements ?</strong> Espèces avec la monnaie, Orange Money, Wave, Moov, compte client, plusieurs moyens pour une même vente.
+865|<strong>Le crédit client ?</strong> Un plafond par client, les versements, un relevé.
+866|<strong>Le stock ?</strong> Alertes de rupture et de péremption, vente au carton et à l'unité, inventaire.
+867|<strong>Le contrôle du personnel ?</strong> Un identifiant par employé, des codes PIN pour les remises et les annulations, un journal de qui fait quoi.
+868|<strong>Vos données ?</strong> Où sont-elles, sont-elles sauvegardées chaque jour, et peut-on les récupérer ?
+869|<strong>Le prix total ?</strong> Abonnement, frais de mise en place, matériel obligatoire, et ce qui se passe si vous arrêtez de payer.
+870|<strong>L'aide ?</strong> En français, par WhatsApp, avec un manuel, une démonstration et un essai gratuit avant de payer.
+871|Comparer les prix sur 12 mois
+872|Les logiciels de caisse se vendent de façons très différentes : licence à payer une fois, abonnement mensuel, frais d'installation, matériel imposé. Pour comparer, calculez le coût sur 12 mois : <strong>abonnement × 12 + installation + matériel obligatoire</strong>.
+873|Les réponses de GestiMarket
+874|Question
+875|Oui : ventes, stock, clients, plan et rapports. Plusieurs caisses sur le Wi-Fi de la boutique.
+876|Appareils
+877|PC Windows 10 ou 11, téléphones et tablettes Android 7 ou plus récents, TV Android comme écran client, iPhone et iPad par Safari.
+878|Caisses
+879|1 poste (STARTER), 3 postes (PRO), 10 postes (BUSINESS).
+880|Paiements
+881|Espèces, Orange Money, Wave, Moov et d'autres opérateurs, QR PI-SPI, carte, compte client, bonus de fidélité, plusieurs moyens pour une vente.
+882|Crédit
+883|Plafond par client, versements, fonds déposés, relevé de compte.
+884|Stock
+885|Alertes de rupture et de péremption, carton et unité, couleurs et tailles, inventaire, réceptions fournisseurs.
+886|Personnel
+887|Rôles (administrateur, gestionnaire, caissier), codes PIN, journal d'activité.
+888|Données
+889|Dans la boutique, jamais chez Eden Dev. Sauvegarde automatique chaque jour, chiffrée au choix.
+890|Prix
+891|STARTER 5 000, PRO 18 000, BUSINESS 50 000 FCFA par mois. Téléchargement gratuit, pas de frais de mise en place, 14 jours d'essai.
+892|Fin d'abonnement
+893|Lecture seule : les données restent consultables, rien n'est perdu.
+894|Aide
+895|Eden Dev, au Mali : WhatsApp, téléphone, e-mail, manuel en PDF. En français et en anglais.
+896|Détails : <a1>tarifs</a>, <a2>fonctionnement</a>, <a3>questions fréquentes</a>.
+897|Avec GestiMarket, oui : chaque nouvelle installation a 14 jours d&#x27;essai de la formule PRO, même sans Internet et sans créer de compte.
+898|Pas pour GestiMarket : un téléphone Android suffit. Une douchette, une imprimante de tickets, un tiroir-caisse ou une TV comme écran client peuvent s&#x27;ajouter.
+899|› Choisir un logiciel de caisse au Mali : les 10 questions à poser
+900|Gérer les commandes à l'avance d'une pâtisserie, d'un traiteur ou d'un restaurant : ce que doit contenir la commande, l'acompte, la préparation, le retrait, le message au client et les annulations.
+901|L'acompte est-il compté dans la caisse du jour ?
+902|Oui. Dans GestiMarket, l'acompte entre dans la caisse et le rapport Z du jour où il est reçu, et reste réservé à la commande.
+903|Que se passe-t-il si le prix change avant le retrait ?
+904|La commande garde le prix du jour où elle a été prise.
+905|Le client annule : que devient l'acompte ?
+906|Il est au choix laissé sur le compte du client, rendu, ou gardé par la boutique. Rendre ou garder l'acompte demande le code PIN d'un gestionnaire ou de l'administrateur.
+907|Commandes à l&#x27;avance et acomptes : pâtisserie, traiteur, restaurant · Guide GestiMarket
+908|Gâteau d'anniversaire, plateau pour une fête, repas de fin d'année : bien noter la commande et l'acompte évite les oublis et les disputes au retrait.
+909|Tout noter tout de suite : client, téléphone, date et heure de retrait, détails, photo du modèle.
+910|Demander un acompte et l'inscrire avec la commande.
+911|Garder le prix convenu jusqu'au retrait.
+912|Prévenir le client quand c'est prêt, et fixer à l'avance la règle d'annulation.
+913|Ce qu'une commande doit contenir
+914|Le <strong>client</strong> et son téléphone (WhatsApp de préférence).
+915|La <strong>date et l'heure de retrait</strong>, ou de livraison avec l'adresse.
+916|Chaque article, avec ses précisions (« écrire Joyeux anniversaire », « sans piment »).
+917|Une description et, si possible, une <strong>photo du modèle</strong>.
+918|Le <strong>prix convenu</strong> et l'<strong>acompte</strong> versé.
+919|L'acompte
+920|L'acompte engage le client et couvre une partie des achats de matières premières. Pour un article fait sur mesure, il est courant de demander une bonne partie du prix. Annoncez dès la commande ce qui arrive en cas d'annulation : acompte gardé sur le compte du client, rendu, ou gardé par la boutique.
+921|Préparer sans rien oublier
+922|Donnez à la cuisine ou au laboratoire une fiche de préparation sans les prix, avec la photo. Regardez chaque matin les commandes du jour et du lendemain, et additionnez les quantités à préparer.
+923|Le retrait
+924|Reprenez la commande, déduisez l'acompte, encaissez le reste et donnez le ticket. Prévenir le client dès que c'est prêt évite les commandes oubliées dans le frigo.
+925|Menu <strong>Commandes à l'avance</strong>, ou en caisse le bouton <strong>Mettre en commande</strong>, qui reprend le panier.
+926|Client (créé avec son téléphone WhatsApp), date et heure de retrait, livraison et adresse, produits ou <strong>article sur mesure</strong> avec son prix, note sur chaque ligne, description et photo du modèle.
+927|Le <strong>prix est figé</strong> à la commande : s'il change avant le retrait, la commande garde son prix.
+928|L'<strong>acompte</strong> (espèces ou paiement mobile) entre dans la caisse du jour où il est reçu. On peut en ajouter un autre plus tard.
+929|<strong>Bon de commande</strong> pour le client, <strong>fiche de préparation</strong> sans prix pour la cuisine, et <strong>liste à préparer</strong> qui additionne les quantités.
+930|Onglets Aujourd'hui, Demain, À venir, En retard et Prêtes. <strong>Prévenir</strong> ouvre WhatsApp avec un message prêt pour le client.
+931|<strong>Retrait</strong> en caisse : l'acompte est déduit, le reste s'encaisse en espèces, en paiement mobile ou sur le compte du client.
+932|<strong>Annulation</strong> avec un motif : l'acompte est laissé sur le compte du client, rendu, ou gardé par la boutique (code PIN d'un responsable pour rendre ou garder).
+933|L&#x27;acompte est-il compté dans la caisse du jour ?
+934|Oui. Dans GestiMarket, l&#x27;acompte entre dans la caisse et le rapport Z du jour où il est reçu, et reste réservé à la commande.
+935|Le client annule : que devient l&#x27;acompte ?
+936|Il est au choix laissé sur le compte du client, rendu, ou gardé par la boutique. Rendre ou garder l&#x27;acompte demande le code PIN d&#x27;un gestionnaire ou de l&#x27;administrateur.
+937|› Commandes à l&#x27;avance et acomptes : pâtisserie, traiteur, restaurant
+938|Commandes à l'avance et acomptes : pâtisserie, traiteur, restaurant · Guide GestiMarket
+939|Home
+940|› Videos
+941|Breadcrumb
+942|› AI assistant
+943|› Privacy policy
+944|› Terms of use

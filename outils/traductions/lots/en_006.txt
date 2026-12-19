@@ -1,0 +1,79 @@
+511|The subscription
+512|Prices are in CFA francs: STARTER 5,000, PRO 18,000, BUSINESS 50,000 FCFA per month (<a1>pricing</a>). The subscription is paid in GestiMarket with a voucher card, Orange Money or PI-SPI. From another country, message Eden Dev on WhatsApp to find the simplest way.
+513|Support
+514|Eden Dev helps shops remotely, by WhatsApp, phone and e-mail, in French and English: +223 97 12 62 02, edendev.gestimarket@gmail.com.
+515|› Countries and payments
+516|GestiMarket in Mali, Senegal, Côte d'Ivoire, Burkina Faso, Niger, Guinea, Togo and Benin: currency, Orange Money, Wave, Moov, MTN MoMo, the BCEAO's PI-SPI, languages and support.
+517|GestiMarket in West Africa: countries, currencies and payments
+518|About Eden Dev, the Malian publisher of GestiMarket
+519|Eden Dev, the publisher of GestiMarket
+520|Eden Dev is a software publisher from Mali. We make GestiMarket, the point-of-sale, stock and 3D shop plan software for shops, minimarkets, supermarkets, wholesalers and restaurants in West Africa.
+521|Why GestiMarket
+522|Many businesses still keep their sales, stock and credit in notebooks, with frequent Internet cuts and customers who pay more and more by phone. GestiMarket is designed for these conditions: it works without Internet, on a simple Android phone as well as on a PC, and it knows the region's mobile money.
+523|Our commitments
+524|<strong>Your data stays in the shop</strong>, on your PC, tablet or phone, never kept at Eden Dev.
+525|<strong>The shop doesn't stop</strong> when the Internet goes down.
+526|<strong>Software signed</strong> by Eden Dev, and updates checked before they are installed.
+527|<strong>Public prices</strong>, in CFA francs, with no setup fees.
+528|<strong>No fake reviews</strong>: testimonials will come from real shops, with their written consent.
+529|<strong>Help in French and English</strong>, by WhatsApp, phone and e-mail.
+530|Some recent milestones
+531|November 2026
+532|Customer account: debts, deposited funds, loyal customers with stars and bonus (0.19)
+533|A phone or tablet as the shop server, the TV as a customer display, the owner space (0.21)
+534|One-click update on Windows, signed by Eden Dev (0.28)
+535|Colours and sizes, each with its own stock (0.32)
+536|BCEAO PI-SPI payment QR (0.35)
+537|December 2026
+538|Free item: sell an item that has no product sheet yet (0.36)
+539|The gestimarket.shop website and the Android app signed by Eden Dev (0.37)
+540|Shop plan versions (0.38)
+541|Plans for restaurants, pastry shops and bars, and advance orders with deposits (0.39 and 0.40)
+542|AI assistant: ask Claude or ChatGPT about your shop, read-only (0.41)
+543|All versions and their release notes: <a1>GitHub</a>.
+544|Contact us
+545|WhatsApp and phone: <a1>+223 97 12 62 02</a>
+546|E-mail: <a1>edendev.gestimarket@gmail.com</a>
+547|Our videos: <a1>GestiMarket YouTube channel</a>
+548|Country: Mali. We help shops remotely throughout West Africa.
+549|<a1>User manual (PDF, in French)</a>
+550|› About Eden Dev
+551|Eden Dev is the Malian publisher of GestiMarket, point-of-sale, stock and 3D shop plan software for West African businesses. Our commitments, recent milestones and contacts.
+552|About Eden Dev, the Malian publisher of GestiMarket
+553|The till and the customer display, payment in cash, Orange Money, Moov or PI-SPI, the receipt, the 2D and 3D plan, roles and PIN codes, the daily backup, and sales followed on the phone.
+554|2D and 3D plan demo
+555|A demo minimarket: the plan suggested from the room size, the building plan imported and scaled, a fixture placed, a product stored in its slot, sugar found in 3D with the route from the entrance, then the sale, the stock going down and the sale on the manager's phone.
+556|GestiMarket videos: presentation and demos of the POS software · Eden Dev
+557|GestiMarket videos
+558|Filmed in the real software, with demo shops. Share them on WhatsApp with this page's address: <strong>gestimarket.shop/en/videos</strong>
+559|<a2>⟦1⟧Our YouTube channel</a>
+560|1 min 46
+561|<a1>How GestiMarket works</a>
+562|1 min 41
+563|<a1>The 2D and 3D plan</a>
+564|› Videos
+565|GestiMarket videos, filmed in the real software with demo shops: presentation, 2D and 3D plan, restaurant and bakery. Till, stock and shop plan, by Eden Dev.
+566|Download GestiMarket · Eden Dev
+567|Download GestiMarket
+568|Latest version, published and signed by Eden Dev. Free to download; the subscription is paid in the software.
+569|For this device
+570|Windows 10 or 11 (64-bit). The shop's main device: it keeps the data and serves the other tills over Wi-Fi.
+571|⟦1⟧ Download for Windows
+572|Open the downloaded file “GestiMarket_windows_setup.exe”.
+573|If Windows shows “Windows protected your PC”, click “More info”, then “Run anyway”.
+574|Follow the installation, then open GestiMarket and create your shop.
+575|<span2>⟦1⟧</span>Android phones and tablets
+576|Android 7 and newer. Mobile till connected to the shop's main device, or a complete shop on the phone.
+577|⟦1⟧ Download for Android
+578|Open the downloaded file (about 60 MB).
+579|If Android asks, allow “Install unknown apps” for Chrome, then tap “Install”.
+580|In a shop that already has GestiMarket, scan the shop's QR code (Settings → Network &amp; mobile) to connect the phone.
+581|On the shop's Wi-Fi, the simplest way: Settings → Update → “Android app” shows a QR code that installs the app without mobile data.
+582|iPhone and iPad
+583|No app to install: open your shop's address in Safari (Settings → Network &amp; mobile, on the shop's main device).
+584|Need help?
+585|The <a1>user manual (PDF, in French)</a> explains the installation step by step. Eden Dev also answers on WhatsApp.
+586|Message Eden Dev on WhatsApp
+587|WhatsApp:
+588|Download GestiMarket: the software for Windows PCs and the app for Android phones and tablets. Latest version, signed by Eden Dev.
+589|Hello Eden Dev, I need help installing GestiMarket.

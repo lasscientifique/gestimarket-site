@@ -1,0 +1,77 @@
+861|<strong>Does it work without Internet?</strong> Outages happen: the till must keep selling.
+862|<strong>On which devices?</strong> Can you start with your phone, then add a PC?
+863|<strong>How many tills?</strong> And at what price for each extra till?
+864|<strong>Which payments?</strong> Cash with change, Orange Money, Wave, Moov, customer account, several methods for the same sale.
+865|<strong>Customer credit?</strong> A limit per customer, payments, a statement.
+866|<strong>Stock?</strong> Out-of-stock and expiry alerts, sale by the carton and by the unit, stock counts.
+867|<strong>Staff control?</strong> A login per employee, PIN codes for discounts and cancellations, a log of who does what.
+868|<strong>Your data?</strong> Where is it, is it backed up every day, and can you get it back?
+869|<strong>The total price?</strong> Subscription, setup fees, required hardware, and what happens if you stop paying.
+870|<strong>Support?</strong> In your language, by WhatsApp, with a manual, a demo and a free trial before you pay.
+871|Comparing prices over 12 months
+872|POS software is sold in very different ways: a one-off licence, a monthly subscription, installation fees, imposed hardware. To compare, work out the cost over 12 months: <strong>subscription × 12 + installation + required hardware</strong>.
+873|GestiMarket's answers
+874|Question
+875|Yes: sales, stock, customers, plan and reports. Several tills on the shop's Wi-Fi.
+876|Devices
+877|Windows 10 or 11 PCs, Android 7 or newer phones and tablets, Android TV as a customer display, iPhone and iPad through Safari.
+878|Tills
+879|1 device (STARTER), 3 devices (PRO), 10 devices (BUSINESS).
+880|Payments
+881|Cash, Orange Money, Wave, Moov and other operators, PI-SPI QR, card, customer account, loyalty bonus, several methods for one sale.
+882|Credit
+883|Limit per customer, payments, deposited funds, account statement.
+884|Stock
+885|Out-of-stock and expiry alerts, carton and unit, colours and sizes, stock counts, supplier deliveries.
+886|Staff
+887|Roles (administrator, manager, cashier), PIN codes, activity log.
+888|Data
+889|In the shop, never at Eden Dev. Automatic backup every day, encrypted if you want.
+890|Price
+891|STARTER 5,000, PRO 18,000, BUSINESS 50,000 FCFA per month. Free download, no setup fees, 14-day trial.
+892|End of subscription
+893|Read-only: the data can still be viewed, nothing is lost.
+894|Support
+895|Eden Dev, in Mali: WhatsApp, phone, e-mail, PDF manual. In French and English.
+896|Details: <a1>pricing</a>, <a2>how it works</a>, <a3>frequently asked questions</a>.
+899|› Choosing POS software in Mali: 10 questions to ask
+900|Managing advance orders for a pastry shop, caterer or restaurant: what the order must contain, the deposit, preparation, pickup, the message to the customer and cancellations.
+901|Is the deposit counted in the day's till?
+902|Yes. In GestiMarket, the deposit goes into the till and the Z report of the day it is received, and stays set aside for the order.
+903|What happens if the price changes before pickup?
+904|The order keeps the price of the day it was taken.
+905|The customer cancels: what happens to the deposit?
+906|You choose: it is left on the customer's account, given back, or kept by the shop. Giving back or keeping the deposit requires a manager's or the administrator's PIN code.
+908|Birthday cake, party tray, end-of-year meal: recording the order and the deposit properly avoids forgotten orders and arguments at pickup.
+909|Write everything down right away: customer, phone, pickup date and time, details, photo of the model.
+910|Ask for a deposit and record it with the order.
+911|Keep the agreed price until pickup.
+912|Notify the customer when it is ready, and set the cancellation rule in advance.
+913|What an order must contain
+914|The <strong>customer</strong> and their phone number (WhatsApp preferably).
+915|The <strong>pickup date and time</strong>, or the delivery with the address.
+916|Each item, with its details (“write Happy Birthday”, “no chilli”).
+917|A description and, if possible, a <strong>photo of the model</strong>.
+918|The <strong>agreed price</strong> and the <strong>deposit</strong> paid.
+919|The deposit
+920|The deposit commits the customer and covers part of the cost of the ingredients. For a made-to-order item, it is common to ask for a good share of the price. Say when the order is taken what happens if it is cancelled: deposit kept on the customer's account, given back, or kept by the shop.
+921|Prepare without forgetting anything
+922|Give the kitchen or bakehouse a preparation sheet without prices, with the photo. Every morning, look at the orders for today and tomorrow, and add up the quantities to prepare.
+923|Pickup
+924|Take up the order, deduct the deposit, take payment for the rest and hand over the receipt. Notifying the customer as soon as it is ready avoids orders forgotten in the fridge.
+925|The <strong>Advance orders</strong> menu, or at the till the <strong>Make it an order</strong> button, which takes over the cart.
+926|Customer (created with their WhatsApp number), pickup date and time, delivery and address, products or a <strong>custom item</strong> with its price, a note on each line, description and photo of the model.
+927|The <strong>price is fixed</strong> when the order is taken: if it changes before pickup, the order keeps its price.
+928|The <strong>deposit</strong> (cash or mobile payment) goes into the till of the day it is received. Another one can be added later.
+929|<strong>Order form</strong> for the customer, <strong>preparation sheet</strong> without prices for the kitchen, and a <strong>preparation list</strong> that adds up the quantities.
+930|Today, Tomorrow, Upcoming, Late and Ready tabs. <strong>Notify</strong> opens WhatsApp with a message ready for the customer.
+931|<strong>Pick up</strong> at the till: the deposit is deducted, the rest is paid in cash, by mobile payment or from the customer's account.
+932|<strong>Cancellation</strong> with a reason: the deposit is left on the customer's account, given back, or kept by the shop (a supervisor's PIN code to give it back or keep it).
+937|› Advance orders and deposits: pastry shop, caterer, restaurant
+938|Advance orders and deposits: pastry shop, caterer, restaurant · GestiMarket guide
+939|Home
+940|› Videos
+941|Breadcrumb
+942|› AI assistant
+943|› Privacy policy
+944|› Terms of use

@@ -1,0 +1,79 @@
+681|Each customer has <strong>a single balance</strong>: in red, they owe money (debt); in green, they have deposited funds.
+682|At the till, “<strong>Customer account</strong>”: funds are used first, then the rest becomes a debt, within the customer's <strong>credit limit</strong> (0 = no credit).
+683|<strong>Deposit</strong>: the money first repays the debt, the rest becomes funds.
+684|Giving funds back to a customer requires a manager's PIN code.
+685|The <strong>account statement</strong> shows purchases, deposits, funds given back and returns.
+686|Total receivables are shown on the Customers page and on the dashboard; a filter shows customers “With a debt”.
+687|With the PRO and BUSINESS plans, the <strong>loyal customer</strong> earns stars and a bonus on their purchases.
+691|› Selling on credit: tracking customer debts without a notebook
+692|Stock count for a minimarket or a shop: when to do it, how to prepare, counting zone by zone, entering the counted quantities, explaining the gaps and calculating the stock value.
+693|How long does a minimarket stock count take?
+694|It depends on the number of products and people. The longest part is often the preparation: a tidy shop, with identical products grouped together, is counted much faster.
+695|Should the shop be closed during the stock count?
+696|Ideally, yes. Otherwise, count zone by zone and enter each zone right away, before new sales change the stock.
+697|What should I do with the gaps I find?
+698|Correct the stock with the counted quantity, record the cause when you know it, then look at which products come up often: those are the ones to watch more closely.
+700|A well-prepared stock count tells you exactly what your stock is worth and where the losses go.
+701|Prepare: tidy up, group identical products, choose a quiet time.
+702|Count zone by zone, back room included, in pairs.
+703|Enter the counted quantities and record the reason for each gap.
+704|Analyse: stock value, products with gaps, causes.
+705|When to do a stock count
+706|At least once a year for the whole shop, often at year end. In between, shorter counts every month on the products that matter most: the best sellers, the expensive ones and the ones that often go missing. Choose a quiet time: before opening, after closing or on a slow day.
+707|1. Prepare
+708|Tidy the aisles and the back room, and group identical products together.
+709|Record all deliveries received and all sales before you start.
+710|Set aside damaged or expired products and count them separately.
+711|Divide the shop into zones (aisle, fridge, back room) and give one zone to each team of two.
+712|2. Count
+713|One person counts, the other writes. For expensive products, count again.
+714|Count closed cartons and loose units separately.
+715|Don't move products from one zone to another during the count.
+716|Ideally, the shop is closed. Otherwise, count one aisle and enter it right away, before it sells.
+717|3. Enter and correct
+718|For each product, enter the counted quantity: the gap with the expected stock appears. Record the cause when you know it: breakage, expired product, theft, receiving error or unrecorded sale.
+719|4. Analyse
+720|<strong>Stock value</strong> at purchase price (what you paid) and at selling price (what you can take in).
+721|<strong>Products with gaps</strong>: store them better, check deliveries more carefully, or place them closer to the till.
+722|<strong>Products that don't move</strong>: a promotion, then order fewer of them.
+723|<strong>Stock &amp; stock count → Adjust</strong>: choose “Stock count / correction”, then enter the counted quantity, or add and remove units.
+724|Losses, breakage, expired products and theft each have their own reason.
+725|Each movement is recorded with its author, its date and a note (for example “monthly stock count”).
+726|For a product with colours or sizes, each combination is counted separately; the product's stock follows.
+727|The stock value is shown at purchase price and at selling price, with the movement history.
+728|With the <a1>shop plan</a>, each product has its fixture, shelf level and slot: each team knows what it should find in its zone.
+729|With the PRO and BUSINESS plans, several managers enter counts at the same time, each on their own device connected to the shop server.
+734|› Doing a minimarket stock count, step by step
+735|Doing a stock count of a minimarket or shop, step by step · GestiMarket guide
+736|Accepting Orange Money, Wave, Moov Money and PI-SPI (BCEAO) in a shop without mistakes: merchant account, QR code, checking the payment, transaction reference, split payments, evening check.
+737|The customer shows a screenshot of the payment: is that enough?
+738|No. Always check that the money has arrived on the shop's phone or account before confirming the sale: a screenshot can be fake or old.
+739|Can a customer pay part in cash and the rest by Orange Money?
+740|Yes. In GestiMarket, “Partial payment” combines several payment methods for the same sale.
+741|Does GestiMarket take a commission on mobile payments?
+742|No. The money goes straight from the operator to the shop's merchant account; GestiMarket shows the QR and records the sale. Only any operator fees apply.
+743|Taking Orange Money, Wave, Moov and PI-SPI at the till · GestiMarket guide
+744|Customers pay more and more with their phones. Well organised, mobile payment is as fast as cash and leaves no gap in the till.
+745|Show each operator's merchant QR at the counter or on the customer display.
+746|Check that the money has arrived on the shop's phone before confirming.
+747|Record the transaction reference with the sale.
+748|In the evening, compare each operator with what arrived on the account.
+749|A merchant account rather than a personal number
+750|A merchant account (merchant code) separates the shop's money from personal money, and its QR code avoids number mistakes. Ask each operator about its conditions and fees: they vary by country and operator.
+751|The steps of a mistake-free mobile payment
+752|Tell the customer the amount.
+753|The customer scans the QR code, or types the merchant code or number.
+754|Check on the shop's phone (SMS or the operator's app) that the money has really arrived.
+755|Record the transaction reference.
+756|Confirm the sale and hand over the receipt.
+757|Never confirm a sale on the strength of a screen shown by the customer: a screenshot can be fake or old. Only money arriving in the shop's account counts.
+758|PI-SPI: one QR for all banks and wallets in the WAEMU (UEMOA)
+759|PI-SPI is the BCEAO's instant payment system. The customer pays from their bank's or e-wallet's app, in CFA francs (XOF), in the WAEMU (UEMOA) countries. When the QR contains the amount, the customer has nothing to type: they scan and confirm.
+760|The evening check
+761|At closing time, compare the cash counted with the cash sales, then, for each operator, the recorded sales with the money that arrived on the merchant account. A gap is quickly traced thanks to the recorded references.
+762|<strong>Settings → Payments</strong>: Orange Money, and the other operators you can add (Wave, Moov Money, MTN MoMo, Airtel Money, Free Money, Mixx by Yas, T-Money, Flooz, Celtiis Cash, Telecel Money, M-Pesa…), with your merchant number and your QR.
+763|The <strong>merchant QR is shown on the customer display</strong>: the customer scans and pays, the cashier enters the reference received by SMS. The reference can be made mandatory.
+764|<strong>PI-SPI</strong>: GestiMarket shows a QR with the <strong>exact amount and the sale reference</strong>, also on the customer display. A fixed counter QR can be printed too.
+765|<strong>Partial payment</strong>: one sale can combine several methods, for example cash + Orange Money.
+766|GestiMarket never handles the money: the customer pays straight into the shop's account.
+767|To set it up, see also <a1>Countries and payments</a>.

@@ -1,0 +1,100 @@
+101|Simples de pagar, simples de experimentar
+102|STARTER
+103|/ mês
+104|1 posto (um PC ou um telemóvel).
+105|PRO
+106|3 postos, servidor da loja, acesso pela Internet, ecrã do cliente.
+107|BUSINESS
+108|10 postos, todas as funções.
+109|Download gratuito, <strong>14 dias de teste</strong> do plano PRO, sem custos de instalação. <a1>Todos os detalhes dos planos</a>.
+110|Instalar o GestiMarket
+111|O software e a aplicação vêm da Eden Dev, assinados pela Eden Dev.
+112|<span2>⟦1⟧</span>PC Windows
+113|O posto principal da loja. Windows 10 ou 11 (64 bits), sem direitos de administrador, ou em versão portátil.
+114|<span2>⟦1⟧</span>Telemóveis, tablets e TV Android
+115|Caixa móvel, servidor da loja sem PC, ou ecrã do cliente na TV. Android 7 ou mais recente.
+116|<a1>Ver as transferências</a>
+117|Veja o GestiMarket na sua loja
+118|A Eden Dev mostra-lhe o GestiMarket com os seus produtos, no seu PC ou no seu telemóvel. Escreva-nos no WhatsApp.
+119|⟦1⟧Descarregar
+120|edendev.gestimarket@gmail.com
+121|Pedir uma demonstração
+122|Canal YouTube do GestiMarket
+123|Sobre a Eden Dev
+124|Planta 2D e 3D
+125|Funcionamento, segurança, cópias de segurança
+126|Perguntas frequentes
+127|Países e pagamentos
+128|Assistente de IA (Claude, ChatGPT)
+129|Manual de utilização (PDF, em francês)
+130|Pequena loja
+131|Minimercado e supermercado
+132|Loja especializada
+133|Armazém e grossista
+134|Restaurante e pastelaria
+135|O GestiMarket é um software da Eden Dev (Mali). As capturas vêm da aplicação real, com uma loja de demonstração. · <a1>Dados pessoais</a> · <a2>Condições de utilização</a>
+136|5 000 FCFA
+137|18 000 FCFA
+138|50 000 FCFA
+139|WhatsApp e telefone:
+140|E-mail:
+141|GestiMarket, o software de caixa e de gestão de stock da Eden Dev, com a planta 2D/3D da sua loja. Lojas, minimercados, supermercados, grossistas. PC Windows e Android, mesmo sem Internet.
+142|GestiMarket: a sua loja. Em 3D. Sob controlo.
+143|Menu principal
+144|Olá Eden Dev, gostaria de uma demonstração do GestiMarket para a minha loja.
+145|Planta 3D de um minimercado no GestiMarket: prateleiras, frigoríficos, estante de armazém e caixa
+146|Pesquisa «Arroz» no GestiMarket: a estante do armazém destacada em 3D, com a prateleira E3 e o compartimento C1
+147|Ecrã de caixa do GestiMarket: miniaturas dos produtos, talão e botão Cobrar
+148|Ecrã do cliente do GestiMarket: artigos lidos e total a pagar
+149|Lista dos produtos com a sua localização na loja, a margem e o stock
+150|Painel num telemóvel Android: volume de negócios e vendas do dia
+151|Stock e inventário num telemóvel Android: valor do stock e alertas
+152|Telemóvel ligado ao servidor da loja pela rede local
+153|Demonstração da planta 3D do GestiMarket
+154|Um minimercado de demonstração: a planta gerada a partir das dimensões, a planta do edifício importada e posta à escala, um móvel colocado, um produto arrumado no seu compartimento, o açúcar encontrado em 3D com o caminho desde a entrada, e depois a venda na caixa, o stock a descer e a venda no telemóvel do gerente, pelo Wi-Fi da loja.
+155|Início
+156|Planta 2D e 3D da loja e localização dos produtos · GestiMarket
+157|A planta 2D e 3D da sua loja
+158|No GestiMarket, a planta não é um simples desenho: cada móvel conhece os seus produtos, o stock e as vendas.
+159|A demonstração em vídeo
+160|Um minimercado de demonstração, em 1 min 41:
+161|a planta proposta a partir das dimensões da sala;
+162|a planta do edifício importada (fotografia ou PDF) e posta à escala com uma medida conhecida;
+163|um móvel adicionado e depois arrastado para o seu lugar;
+164|um produto arrumado no seu compartimento;
+165|o açúcar encontrado em 3D, com o caminho desde a entrada;
+166|a venda na caixa, o stock a descer, e a venda já no telemóvel do gerente, pelo Wi-Fi da loja.
+167|<a1>Todos os vídeos do GestiMarket</a>
+168|1. Criar a planta, de três maneiras
+169|<strong>Desenhar livremente</strong>: coloque os móveis com as suas dimensões, num ou em vários níveis (rés-do-chão, andar, armazém).
+170|<strong>Partir da planta do edifício</strong>: ponha a fotografia ou o PDF da planta em fundo e depois coloque os móveis por cima.
+171|<strong>Gerar uma planta</strong>: indique as dimensões da sala, a altura do teto e o lado da entrada. O GestiMarket propõe uma disposição completa (prateleiras, caixa, armazém se quiser), com uma pré-visualização antes de validar.
+172|Durante a alteração da planta, cada gesto pode ser anulado ou refeito.
+173|Um minimercado de demonstração em 3D.
+174|2. Os móveis da sua loja
+175|Gôndolas, estantes, frigoríficos, congeladores, vitrinas, expositores, cabides, caixas a granel, estantes e paletes de armazém, caixas, balcões, paredes, portas e escadas. Falta-lhe um móvel? Crie o seu (ex.: «Estante de especiarias») com as dimensões, as prateleiras e os compartimentos.
+176|3. Ligar os produtos ao seu lugar
+177|Cada produto é arrumado num móvel, numa <strong>prateleira do móvel</strong> e num <strong>compartimento</strong>.
+178|Um produto pode ter vários lugares (loja e armazém, por exemplo), um deles principal.
+179|A lista dos produtos mostra a localização de cada um, e os produtos ainda «não arrumados».
+180|O stock continua a ser o do produto: arrumar ou mudar um produto de lugar não altera as quantidades.
+181|A coluna «Localização» da lista dos produtos.
+182|4. Encontrar um produto
+183|Abra <strong>Localizar um produto</strong> (ou Ctrl + K), escreva o nome ou leia o código de barras:
+184|<strong>De cima</strong>: o móvel pisca na planta vista de cima.
+185|<strong>Visita</strong>: a câmara parte da entrada, à altura dos olhos, e caminha sozinha até ao móvel, depois mostra a prateleira e o compartimento. Pausa, velocidade ×2, ecrã inteiro no telemóvel.
+186|Pesquisa «Arroz»: estante RK1, prateleira E3, compartimento C1.
+187|5. O stock e as vendas na planta
+188|A planta pode colorir-se conforme o <strong>estado do stock</strong> (rutura, stock baixo, validade próxima) ou conforme as <strong>vendas</strong> de cada móvel: vê de relance as prateleiras a encher e as que mais vendem.
+189|6. A precisão da localização
+190|O GestiMarket indica onde está um produto em quatro níveis. Não dá uma posição ao centímetro.
+191|Nível
+192|Exemplo
+193|Nível do edifício
+194|Rés-do-chão, andar, armazém
+195|Móvel, com o seu código
+196|Estante de armazém RK1, frigorífico FR4, gôndola GO2
+197|Prateleira do móvel
+198|E1 (em baixo), E2, E3…
+199|Compartimento da prateleira
+200|7. Mudar a planta não faz perder nada

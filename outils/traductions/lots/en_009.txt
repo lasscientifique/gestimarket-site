@@ -1,0 +1,83 @@
+771|› Taking Orange Money, Wave, Moov and PI-SPI at the till
+772|POS software without Internet: the difference between online and local software, several tills on the shop's Wi-Fi without a data bundle, what needs the Internet, the questions to ask and backups.
+773|Do I need a computer as the server?
+774|No. With GestiMarket, an Android phone or tablet can be the shop server and connect other tills and a TV as a customer display.
+775|What happens if the server switches off?
+776|The other devices show “Server unreachable” and carry on as soon as it is switched back on. Keep the server plugged in during opening hours.
+777|Does a phone's hotspot use up the data bundle?
+778|Not for the work between tills: the devices talk to each other on the local network. Only the tasks that need the Internet (updates, remote tracking) use the data bundle.
+780|Network down, data bundle used up, slow connection: the till must never stop. Here is what you need to know before choosing.
+781|The data must be stored in the shop, not only on the Internet.
+782|Several tills can work together on the local Wi-Fi, without a data bundle.
+783|The Internet is only needed for a few tasks: updates, remote tracking, subscription.
+784|An automatic backup every day, with a copy outside the shop.
+785|Online or local software: the difference
+786|<strong>Online</strong> software keeps the data on a server, on the Internet. Without a connection, the till stops, or switches to a reduced mode that will have to send everything later. <strong>Local</strong> software keeps the data in the shop: it works the same way with or without Internet.
+787|Several tills without Internet: the local network
+788|Wi-Fi doesn't need the Internet. A Wi-Fi router, or a phone's hotspot, even without a data bundle, creates a local network in the shop. The tills, the phones and the customer display connect through this network to the device that keeps the data.
+789|Questions to ask before choosing
+790|What happens if the Internet goes down in the middle of a sale?
+791|Where are my sales stored: in the shop or with the software vendor?
+792|How many tills can work together without Internet?
+793|What needs to be done when the network comes back? Is there a risk of duplicate sales?
+794|How are backups made, and where?
+795|One device is the <strong>shop server</strong>: a PC, a tablet or an Android phone. It keeps the data.
+796|Sales, stock, customers, the plan and reports work <strong>without Internet</strong>.
+797|The other devices connect to the server over Wi-Fi or a phone's hotspot (3 devices with PRO, 10 with BUSINESS).
+798|There is nothing to “sync”: all devices work live on the same database. A sale already recorded is never counted twice.
+799|If a device loses the Wi-Fi, it shows “Server unreachable” and carries on as soon as the Wi-Fi is back.
+800|The licence is checked on the device, without Internet.
+801|An <strong>automatic backup</strong> is made every day, protected by a password if needed.
+802|The Internet is only needed to create the account, pay for the subscription, follow the shop from a distance, get updates and send a backup copy to Google Drive or WhatsApp.
+803|All the details: <a1>How GestiMarket works</a>.
+808|› A till that works without Internet: how it works
+809|Organising the aisles of a shop or minimarket: products at eye level, product families, aisle width, the till area, then a 2D and 3D plan to store and find every product.
+810|Is the 3D plan required to use the till?
+811|No. The till and the stock work without a plan. You can add the plan whenever you like.
+812|Can I draw a shop on several floors, with a back room?
+813|Yes. The plan has several levels (ground floor, upper floor, back room) and a product can have several places.
+814|Does the 3D work on a small phone?
+815|Yes, in “Simple” quality, chosen by default on phones. If the 3D is still slow, the top view is offered.
+817|A customer who finds things fast buys more, and an employee who knows where to put things wastes less time. A few simple rules, then the plan to apply them.
+818|At eye level: the products that earn the most.
+819|Products from the same family together, those bought together side by side.
+820|Aisles at least 0.90 m wide, 1.20 m for a trolley.
+821|Each product has a fixed place, known to the whole team.
+822|The basic rules
+823|<strong>At eye level</strong>: the products that earn the most. <strong>At the bottom</strong>: heavy and bulky products (bags of rice, packs of water). <strong>At the top</strong>: light products and small stock.
+824|<strong>By family</strong>: groceries, drinks, hygiene, cleaning… and, within a family, products bought together side by side.
+825|<strong>Everyday products at the back</strong> or opposite the entrance: the customer walks through the shop and sees the rest.
+826|<strong>Near the till</strong>: small impulse purchases.
+827|<strong>The aisles</strong>: at least 0.90 m to get through with a basket, 1.20 m for a trolley.
+828|<strong>Fresh and chilled products</strong>: near the sockets, out of the sun, and checked first for dates.
+829|Why draw the plan
+830|The plan helps you decide before moving fixtures, train a new employee, and know where every product is, on the shop floor and in the back room. It also avoids the “I don't know, ask the boss”.
+831|Creating the plan in GestiMarket
+832|<strong>Draw freely</strong>: place fixtures at their real size (gondolas, shelves, fridges, display cases, racks…), on one or several levels.
+833|<strong>Start from the building plan</strong>: put the photo or PDF of the plan in the background, scale it with one known measurement, then place the fixtures on top.
+834|<strong>Generate a plan</strong>: give the room size and the entrance side, and GestiMarket suggests a complete layout, with a preview before you confirm.
+835|GestiMarket warns you about an aisle narrower than 0.90 m.
+836|Restaurants, pastry shops and bars also have tables, chairs and kitchen fixtures.
+837|<strong>Plan versions</strong> keep a layout (for example “Before the holidays”) so you can go back to it later.
+838|Store the products, then find them
+839|Each product is stored in a fixture, on a <strong>shelf level</strong> and in a <strong>slot</strong>; it can have a place on the shop floor and one in the back room.
+840|<strong>Locate a product</strong> (Ctrl + K): the fixture flashes on the plan, the 3D view shows the route from the entrance, and the walk-through goes to the fixture.
+841|The plan is coloured by stock status (out of stock, low stock, expiring soon) or by each fixture's sales.
+842|Watch the video demo: <a1>GestiMarket's 2D and 3D plan</a>.
+845|› Organising a shop's aisles well, with the shop plan
+846|Organising a shop's aisles well with the shop plan · GestiMarket guide
+847|Choosing POS software in Mali, Senegal or Côte d'Ivoire: 10 questions to ask before you buy (Internet, mobile money, credit, stock, data, price in FCFA) and GestiMarket's answers.
+848|How much does POS software cost in Mali?
+849|Prices depend on the sales model (licence, subscription, installation, hardware). GestiMarket costs 5,000 FCFA per month for one device, 18,000 FCFA for 3 devices and 50,000 FCFA for 10 devices, with no setup fees.
+850|Can I try POS software before paying?
+851|With GestiMarket, yes: every new installation gets a 14-day trial of the PRO plan, even without Internet and without creating an account.
+852|Do I need to buy hardware?
+853|Not for GestiMarket: an Android phone is enough. A handheld scanner, a receipt printer, a cash drawer or a TV as a customer display can be added.
+854|Choosing POS software in Mali: 10 questions to ask · GestiMarket guide
+855|Before you pay, ask the vendor these questions. They apply to all software, GestiMarket included: its answers are at the end.
+856|Does it work without Internet, on the devices you already have?
+857|Does it accept your customers' mobile money, and credit?
+858|What does it really cost over 12 months: subscription, installation, hardware?
+859|Where is your data, and what happens if you stop paying?
+860|The 10 questions
+779|A till that works without Internet: how it works · GestiMarket guide

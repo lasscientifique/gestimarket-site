@@ -11,7 +11,7 @@ Points clés :
 - Fonctionnement local : un appareil (PC, tablette ou téléphone) est le serveur de la boutique et garde les données ; les autres caisses s'y relient par le Wi-Fi ou le partage de connexion d'un téléphone, sans Internet. Les données restent dans la boutique, jamais chez Eden Dev.
 - Assistant IA (0.41, formules PRO et BUSINESS, désactivé au départ) : connecteur MCP https://mcp.gestimarket.shop/mcp pour Claude, ChatGPT et les autres assistants. En lecture seule : ventes, meilleures ventes, alertes de stock, recherche de produit avec sa place dans le magasin, dettes et relevés des clients (nom et montants seulement), commandes à retirer, caisses. Connexion par le compte GestiMarket du propriétaire ; l'appareil serveur de la boutique répond lui-même, la passerelle d'Eden Dev ne garde rien.
 - Sécurité : rôles (administrateur, gestionnaire, caissier), codes PIN, journal d'activité, sauvegarde automatique quotidienne, copies chiffrées par mot de passe, restauration.
-- Langues : français et anglais.
+- Langues du logiciel : français et anglais. Le site existe en français, en anglais (https://gestimarket.shop/en/), en arabe (https://gestimarket.shop/ar/) et en portugais (https://gestimarket.shop/pt/).
 - Prix (par mois, en FCFA) : STARTER 5 000 (1 poste), PRO 18 000 (3 postes, serveur, accès par Internet, écran client), BUSINESS 50 000 (10 postes). Téléchargement gratuit, 14 jours d'essai de la formule PRO, sans frais de mise en place.
 - Appareils : Windows 10 ou 11 (64 bits), Android 7 ou plus récent ; iPhone et iPad par Safari, reliés au serveur de la boutique.
 

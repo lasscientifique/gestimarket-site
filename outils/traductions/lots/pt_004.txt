@@ -1,0 +1,103 @@
+301|<span2>⟦1⟧</span>Funciona sem Internet
+302|Vendas, talões, devoluções, sessões de caixa
+303|Stock, receções, inventário, alertas
+304|Clientes, crédito, fidelização
+305|Relatórios e painel
+306|Várias caixas no Wi-Fi da loja
+307|Cópia de segurança automática todos os dias
+308|Verificação da licença
+309|<span2>⟦1⟧</span>Precisa de Internet
+310|Criar a conta da loja (possível mais tarde)
+311|Pagar ou prolongar a assinatura
+312|Acompanhar a loja à distância (PRO e BUSINESS)
+313|Receber as atualizações
+314|Enviar uma cópia de segurança para o Google Drive ou o WhatsApp
+315|E quando a rede volta?
+316|Na loja, não há nada a «sincronizar»: todos os aparelhos trabalham na mesma base, a do servidor, em tempo real. Por isso não há conflito entre duas caixas. Se um aparelho perder o Wi-Fi, mostra «Servidor inacessível» e retoma assim que o Wi-Fi voltar. Uma venda já registada nunca é contada duas vezes.
+317|Segurança
+318|Função
+319|Pode
+320|Administrador
+321|Tudo: definições, pessoal, relatórios, assinatura
+322|Gestor
+323|Produtos, stock, compras, planta, clientes, validar descontos e devoluções
+324|Operador de caixa
+325|Caixa, as suas vendas, clientes, devoluções (conforme as definições)
+326|Cada empregado tem o seu identificador e o seu <strong>código PIN</strong>.
+327|Descontos, anulações, devoluções e alterações de definições são confirmados por um código PIN.
+328|O <strong>registo de atividade</strong> anota cada ação importante: quem, o quê, quando.
+329|Um aparelho que se liga a partir da Internet tem de ser primeiro autorizado pelo administrador.
+330|As atualizações são assinadas pela Eden Dev e verificadas antes de serem instaladas.
+331|As falhas do programa são enviadas à Eden Dev sem nenhum dado comercial (pode desativar).
+332|Cópias de segurança e restauro
+333|<strong>Cópia automática todos os dias</strong>, verificada antes de ser guardada. Escolhe quantas cópias guardar.
+334|No PC, a pasta à sua escolha: pen USB, disco externo, Google Drive ou OneDrive.
+335|No telemóvel, um lembrete semanal para enviar uma cópia para outro lado (WhatsApp, Google Drive, computador).
+336|Aparece um alerta se nenhuma cópia de segurança tiver sido feita com êxito há 48 horas.
+337|<strong>Proteção por palavra-passe</strong> à escolha: cada cópia é cifrada, ilegível sem essa palavra-passe, mesmo perdida com uma pen USB.
+338|<strong>Restauro</strong> em poucos passos, com o código PIN do administrador. Os dados atuais são primeiro postos de lado. Serve também para mudar de telemóvel ou passar do telemóvel para o PC.
+339|Os seus dados ficam consigo
+340|As vendas, produtos, stocks e clientes são guardados na loja (no aparelho servidor: PC, tablet ou telemóvel), nunca na Eden Dev. Só a conta da loja (e-mail, nome, país, cidade) e a licença passam pela Internet.
+341|Se ativar o <a1>assistente de IA</a> (PRO e BUSINESS), os números que lhe pedir passam pelo gateway da Eden Dev sem lá ficarem guardados, e depois vão para o assistente escolhido (Claude, ChatGPT…). Detalhes: <a2>dados pessoais</a>.
+342|› Funcionamento
+343|Aparelhos compatíveis, loja com ou sem PC, várias caixas no Wi-Fi sem Internet, o que funciona sem ligação, funções e códigos PIN, cópias de segurança cifradas e restauro. GestiMarket da Eden Dev.
+344|O que é o GestiMarket?
+345|O GestiMarket é o software de caixa e de gestão de loja da Eden Dev: caixa, stock, clientes, relatórios e planta 2D/3D da loja. Funciona em PC Windows e em telemóveis, tablets e TV Android.
+346|O GestiMarket funciona sem Internet?
+347|Sim. As vendas, o stock, os clientes, a planta e os relatórios funcionam sem Internet, e vários aparelhos trabalham juntos no Wi-Fi da loja ou na partilha de ligação de um telemóvel. A Internet só serve para criar a conta, pagar a assinatura, acompanhar a loja à distância e receber as atualizações.
+348|É preciso um computador?
+349|Não. Um telemóvel ou um tablet Android pode guardar toda a loja, e ligar outras caixas e uma TV como ecrã do cliente (plano PRO para ligar vários aparelhos).
+350|Em que aparelhos funciona o GestiMarket?
+351|PC Windows 10 ou 11 (64 bits), telemóveis e tablets Android 7 ou mais recentes, TV Android como ecrã do cliente. Os iPhone e iPad ligam-se ao servidor da loja pelo Safari.
+352|Quanto custa o GestiMarket?
+353|STARTER 5 000 FCFA por mês (1 posto), PRO 18 000 FCFA por mês (3 postos, servidor, acesso pela Internet, ecrã do cliente), BUSINESS 50 000 FCFA por mês (10 postos). O download é gratuito e não há custos de instalação.
+354|Há um teste grátis?
+355|Sim: cada nova instalação tem 14 dias de teste do plano PRO (3 postos), mesmo sem Internet e sem criar conta.
+356|Como pagar a assinatura?
+357|No GestiMarket: cartão de vale comprado num revendedor, Orange Money (código de comerciante ou código QR), ou PI-SPI do BCEAO a partir da aplicação de qualquer banco ou carteira da UEMOA.
+358|O que acontece no fim da assinatura?
+359|O GestiMarket avisa 7, 3 e 1 dias antes. Depois passa a só leitura: os dados continuam consultáveis, as vendas ficam bloqueadas até ao pagamento. Nada se perde.
+360|Onde ficam guardados os meus dados?
+361|Na loja, no PC ou no telemóvel servidor, nunca na Eden Dev. Só a conta da loja (e-mail, nome, país, cidade) e a licença passam pela Internet.
+362|Como são feitas as cópias de segurança?
+363|Uma cópia automática todos os dias, verificada, na pasta à sua escolha (pen USB, disco externo, Google Drive). Pode ser protegida por uma palavra-passe (cópia cifrada). Aparece um alerta se nenhuma cópia tiver sido feita com êxito há 48 horas.
+364|Como encontrar um produto na loja?
+365|Abra «Localizar um produto» (ou Ctrl + K), escreva o nome ou leia o código de barras: o móvel pisca na planta, o 3D mostra o caminho desde a entrada, e a visita guiada caminha até ao móvel e mostra a prateleira e o compartimento.
+366|A planta 3D é obrigatória?
+367|Não. A caixa e o stock funcionam sem planta. Acrescenta a planta quando quiser, desenhando-a, a partir da planta do edifício, ou com o gerador de plantas.
+368|Se eu mudar ou apagar uma prateleira, perco o stock?
+369|Não. Mudar um móvel de lugar não altera o stock nem as vendas. Apagar um móvel que tem produtos pede o código PIN de um responsável: os produtos passam para outro dos seus lugares ou ficam «não arrumados», com o seu stock e as suas vendas.
+370|Pode-se ter várias caixas ao mesmo tempo?
+371|Sim: 3 postos com o PRO, 10 com o BUSINESS. Todos os aparelhos trabalham na mesma base, a do servidor da loja: sem duplicados, e uma venda já registada nunca é contada duas vezes.
+372|Que meios de pagamento na caixa?
+373|Dinheiro com troco, Orange Money, Wave, Moov, código QR PI-SPI, cartão, conta de cliente, bónus de fidelização, ou vários meios para a mesma venda.
+374|Que material é preciso?
+375|Nenhum material especial é obrigatório: um telemóvel chega. Pode acrescentar uma pistola (leitor de códigos de barras), uma impressora de talões no PC, uma gaveta de dinheiro ligada à impressora e uma TV Android como ecrã do cliente.
+376|Como controlar o pessoal?
+377|Cada empregado tem o seu identificador e o seu código PIN, com uma função (administrador, gestor, operador de caixa). Os descontos, anulações e devoluções são confirmados por um código PIN, e o registo de atividade anota quem fez o quê e quando.
+378|O proprietário pode acompanhar a loja à distância?
+379|Sim, com o PRO e o BUSINESS: o servidor da loja tem um endereço de Internet seguro, e o proprietário acompanha as vendas a partir da aplicação «Espaço do proprietário». Cada aparelho remoto tem de ser primeiro autorizado.
+380|O GestiMarket existe em português?
+381|A aplicação GestiMarket está em francês e em inglês, à escolha de cada utilizador. Este site também existe em português e em árabe.
+382|Como pedir uma demonstração?
+383|Escreva à Eden Dev no WhatsApp ou ligue para o +223 97 12 62 02, ou envie um e-mail para edendev.gestimarket@gmail.com.
+384|Perguntas frequentes sobre o GestiMarket: preço, sem Internet, aparelhos, cópias de segurança
+385|Não encontra a sua resposta? <a1>Escreva-nos no WhatsApp</a>.
+403|› Perguntas frequentes
+404|Todas as respostas sobre o GestiMarket: funcionamento sem Internet, aparelhos compatíveis, preços, teste grátis, pagamento da assinatura, cópias de segurança, planta 3D, várias caixas, segurança.
+405|Software de caixa para pequena loja, no telemóvel ou no PC · GestiMarket
+406|GestiMarket para a pequena loja de bairro
+407|Uma caixa simples no seu telemóvel ou no seu PC, mesmo sem Internet: sabe todas as noites o que vendeu e o que resta.
+408|O que o GestiMarket lhe traz
+409|<strong>Caixa simples</strong>: toque nas miniaturas, ou leia com a câmara do telemóvel ou com a pistola. O total e o troco calculam-se sozinhos.
+410|<strong>Acompanhamento das vendas</strong>: volume de negócios do dia, margem, relatórios X e Z.
+411|<strong>Saídas de caixa</strong>: despesas e entregas de dinheiro anotadas na sessão de caixa.
+412|<strong>Stock</strong>: cada venda desconta o stock, alertas de rutura e de validade, venda à caixa ou à unidade.
+413|<strong>Clientes</strong>: crédito com limite, adiantamentos, preços de grosso.
+414|<strong>Mobile money</strong>: Orange Money, Wave, Moov, código QR PI-SPI.
+415|<strong>Um só telemóvel chega</strong>: não precisa de computador nem de Internet.
+416|<strong>Plano aconselhado:</strong> STARTER (5 000 FCFA por mês, 1 posto) · <a1>ver os preços</a>
+417|O ecrã de caixa.
+418|Os outros comércios
+419|Ver o que o GestiMarket traz.
+420|› Pequena loja

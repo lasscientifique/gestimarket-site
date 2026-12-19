@@ -1,0 +1,103 @@
+301|<span2>⟦1⟧</span>Works without Internet
+302|Sales, receipts, returns, till sessions
+303|Stock, deliveries, stock counts, alerts
+304|Customers, credit, loyalty
+305|Reports and dashboard
+306|Several tills on the shop's Wi-Fi
+307|Automatic backup every day
+308|Licence check
+309|<span2>⟦1⟧</span>Needs Internet
+310|Creating the shop account (can be done later)
+311|Paying for or extending the subscription
+312|Following the shop from a distance (PRO and BUSINESS)
+313|Getting updates
+314|Sending a backup copy to Google Drive or WhatsApp
+315|And when the network comes back?
+316|In the shop, there is nothing to “sync”: all devices work on the same database, the server's, in real time. So there is no conflict between two tills. If a device loses the Wi-Fi, it shows “Server unreachable” and carries on as soon as the Wi-Fi is back. A sale already recorded is never counted twice.
+317|Security
+318|Role
+319|Can
+320|Administrator
+321|Everything: settings, staff, reports, subscription
+322|Manager
+323|Products, stock, purchases, plan, customers, approve discounts and returns
+324|Cashier
+325|Till, their own sales, customers, returns (depending on settings)
+326|Each employee has their own login and <strong>PIN code</strong>.
+327|Discounts, cancellations, returns and settings changes are confirmed with a PIN code.
+328|The <strong>activity log</strong> records every important action: who, what, when.
+329|A device connecting from the Internet must first be authorised by the administrator.
+330|Updates are signed by Eden Dev and checked before they are installed.
+331|Program crashes are sent to Eden Dev without any business data (can be turned off).
+332|Backups and restore
+333|<strong>Automatic copy every day</strong>, checked before it is kept. You choose how many copies to keep.
+334|On a PC, the folder of your choice: USB stick, external drive, Google Drive or OneDrive.
+335|On a phone, a weekly reminder to send a copy elsewhere (WhatsApp, Google Drive, computer).
+336|An alert appears if no backup has succeeded for 48 hours.
+337|<strong>Password protection</strong> if you want: each copy is encrypted, unreadable without that password, even if lost with a USB stick.
+338|<strong>Restore</strong> in a few steps, with the administrator's PIN code. The current data is set aside first. It is also how you change phones or move from a phone to a PC.
+339|Your data stays with you
+340|Sales, products, stock and customers are stored in the shop (on the server device: PC, tablet or phone), never at Eden Dev. Only the shop account (e-mail, name, country, city) and the licence go over the Internet.
+341|If you turn on the <a1>AI assistant</a> (PRO and BUSINESS), the figures you ask it for pass through Eden Dev's gateway without being kept there, then go to the assistant you chose (Claude, ChatGPT…). Details: <a2>privacy</a>.
+342|› How it works
+343|Compatible devices, shops with or without a PC, several tills on Wi-Fi without Internet, what works offline, roles and PIN codes, encrypted backups and restore. GestiMarket by Eden Dev.
+344|What is GestiMarket?
+345|GestiMarket is Eden Dev's point-of-sale and shop management software: till, stock, customers, reports and a 2D/3D plan of the shop. It works on Windows PCs and on Android phones, tablets and TVs.
+346|Does GestiMarket work without Internet?
+347|Yes. Sales, stock, customers, the plan and reports work without Internet, and several devices work together on the shop's Wi-Fi or a phone's hotspot. The Internet is only needed to create the account, pay for the subscription, follow the shop from a distance and get updates.
+348|Do I need a computer?
+349|No. An Android phone or tablet can hold the whole shop, and connect other tills and a TV as a customer display (PRO plan to connect several devices).
+350|Which devices does GestiMarket work on?
+351|Windows 10 or 11 PCs (64-bit), Android 7 or newer phones and tablets, Android TV as a customer display. iPhones and iPads connect to the shop server through Safari.
+352|How much does GestiMarket cost?
+353|STARTER 5,000 FCFA per month (1 device), PRO 18,000 FCFA per month (3 devices, server, Internet access, customer display), BUSINESS 50,000 FCFA per month (10 devices). The download is free and there are no setup fees.
+354|Is there a free trial?
+355|Yes: every new installation gets a 14-day trial of the PRO plan (3 devices), even without Internet and without creating an account.
+356|How do I pay for the subscription?
+357|In GestiMarket: a voucher card bought from a reseller, Orange Money (merchant code or QR code), or the BCEAO's PI-SPI from the app of any bank or wallet in the WAEMU (UEMOA).
+358|What happens when the subscription ends?
+359|GestiMarket warns you 7, 3 and 1 days before. After that it switches to read-only: the data can still be viewed, sales are blocked until payment. Nothing is lost.
+360|Where is my data stored?
+361|In the shop, on the server PC or phone, never at Eden Dev. Only the shop account (e-mail, name, country, city) and the licence go over the Internet.
+362|How are backups made?
+363|An automatic copy every day, checked, in the folder of your choice (USB stick, external drive, Google Drive). It can be protected by a password (encrypted copy). An alert appears if no backup has succeeded for 48 hours.
+364|How do I find a product in the shop?
+365|Open “Locate a product” (or Ctrl + K), type the name or scan the barcode: the fixture flashes on the plan, the 3D view shows the route from the entrance, and the guided walk-through goes to the fixture and shows the shelf level and the slot.
+366|Is the 3D plan required?
+367|No. The till and the stock work without a plan. You add the plan whenever you like, by drawing it, from the building plan, or with the plan generator.
+368|If I move or delete an aisle, do I lose stock?
+369|No. Moving a fixture changes neither the stock nor the sales. Deleting a fixture that holds products requires a supervisor's PIN code: the products move to another of their places or become “not stored”, with their stock and sales.
+370|Can I have several tills at the same time?
+371|Yes: 3 devices with PRO, 10 with BUSINESS. All devices work on the same database, the shop server's: no duplicates, and a sale already recorded is never counted twice.
+372|Which payment methods at the till?
+373|Cash with change, Orange Money, Wave, Moov, PI-SPI QR code, card, customer account, loyalty bonus, or several methods for the same sale.
+374|What hardware do I need?
+375|No special hardware is required: a phone is enough. You can add a handheld barcode scanner, a receipt printer on the PC, a cash drawer plugged into the printer and an Android TV as a customer display.
+376|How do I keep control of staff?
+377|Each employee has their own login and PIN code, with a role (administrator, manager, cashier). Discounts, cancellations and returns are confirmed with a PIN code, and the activity log records who did what and when.
+378|Can the owner follow the shop remotely?
+379|Yes, with PRO and BUSINESS: the shop server has a secure Internet address, and the owner follows sales from the “Owner space” app. Each remote device must first be authorised.
+380|Is GestiMarket available in English?
+381|GestiMarket is in French and English, as each user prefers.
+382|How do I ask for a demo?
+383|Message Eden Dev on WhatsApp or call +223 97 12 62 02, or send an e-mail to edendev.gestimarket@gmail.com.
+384|GestiMarket FAQ: price, no Internet needed, devices, backups
+385|Can't find your answer? <a1>Message us on WhatsApp</a>.
+403|› Frequently asked questions
+404|All the answers about GestiMarket: working without Internet, compatible devices, prices, free trial, paying for the subscription, backups, 3D plan, several tills, security.
+405|POS software for small shops, on a phone or PC · GestiMarket
+406|GestiMarket for the small neighbourhood shop
+407|A simple till on your phone or your PC, even without Internet: every evening you know what you sold and what is left.
+408|What GestiMarket gives you
+409|<strong>Simple till</strong>: tap the tiles, or scan with the phone's camera or a handheld scanner. The total and the change are worked out for you.
+410|<strong>Sales tracking</strong>: today's turnover, margin, X and Z reports.
+411|<strong>Cash withdrawals</strong>: expenses and payments recorded in the till session.
+412|<strong>Stock</strong>: every sale updates the stock, out-of-stock and expiry alerts, sale by the carton or by the unit.
+413|<strong>Customers</strong>: credit with a limit, prepayments, wholesale prices.
+414|<strong>Mobile money</strong>: Orange Money, Wave, Moov, PI-SPI QR code.
+415|<strong>A single phone is enough</strong>: no computer or Internet needed.
+416|<strong>Recommended plan:</strong> STARTER (5,000 FCFA per month, 1 device) · <a1>see pricing</a>
+417|The till screen.
+418|Other businesses
+419|See what GestiMarket offers.
+420|› Small shop

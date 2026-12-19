@@ -1,0 +1,100 @@
+201|Mudar um móvel de lugar não altera o stock, nem as vendas, nem o histórico.
+202|Apagar um móvel que tem produtos pede o código PIN de um responsável. Os produtos passam para outro dos seus lugares, ou ficam «não arrumados»: o stock e as vendas mantêm-se.
+203|Cada alteração fica registada no registo de atividade (quem, o quê, quando).
+204|8. Em computadores e telemóveis modestos
+205|O 3D tem duas qualidades: <strong>Simples</strong> (leve, escolhida por defeito no telemóvel) e <strong>Realista</strong>. A caixa e o stock não precisam do 3D: a planta é um extra, nunca uma obrigação.
+206|Ver a planta 3D com as suas prateleiras
+207|A Eden Dev desenha consigo a planta da sua loja durante a demonstração.
+208|› Planta 2D e 3D
+209|Desenhe a sua loja em 2D e em 3D, ligue cada produto ao seu móvel, prateleira e compartimento, e encontre-o num segundo. Stock e vendas mostrados na planta. GestiMarket da Eden Dev.
+210|Navegação
+211|Planta 3D de um minimercado no GestiMarket
+212|Lista dos produtos com a coluna Localização (ex.: FR4·É3) e o stock
+213|Pesquisa «Arroz»: a estante de armazém RK1 destacada em 3D, prateleira E3, compartimento C1
+214|Preços do GestiMarket: STARTER 5 000, PRO 18 000, BUSINESS 50 000 FCFA por mês
+215|Preços por mês, em francos CFA. O download é gratuito e cada nova instalação começa com 14 dias de teste do plano PRO.
+216|1 posto: um PC ou um telemóvel
+217|Caixa, stock, clientes, relatórios
+218|Planta 2D e 3D, pesquisa dos produtos
+219|Sem Internet
+220|Para vários aparelhos
+221|3 postos: PC, telemóveis, tablets
+222|Servidor da loja (PC ou telemóvel), rede local
+223|Ecrã do cliente numa TV Android
+224|Endereço de Internet da loja e espaço do proprietário
+225|O seu logótipo, clientes fiéis (estrelas e bónus)
+226|10 postos
+227|Todas as funções do PRO
+228|Para grandes superfícies e lojas com várias caixas
+229|Bom saber
+230|<strong>Teste grátis de 14 dias</strong> (plano PRO, 3 postos), mesmo sem Internet e sem criar conta.
+231|<strong>Sem custos de instalação</strong>: instala o GestiMarket sozinho, e a Eden Dev ajuda-o no WhatsApp.
+232|<strong>Um posto = um aparelho ligado</strong> (PC, telemóvel ou tablet). Um aparelho desligado liberta o seu lugar ao fim de 3 minutos.
+233|<strong>Fim da assinatura</strong>: lembretes 7, 3 e 1 dias antes. Depois o GestiMarket passa a só leitura: os seus dados continuam consultáveis, nada se perde, e as vendas recomeçam logo após o pagamento.
+234|<strong>Plano FREE</strong>: só consulta, sem vendas nem alterações (por exemplo no fim de uma assinatura).
+235|Pagar a assinatura
+236|Diretamente no GestiMarket (Assinatura e licença):
+237|<strong>Cartão de vale</strong> comprado num revendedor: a assinatura é ativada de imediato.
+238|<strong>Orange Money</strong>: com o código de comerciante ou por código QR.
+239|<strong>PI-SPI (BCEAO)</strong>: a partir da aplicação de qualquer banco ou carteira da UEMOA.
+240|A licença é depois verificada no posto, sem Internet.
+241|Que plano escolher?
+242|A sua loja
+243|Plano
+244|Um só aparelho (um PC ou um telemóvel)
+245|Uma caixa e um ecrã do cliente, ou 2 a 3 aparelhos
+246|O proprietário quer acompanhar a loja à distância
+247|Mais de 3 caixas ou postos
+248|Uma pergunta sobre os planos?
+249|Escreva à Eden Dev no WhatsApp: aconselhamos o plano adequado à sua loja.
+250|› Preços
+251|Preços do GestiMarket, software de caixa e de stock: STARTER 5 000 FCFA, PRO 18 000 FCFA, BUSINESS 50 000 FCFA por mês. 14 dias de teste grátis, download gratuito, sem custos de instalação.
+252|Como funciona o GestiMarket: sem Internet, rede local, segurança, cópias de segurança
+253|Como funciona o GestiMarket
+254|Os aparelhos, a rede da loja, o que funciona sem Internet, a segurança e as cópias de segurança.
+255|Aparelhos compatíveis
+256|Aparelho
+257|Versão
+258|Papel possível
+259|PC Windows
+260|Windows 10 ou 11, 64 bits. Instalação sem direitos de administrador, ou versão portátil (pen USB).
+261|Posto único, servidor da loja, caixa
+262|Telemóvel ou tablet Android
+263|Android 7 ou mais recente
+264|Loja no telemóvel, servidor da loja, caixa, espaço do proprietário
+265|TV Android
+266|A mesma aplicação
+267|Ecrã do cliente da caixa
+268|iPhone, iPad
+269|Safari (por agora sem aplicação para iPhone)
+270|Caixa ou consulta, ligado ao servidor da loja
+271|Material de caixa
+272|<strong>Leitor de códigos de barras</strong> (pistola) ou câmara do telemóvel.
+273|<strong>Impressora de talões</strong> no PC: o talão imprime-se sozinho depois da venda, se quiser.
+274|<strong>Gaveta de dinheiro</strong> ligada à impressora: abre-se quando se recebe dinheiro (opcional).
+275|<strong>TV Android</strong> como ecrã do cliente: artigos, total, código QR Orange Money e promoções.
+276|Telemóvel antigo ou caixa de TV: atualize «Android System WebView» e «Google Chrome» na Play Store.
+277|Com ou sem computador
+278|Situação
+279|Servidor (guarda os dados)
+280|Outros aparelhos
+281|Internet
+282|Um só telemóvel
+283|O telemóvel
+284|Não
+285|Telemóvel + TV (ecrã do cliente)
+286|O telemóvel, com a partilha de ligação
+287|Telemóvel + várias caixas
+288|Telemóveis, tablets, TV, iPhone
+289|PC servidor na loja
+290|O PC
+291|PC, telemóveis, tablets, TV, iPhone, por Wi-Fi
+292|O proprietário acompanha à distância
+293|PC com o seu endereço de Internet
+294|Espaço do proprietário, Safari
+295|Sim
+296|Ligar outros aparelhos exige o plano PRO (3 postos) ou BUSINESS (10 postos).
+297|A rede local da loja
+298|Um aparelho é o <strong>servidor da loja</strong>: guarda os dados. Os outros trabalham nele, em direto, pelo Wi-Fi da loja ou pela partilha de ligação de um telemóvel (sem pacote de Internet).
+299|Um aparelho novo encontra a loja sozinho; senão, lê o código QR mostrado no servidor.
+300|Sem Internet: o que funciona, o que espera
