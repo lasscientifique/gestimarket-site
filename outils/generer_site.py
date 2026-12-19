@@ -29,6 +29,7 @@ WA_NUM = "22397126202"
 TEL = "+22397126202"
 TEL_LISIBLE = "+223 97 12 62 02"
 EMAIL = "edendev.gestimarket@gmail.com"
+YOUTUBE = "https://www.youtube.com/@Gestimarket"  # chaîne YouTube d'Eden Dev (vidéos de GestiMarket)
 INDEXNOW_KEY = "00dce46399701ce038f4389d8470038e"
 MANUEL = "https://github.com/lasscientifique/gestimarket/releases/download/aide/GestiMarket_manuel_fr.pdf"
 MCP_URL = "https://mcp.gestimarket.shop/mcp"  # connecteur de l'assistant IA (0.41)
@@ -55,6 +56,7 @@ def fcfa(n):
 
 # ───────────────────────────── icônes (traits, comme le reste du site) ─────────────────────────────
 I = {
+    "play": '<rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15 10 9"/>',
     "scan": '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/>',
     "box": '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
     "card": '<rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>',
@@ -134,7 +136,7 @@ ORG = {
         "@type": "ContactPoint", "contactType": "customer support", "telephone": TEL, "email": EMAIL,
         "availableLanguage": ["French", "English"],
     }],
-    "sameAs": ["https://github.com/lasscientifique/gestimarket"],
+    "sameAs": [YOUTUBE, "https://github.com/lasscientifique/gestimarket"],
 }
 WEBSITE = {
     "@type": "WebSite", "@id": f"{SITE}/#site", "url": f"{SITE}/", "name": "GestiMarket",
@@ -245,6 +247,7 @@ PIED = f"""<footer id="contact">
         WhatsApp et téléphone : <a href="https://wa.me/{WA_NUM}" rel="noopener">{TEL_LISIBLE}</a><br>
         E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a><br>
         <a href="{WA_DEMO}" rel="noopener">Demander une démonstration</a><br>
+        <a href="{YOUTUBE}" rel="noopener">Chaîne YouTube GestiMarket</a><br>
         <a href="/a-propos/">À propos d'Eden Dev</a>
       </div>
       <div>
@@ -293,6 +296,7 @@ PIED_EN = f"""<footer id="contact">
         <strong style="color:var(--ink)">Eden Dev</strong><br>
         WhatsApp and phone: <a href="https://wa.me/{WA_NUM}" rel="noopener">{TEL_LISIBLE}</a><br>
         E-mail: <a href="mailto:{EMAIL}">{EMAIL}</a><br>
+        <a href="{YOUTUBE}" rel="noopener">GestiMarket on YouTube</a><br>
         Bamako, Mali
       </div>
       <div>
@@ -1077,6 +1081,7 @@ ecrire("/a-propos/", "À propos d'Eden Dev, l'éditeur malien de GestiMarket",
     <h2>Nous contacter</h2>
     {coches([f"WhatsApp et téléphone : <a href=\"https://wa.me/{WA_NUM}\" rel=\"noopener\">{TEL_LISIBLE}</a>",
              f"E-mail : <a href=\"mailto:{EMAIL}\">{EMAIL}</a>",
+             f"Nos vidéos : <a href=\"{YOUTUBE}\" rel=\"noopener\">chaîne YouTube GestiMarket</a>",
              "Pays : Mali. Nous aidons les boutiques à distance dans toute l'Afrique de l'Ouest.",
              f"<a href=\"{MANUEL}\" rel=\"noopener\">Manuel d'utilisation (PDF)</a>"])}
   </div>
@@ -1263,6 +1268,7 @@ ecrire("/videos/", "Vidéos de GestiMarket : présentation et démos du logiciel
 <div class="wrap page-head">
   <h1>Les vidéos de GestiMarket</h1>
   <p>Filmées dans le vrai logiciel, avec des boutiques de démonstration. Partagez-les sur WhatsApp avec l'adresse de cette page : <strong>gestimarket.shop/videos</strong></p>
+  <p><a class="btn btn-outline" href="{YOUTUBE}" rel="noopener">{ico("play")}Notre chaîne YouTube</a></p>
 </div>
 {"".join(section_video(v, i) for i, v in enumerate(VIDEOS_FR))}
 {bandeau_demo()}""")
@@ -1275,6 +1281,7 @@ ecrire("/en/videos/", "GestiMarket videos: overview and demos of the point-of-sa
 <div class="wrap page-head">
   <h1>GestiMarket videos</h1>
   <p>Filmed in the real software, with demonstration shops. GestiMarket works in French and English.</p>
+  <p><a class="btn btn-outline" href="{YOUTUBE}" rel="noopener">{ico("play")}Our YouTube channel</a></p>
 </div>
 {"".join(section_video(v, i, "en") for i, v in enumerate(VIDEOS_EN))}
 <section class="block"><div class="wrap"><div class="cta-band">
@@ -1587,7 +1594,7 @@ Points clés :
 - [Tarifs]({SITE}/tarifs/): formules, essai gratuit, paiement de l'abonnement.
 - [Fonctionnement]({SITE}/fonctionnement/): appareils, réseau local, sans Internet, sécurité, sauvegardes.
 - [Questions fréquentes]({SITE}/faq/)
-- [Vidéos]({SITE}/videos/): présentation, démo du plan 2D et 3D{", démo restaurant et pâtisserie" if any(v["id"] == "restaurant" for v in VIDEOS_FR) else ""}. En anglais : {SITE}/en/videos/
+- [Vidéos]({SITE}/videos/): présentation, démo du plan 2D et 3D{", démo restaurant et pâtisserie" if any(v["id"] == "restaurant" for v in VIDEOS_FR) else ""}. En anglais : {SITE}/en/videos/. Chaîne YouTube : {YOUTUBE}
 - [Télécharger]({SITE}/telecharger/): installateur Windows et application Android, signés par Eden Dev.
 - [Petite boutique]({SITE}/logiciel-caisse-boutique/)
 - [Supérette et supermarché]({SITE}/logiciel-superette-supermarche/)
