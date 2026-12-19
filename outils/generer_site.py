@@ -187,16 +187,19 @@ VIDEO = {
     "inLanguage": "fr",
     "publisher": {"@id": ORG["@id"]},
 }
+SECONDES_3D = 101  # durée de la démo 3D en ligne (voix de Tony, avec le plan importé), mise à jour à chaque nouvelle version
+DUREE_3D = f"{SECONDES_3D // 60} min {SECONDES_3D % 60:02d}"
 VIDEO_3D = {
     "@type": "VideoObject",
     "name": "Démo du plan 3D de GestiMarket",
-    "description": "Une supérette de démonstration : le plan généré à partir des dimensions, un meuble posé, un produit "
-                   "rangé dans sa case, le sucre retrouvé en 3D avec le chemin depuis l'entrée, puis la vente à la caisse, "
-                   "le stock qui baisse et la vente sur le téléphone du gérant, par le Wi-Fi de la boutique.",
+    "description": "Une supérette de démonstration : le plan généré à partir des dimensions, le plan du bâtiment importé "
+                   "et mis à l'échelle, un meuble posé, un produit rangé dans sa case, le sucre retrouvé en 3D avec le "
+                   "chemin depuis l'entrée, puis la vente à la caisse, le stock qui baisse et la vente sur le téléphone "
+                   "du gérant, par le Wi-Fi de la boutique.",
     "thumbnailUrl": f"{SITE}/video/demo-3d.jpg",
     "contentUrl": f"{SITE}/video/GestiMarket_demo_3D.mp4",
-    "uploadDate": "2026-12-07T15:07:10Z",
-    "duration": "PT1M23S",
+    "uploadDate": "2026-12-19T18:00:00Z",
+    "duration": f"PT{SECONDES_3D // 60}M{SECONDES_3D % 60}S",
     "inLanguage": "fr",
     "publisher": {"@id": ORG["@id"]},
 }
@@ -209,8 +212,8 @@ def fil_ld(fil):
 
 
 # ───────────────────────────── gabarit ─────────────────────────────
-MENU = [("/plan-3d/", "Plan 3D"), ("/tarifs/", "Tarifs"), ("/fonctionnement/", "Fonctionnement"), ("/guides/", "Guides"),
-        ("/faq/", "FAQ")]
+MENU = [("/plan-3d/", "Plan 3D"), ("/tarifs/", "Tarifs"), ("/fonctionnement/", "Fonctionnement"), ("/videos/", "Vidéos"),
+        ("/guides/", "Guides"), ("/faq/", "FAQ")]
 SEGMENTS = [
     ("/logiciel-caisse-boutique/", "Petite boutique", "store"),
     ("/logiciel-superette-supermarche/", "Supérette et supermarché", "cart"),
@@ -251,6 +254,7 @@ PIED = f"""<footer id="contact">
         <a href="/fonctionnement/">Fonctionnement, sécurité, sauvegardes</a><br>
         <a href="/faq/">Questions fréquentes</a><br>
         <a href="/guides/">Guides pratiques</a><br>
+        <a href="/videos/">Vidéos</a><br>
         <a href="/pays-et-paiements/">Pays et paiements</a><br>
         <a href="/assistant-ia/">Assistant IA (Claude, ChatGPT)</a><br>
         <a href="/telecharger/">Télécharger</a><br>
@@ -273,6 +277,7 @@ def entete_en():
     <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="40" height="40"><div><strong>GestiMarket</strong><span>by Eden Dev</span></div></a>
     <nav aria-label="Main menu">
       <a href="/en/ai-assistant/">AI assistant</a>
+      <a href="/en/videos/">Videos</a>
       <a href="/en/privacy/">Privacy</a>
       <a href="/en/terms/">Terms</a>
       <a href="/" lang="fr">Français</a>
@@ -293,6 +298,7 @@ PIED_EN = f"""<footer id="contact">
       <div>
         <strong style="color:var(--ink)">GestiMarket</strong><br>
         <a href="/en/ai-assistant/">AI assistant (Claude, ChatGPT)</a><br>
+        <a href="/en/videos/">Videos</a><br>
         <a href="/en/privacy/">Privacy policy</a><br>
         <a href="/en/terms/">Terms of use and licence</a><br>
         <a href="/" lang="fr">Site in French</a>
@@ -476,7 +482,7 @@ ecrire("/", "GestiMarket : logiciel de caisse, de stock et plan 3D du magasin ·
     <div>
       <h2>La présentation en vidéo</h2>
       <p class="sub">La caisse, l'écran client, le plan 3D et la recherche d'un produit, en moins de 2 minutes.</p>
-      <p><a class="btn btn-light" href="/tarifs/">Voir les tarifs</a></p>
+      <p><a class="btn btn-light" href="/videos/">Toutes les vidéos</a> <a class="btn btn-light" href="/tarifs/">Voir les tarifs</a></p>
     </div>
     <div class="video">
       <video src="/video/GestiMarket_presentation.mp4" poster="/video/presentation.jpg" controls preload="none" playsinline></video>
@@ -522,11 +528,14 @@ ecrire("/plan-3d/", "Plan 2D et 3D du magasin et localisation des produits · Ge
   <div class="wrap split">
     <div>
       <h2>La démo en vidéo</h2>
-      <p class="sub">Une supérette de démonstration, en 1 min 23 :</p>
-      {coches(["le plan proposé à partir des dimensions de la salle, puis un meuble posé à sa place ;",
+      <p class="sub">Une supérette de démonstration, en {DUREE_3D} :</p>
+      {coches(["le plan proposé à partir des dimensions de la salle ;",
+               "le plan du bâtiment importé (photo ou PDF) et mis à l'échelle avec une mesure connue ;",
+               "un meuble ajouté puis glissé à sa place ;",
                "un produit rangé dans sa case ;",
                "le sucre retrouvé en 3D, avec le chemin depuis l'entrée ;",
                "la vente à la caisse, le stock qui baisse, et la vente déjà sur le téléphone du gérant, par le Wi-Fi de la boutique."])}
+      <p><a href="/videos/">Toutes les vidéos de GestiMarket</a></p>
     </div>
     <div class="video">
       <video src="/video/GestiMarket_demo_3D.mp4" poster="/video/demo-3d.jpg" controls preload="none" playsinline></video>
@@ -1136,6 +1145,145 @@ for g in GUIDES:
 </section>
 {bandeau_demo()}""")
 
+# ───────────────────────────── vidéos ─────────────────────────────
+# Seulement les versions avec une vraie voix (Tony, ElevenLabs), compressées pour le site (1280×720), dans video/.
+# Une vidéo dont le fichier n'est pas encore dans video/ n'est pas affichée : elle apparaît dès qu'on l'y met
+# (remplir alors « duree » et « date »). Version anglaise : le même nom avec « _en » (GestiMarket_demo_3D_en.mp4) ;
+# sans elle, la page anglaise montre la version française et le dit.
+VIDEOS = [
+    {"id": "presentation", "fichier": "GestiMarket_presentation.mp4", "affiche": "presentation.jpg",
+     "duree": 106, "date": "2026-12-19T18:00:00Z",
+     "fr": ("Présentation de GestiMarket",
+            "La caisse et l'écran client, le paiement en espèces, Orange Money, Moov ou PI-SPI, le ticket, le plan 2D et 3D, "
+            "les rôles et les codes PIN, la sauvegarde quotidienne, et les ventes suivies sur le téléphone.",
+            "/fonctionnement/", "Comment fonctionne GestiMarket"),
+     "en": ("GestiMarket overview",
+            "The till and the customer display, payment in cash, Orange Money, Moov or PI-SPI, the receipt, the 2D and 3D plan, "
+            "roles and PIN codes, the daily backup, and sales followed on the phone.")},
+    {"id": "plan-3d", "fichier": "GestiMarket_demo_3D.mp4", "affiche": "demo-3d.jpg",
+     "duree": SECONDES_3D, "date": "2026-12-19T18:00:00Z",
+     "fr": ("Démo du plan 2D et 3D",
+            "Une supérette de démonstration : le plan proposé à partir des dimensions, le plan du bâtiment importé et mis "
+            "à l'échelle, un meuble posé, un produit rangé dans sa case, le sucre retrouvé en 3D avec le chemin depuis "
+            "l'entrée, puis la vente, le stock qui baisse et la vente sur le téléphone du gérant.",
+            "/plan-3d/", "Le plan 2D et 3D"),
+     "en": ("2D and 3D plan demo",
+            "A demonstration mini-market: the plan suggested from the room size, the building plan imported and scaled, "
+            "a fixture placed, a product put in its slot, the sugar found in 3D with the path from the entrance, then the "
+            "sale, the stock going down and the sale on the manager's phone.")},
+    {"id": "restaurant", "fichier": "GestiMarket_demo_restaurant.mp4", "affiche": "demo-restaurant.jpg",
+     "duree": None, "date": None,
+     "fr": ("Démo restaurant et pâtisserie",
+            "Le restaurant fictif Le Fleuve : la salle en 3D avec ses fauteuils et ses coins salon, les couverts, la caisse "
+            "avec le plat du jour et Orange Money, un gâteau commandé avec acompte, le message WhatsApp au client, le "
+            "retrait, le stock, et le téléphone de la direction.",
+            "/logiciel-restaurant-patisserie/", "GestiMarket pour les restaurants et pâtisseries"),
+     "en": ("Restaurant and pastry shop demo",
+            "Le Fleuve, a fictional restaurant: the dining room in 3D with armchairs and sofa corners, the seats, the till "
+            "with the dish of the day and Orange Money, a cake ordered with a deposit, the WhatsApp message to the "
+            "customer, the pickup, the stock, and the manager's phone.")},
+    {"id": "demo-complete", "fichier": "GestiMarket_demo_complete.mp4", "affiche": "demo-complete.jpg",
+     "duree": None, "date": None,
+     "fr": ("Démo complète d'un restaurant-pâtisserie",
+            "Une journée au restaurant fictif Le Fleuve : le plan des deux niveaux, la carte importée depuis Excel, l'équipe "
+            "et ses codes PIN, une promotion, la caisse et l'écran du client, les commandes à l'avance, la fidélité, une "
+            "livraison, les alertes de stock, la clôture de caisse, le rapport du jour et le téléphone de la direction.",
+            "/logiciel-restaurant-patisserie/", "GestiMarket pour les restaurants et pâtisseries"),
+     "en": ("Full demo of a restaurant and pastry shop",
+            "A day at Le Fleuve, a fictional restaurant: the plan of both floors, the menu imported from Excel, the team "
+            "and their PIN codes, a promotion, the till and the customer display, advance orders, loyalty, a delivery, "
+            "stock alerts, closing the till, the daily report and the manager's phone.")},
+]
+
+
+def video_dispo(v, langue="fr"):
+    """Fichier de la vidéo dans cette langue (ou la version française), None s'il n'est pas encore sur le site."""
+    if langue == "en":
+        en = v["fichier"].replace(".mp4", "_en.mp4")
+        if os.path.isfile(os.path.join(RACINE, "video", en)):
+            return en
+    return v["fichier"] if os.path.isfile(os.path.join(RACINE, "video", v["fichier"])) else None
+
+
+def duree_texte(s, langue="fr"):
+    m, s = divmod(int(round(s)), 60)
+    if langue == "en":
+        return f"{m} min {s:02d} s" if m else f"{s} s"
+    return f"{m} min {s:02d}" if m else f"{s} s"
+
+
+def video_ld(v, langue="fr"):
+    fichier = video_dispo(v, langue)
+    titre, texte = v[langue][0], v[langue][1]
+    ld = {"@type": "VideoObject", "@id": f"{SITE}{'/en' if langue == 'en' else ''}/videos/#{v['id']}",
+          "name": titre, "description": texte, "thumbnailUrl": f"{SITE}/video/{v['affiche']}",
+          "contentUrl": f"{SITE}/video/{fichier}", "uploadDate": v["date"],
+          "inLanguage": "en" if fichier.endswith("_en.mp4") else "fr", "publisher": {"@id": ORG["@id"]}}
+    if v["duree"]:
+        m, s = divmod(int(round(v["duree"])), 60)
+        ld["duration"] = f"PT{m}M{s}S"
+    return ld
+
+
+def section_video(v, i, langue="fr"):
+    fichier = video_dispo(v, langue)
+    titre, texte = v[langue][0], v[langue][1]
+    infos = []
+    if v["duree"]:
+        infos.append(duree_texte(v["duree"], langue))
+    if langue == "en" and not fichier.endswith("_en.mp4"):
+        infos.append("French voice-over; English version on the way")
+    lien = ""
+    if langue == "fr" and len(v["fr"]) > 2:
+        lien = f'<p><a href="{v["fr"][2]}">{v["fr"][3]}</a></p>'
+    return f"""
+<section class="block{' band' if i % 2 == 0 else ''}" id="{v['id']}">
+  <div class="wrap split">
+    <div>
+      <h2>{titre}</h2>
+      <p class="sub">{texte}</p>
+      {f'<p class="muted">{" · ".join(infos)}</p>' if infos else ""}
+      {lien}
+    </div>
+    <div class="video">
+      <video src="/video/{fichier}" poster="/video/{v['affiche']}" controls preload="none" playsinline></video>
+    </div>
+  </div>
+</section>"""
+
+
+VIDEOS_FR = [v for v in VIDEOS if video_dispo(v)]
+VIDEOS_EN = [v for v in VIDEOS if video_dispo(v, "en")]
+
+ecrire("/videos/", "Vidéos de GestiMarket : présentation et démos du logiciel de caisse · Eden Dev",
+       "Les vidéos de GestiMarket, filmées dans le vrai logiciel avec des boutiques de démonstration : présentation, "
+       "plan 2D et 3D, restaurant et pâtisserie. Caisse, stock et plan du magasin, par Eden Dev.",
+       fil=[ACCUEIL, ("Vidéos", "/videos/")], ld=[APP, *[video_ld(v) for v in VIDEOS_FR]], priorite="0.7",
+       versions={"fr": "/videos/", "en": "/en/videos/"}, corps=f"""
+<div class="wrap page-head">
+  <h1>Les vidéos de GestiMarket</h1>
+  <p>Filmées dans le vrai logiciel, avec des boutiques de démonstration. Partagez-les sur WhatsApp avec l'adresse de cette page : <strong>gestimarket.shop/videos</strong></p>
+</div>
+{"".join(section_video(v, i) for i, v in enumerate(VIDEOS_FR))}
+{bandeau_demo()}""")
+
+ecrire("/en/videos/", "GestiMarket videos: overview and demos of the point-of-sale software · Eden Dev",
+       "GestiMarket videos, filmed in the real software with demonstration shops: overview, 2D and 3D plan, "
+       "restaurant and pastry shop. Till, stock and shop plan, by Eden Dev.",
+       fil=[("Home", "/"), ("Videos", "/en/videos/")], ld=[APP, *[video_ld(v, "en") for v in VIDEOS_EN]],
+       priorite="0.5", lang="en", versions={"fr": "/videos/", "en": "/en/videos/"}, corps=f"""
+<div class="wrap page-head">
+  <h1>GestiMarket videos</h1>
+  <p>Filmed in the real software, with demonstration shops. GestiMarket works in French and English.</p>
+</div>
+{"".join(section_video(v, i, "en") for i, v in enumerate(VIDEOS_EN))}
+<section class="block"><div class="wrap"><div class="cta-band">
+    <div><h2>See GestiMarket in your shop</h2><p>Eden Dev shows you GestiMarket with your own products. Message us on WhatsApp.</p></div>
+    <div class="btns">
+      <a class="btn btn-primary" href="https://wa.me/{WA_NUM}" rel="noopener">{ico("chat")}WhatsApp {TEL_LISIBLE}</a>
+      <a class="btn btn-outline" href="/telecharger/" lang="fr">{ico("download")}Download</a>
+    </div></div></div></section>""")
+
 # ───────────────────────────── assistant IA (0.41), données personnelles, conditions ─────────────────────────────
 def md_html(texte, decalage=0):
     """Markdown simple des textes livrés avec l'application (titres, listes, tableaux, gras) → HTML."""
@@ -1435,10 +1583,11 @@ Points clés :
 ## Pages
 
 - [Accueil]({SITE}/): présentation, captures, vidéo.
-- [Plan 2D et 3D]({SITE}/plan-3d/): créer le plan, relier les produits, retrouver un produit, précision de la localisation, démo en vidéo (1 min 23).
+- [Plan 2D et 3D]({SITE}/plan-3d/): créer le plan, relier les produits, retrouver un produit, précision de la localisation, démo en vidéo ({DUREE_3D}).
 - [Tarifs]({SITE}/tarifs/): formules, essai gratuit, paiement de l'abonnement.
 - [Fonctionnement]({SITE}/fonctionnement/): appareils, réseau local, sans Internet, sécurité, sauvegardes.
 - [Questions fréquentes]({SITE}/faq/)
+- [Vidéos]({SITE}/videos/): présentation, démo du plan 2D et 3D{", démo restaurant et pâtisserie" if any(v["id"] == "restaurant" for v in VIDEOS_FR) else ""}. En anglais : {SITE}/en/videos/
 - [Télécharger]({SITE}/telecharger/): installateur Windows et application Android, signés par Eden Dev.
 - [Petite boutique]({SITE}/logiciel-caisse-boutique/)
 - [Supérette et supermarché]({SITE}/logiciel-superette-supermarche/)
