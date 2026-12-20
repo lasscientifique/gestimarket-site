@@ -1222,6 +1222,39 @@ def section_video(v, i, langue="fr"):
 
 
 VIDEOS_FR = [v for v in VIDEOS if video_dispo(v)]
+
+# Vidéos d'aide pas à pas : celles du bouton Aide du logiciel (pré-release « aide », refilmées à chaque version, voix de
+# Tony). Titres identiques à ceux du logiciel (src/lib/videos.ts et src/i18n/en.ts).
+AIDE = "https://github.com/lasscientifique/gestimarket/releases/download/aide"
+AIDE_VIDEOS = [
+    ("vente", "Faire une vente", "Make a sale"),
+    ("paiement-mobile", "Encaisser par Orange Money", "Take an Orange Money payment"),
+    ("compte-client", "Compte client : versement et achat avec les fonds", "Customer account: deposit and purchase with the funds"),
+    ("caisse", "Ouvrir et fermer la caisse", "Open and close the till"),
+    ("produit", "Ajouter un produit", "Add a product"),
+    ("localiser", "Localiser un produit et faire la visite", "Locate a product and take the visit"),
+]
+
+
+def section_aide(langue="fr"):
+    fr = langue == "fr"
+    cartes = "".join(
+        f'<figure class="aide-video"><video src="{AIDE}/{i}-{langue}.mp4" controls preload="metadata" playsinline></video>'
+        f'<figcaption>{t_fr if fr else t_en}</figcaption></figure>' for i, t_fr, t_en in AIDE_VIDEOS)
+    titre = "Vidéos d'aide pas à pas" if fr else "Step-by-step help videos"
+    texte = ("Les mêmes vidéos que dans le bouton Aide du logiciel, filmées dans GestiMarket en français. "
+             "Chacune montre une tâche du quotidien, du début à la fin." if fr else
+             "The same videos as in the software's Help button, filmed in GestiMarket in English. "
+             "Each one shows an everyday task, from start to finish.")
+    return f"""
+<section class="block" id="aide">
+  <div class="wrap">
+    <h2>{titre}</h2>
+    <p class="sub">{texte}</p>
+    <div class="grid">{cartes}</div>
+  </div>
+</section>"""
+
 VIDEOS_EN = [v for v in VIDEOS if video_dispo(v, "en")]
 
 ecrire("/videos/", "Vidéos de GestiMarket : présentation et démos du logiciel de caisse · Eden Dev",
@@ -1235,6 +1268,7 @@ ecrire("/videos/", "Vidéos de GestiMarket : présentation et démos du logiciel
   <p><a class="btn btn-outline" href="{YOUTUBE}" rel="noopener">{ico("play")}Notre chaîne YouTube</a></p>
 </div>
 {"".join(section_video(v, i) for i, v in enumerate(VIDEOS_FR))}
+{section_aide()}
 {bandeau_demo()}""")
 
 ecrire("/en/videos/", "GestiMarket videos: overview and demos of the point-of-sale software · Eden Dev",
@@ -1248,6 +1282,7 @@ ecrire("/en/videos/", "GestiMarket videos: overview and demos of the point-of-sa
   <p><a class="btn btn-outline" href="{YOUTUBE}" rel="noopener">{ico("play")}Our YouTube channel</a></p>
 </div>
 {"".join(section_video(v, i, "en") for i, v in enumerate(VIDEOS_EN))}
+{section_aide("en")}
 <section class="block"><div class="wrap"><div class="cta-band">
     <div><h2>See GestiMarket in your shop</h2><p>Eden Dev shows you GestiMarket with your own products. Message us on WhatsApp.</p></div>
     <div class="btns">
@@ -1561,7 +1596,7 @@ Points clés :
 - [Tarifs]({SITE}/tarifs/): formules, essai gratuit, paiement de l'abonnement.
 - [Fonctionnement]({SITE}/fonctionnement/): appareils, réseau local, sans Internet, sécurité, sauvegardes.
 - [Questions fréquentes]({SITE}/faq/)
-- [Vidéos]({SITE}/videos/): présentation, démo du plan 2D et 3D{", démo restaurant et pâtisserie" if any(v["id"] == "restaurant" for v in VIDEOS_FR) else ""}. En anglais : {SITE}/en/videos/. Chaîne YouTube : {YOUTUBE}
+- [Vidéos]({SITE}/videos/): présentation, démo du plan 2D et 3D{", démo restaurant et pâtisserie" if any(v["id"] == "restaurant" for v in VIDEOS_FR) else ""}, et les 6 vidéos d'aide pas à pas du logiciel (vente, Orange Money, compte client, caisse, produit, localiser un produit). En anglais : {SITE}/en/videos/. Chaîne YouTube : {YOUTUBE}
 - [Télécharger]({SITE}/telecharger/): installateur Windows et application Android, signés par Eden Dev.
 - [Petite boutique]({SITE}/logiciel-caisse-boutique/)
 - [Supérette et supermarché]({SITE}/logiciel-superette-supermarche/)
