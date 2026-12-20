@@ -1141,7 +1141,7 @@ VIDEOS = [
             "a fixture placed, a product put in its slot, the sugar found in 3D with the path from the entrance, then the "
             "sale, the stock going down and the sale on the manager's phone.")},
     {"id": "restaurant", "fichier": "GestiMarket_demo_restaurant.mp4", "affiche": "demo-restaurant.jpg",
-     "duree": None, "date": None,
+     "duree": 93, "date": "2026-12-20T15:00:00Z",
      "fr": ("Démo restaurant et pâtisserie",
             "Le restaurant fictif Le Fleuve : la salle en 3D avec ses fauteuils et ses coins salon, les couverts, la caisse "
             "avec le plat du jour et Orange Money, un gâteau commandé avec acompte, le message WhatsApp au client, le "
