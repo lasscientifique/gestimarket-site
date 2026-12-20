@@ -1121,7 +1121,7 @@ for g in GUIDES:
 # sans elle, la page anglaise montre la version française et le dit.
 VIDEOS = [
     {"id": "presentation", "fichier": "GestiMarket_presentation.mp4", "affiche": "presentation.jpg",
-     "duree": 106, "date": "2026-12-19T18:00:00Z",
+     "duree": 106, "date": "2026-12-19T18:00:00Z", "youtube": "NXK_dGqSahI", "short": "RJcCI9x5aw4",
      "fr": ("Présentation de GestiMarket",
             "La caisse et l'écran client, le paiement en espèces, Orange Money, Moov ou PI-SPI, le ticket, le plan 2D et 3D, "
             "les rôles et les codes PIN, la sauvegarde quotidienne, et les ventes suivies sur le téléphone.",
@@ -1130,7 +1130,7 @@ VIDEOS = [
             "The till and the customer display, payment in cash, Orange Money, Moov or PI-SPI, the receipt, the 2D and 3D plan, "
             "roles and PIN codes, the daily backup, and sales followed on the phone.")},
     {"id": "plan-3d", "fichier": "GestiMarket_demo_3D.mp4", "affiche": "demo-3d.jpg",
-     "duree": SECONDES_3D, "date": "2026-12-19T18:00:00Z",
+     "duree": SECONDES_3D, "date": "2026-12-19T18:00:00Z", "youtube": "pC0Y2Yjk4m8", "short": "v0uMwFN_Zwo",
      "fr": ("Démo du plan 2D et 3D",
             "Une supérette de démonstration : le plan proposé à partir des dimensions, le plan du bâtiment importé et mis "
             "à l'échelle, un meuble posé, un produit rangé dans sa case, le sucre retrouvé en 3D avec le chemin depuis "
@@ -1141,7 +1141,7 @@ VIDEOS = [
             "a fixture placed, a product put in its slot, the sugar found in 3D with the path from the entrance, then the "
             "sale, the stock going down and the sale on the manager's phone.")},
     {"id": "restaurant", "fichier": "GestiMarket_demo_restaurant.mp4", "affiche": "demo-restaurant.jpg",
-     "duree": 93, "date": "2026-12-20T15:00:00Z",
+     "duree": 93, "date": "2026-12-20T15:00:00Z", "youtube": "rOQP9WHT1Cc", "short": "nNWLiCIJbxU",
      "fr": ("Démo restaurant et pâtisserie",
             "Le restaurant fictif Le Fleuve : la salle en 3D avec ses fauteuils et ses coins salon, les couverts, la caisse "
             "avec le plat du jour et Orange Money, un gâteau commandé avec acompte, le message WhatsApp au client, le "
@@ -1205,6 +1205,15 @@ def section_video(v, i, langue="fr"):
     lien = ""
     if langue == "fr" and len(v["fr"]) > 2:
         lien = f'<p><a href="{v["fr"][2]}">{v["fr"][3]}</a></p>'
+    if v.get("youtube"):  # la même vidéo sur la chaîne YouTube (sous-titres en 4 langues) et sa version courte
+        yt = (f'<a href="https://www.youtube.com/watch?v={v["youtube"]}" rel="noopener">'
+              f'{"Watch on YouTube" if langue == "en" else "Regarder sur YouTube"}</a> '
+              + ("(subtitles in French, English, Arabic and Portuguese)" if langue == "en" else
+                 "(sous-titres en français, anglais, arabe et portugais)"))
+        if v.get("short"):
+            yt += (f' · <a href="https://www.youtube.com/shorts/{v["short"]}" rel="noopener">'
+                   f'{"Short version for the phone" if langue == "en" else "Version courte pour le téléphone"}</a>')
+        lien = f"<p>{yt}</p>" + lien
     return f"""
 <section class="block{' band' if i % 2 == 0 else ''}" id="{v['id']}">
   <div class="wrap split">
