@@ -7,6 +7,9 @@ Pages écrites ici : accueil, plan-3d, tarifs, fonctionnement, faq, les 4 pages 
 pays-et-paiements, a-propos, la rubrique guides/ (articles dans outils/guides.py), assistant-ia, et en anglais
 en/ai-assistant ; confidentialite, conditions, en/privacy et en/terms reprennent les textes livrés avec
 l'application (gestimarket-src/gestimarket/docs/conditions, ou le dossier donné par GM_APP_DOCS).
+Demande d'essai gratuit : essai/ et en/trial/, avec leurs conditions conditions-essai/ et en/trial-terms/ (contenu dans
+outils/essai.py ; script assets/essai.js ; les fichiers Word et PDF du dossier essai/ viennent de
+gestion market/fiche_essai/generer_word.py).
 Écrites à la main (seul leur en-tête est remis à jour) : telecharger/. Non touchées : t/, autoriser/ (page d'accord
 de l'assistant IA) et 404.html.
 
@@ -20,12 +23,13 @@ import os
 import re
 from urllib.parse import quote
 
+import essai
 import langues
 from guides import GUIDES, PUBLIE as GUIDES_PUBLIE
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://gestimarket.shop"
-DATE = "2026-12-19"  # dernière mise à jour du contenu (sitemap)
+DATE = "2026-12-21"  # dernière mise à jour du contenu (sitemap)
 WA_NUM = "22397126202"
 TEL = "+22397126202"
 TEL_LISIBLE = "+223 97 12 62 02"
@@ -76,6 +80,7 @@ I = {
     "download": '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
     "chat": '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
     "phone": '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    "clipboard": '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
     "save": '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
 }
 
@@ -115,6 +120,7 @@ def bandeau_demo(titre="Voir GestiMarket dans votre boutique",
     <div><h2>{titre}</h2><p>{texte}</p></div>
     <div class="btns">
       <a class="btn btn-primary" href="{WA_DEMO}" rel="noopener">{ico("chat")}Demander une démonstration</a>
+      <a class="btn btn-outline" href="/essai/">{ico("clipboard")}Demander un essai gratuit</a>
       <a class="btn btn-outline" href="/telecharger/">{ico("download")}Télécharger</a>
     </div></div></div></section>"""
 
@@ -249,6 +255,7 @@ PIED = f"""<footer id="contact">
         WhatsApp et téléphone : <a href="https://wa.me/{WA_NUM}" rel="noopener">{TEL_LISIBLE}</a><br>
         E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a><br>
         <a href="{WA_DEMO}" rel="noopener">Demander une démonstration</a><br>
+        <a href="/essai/">Demander un essai gratuit</a><br>
         <a href="{YOUTUBE}" rel="noopener">Chaîne YouTube GestiMarket</a><br>
         <a href="/a-propos/">À propos d'Eden Dev</a>
       </div>
@@ -280,7 +287,7 @@ PAGES = []  # (chemin, priorité) pour le sitemap
 
 
 def ecrire(chemin, titre, description, corps, *, partage="partage-accueil.jpg", ld=(), fil=None,
-           priorite="0.8", titre_og=None, type_og="website", lang="fr", versions=None):
+           priorite="0.8", titre_og=None, type_og="website", lang="fr", versions=None, tete=""):
     """versions : {"fr": "/chemin/", "en": "/en/chemin/"} pour une page anglaise écrite ici à la main : l'en-tête et le
     pied sont ceux de la page française, traduits ensuite par langues.py (menu de langue et hreflang aussi)."""
     url = SITE + chemin
@@ -318,7 +325,7 @@ def ecrire(chemin, titre, description, corps, *, partage="partage-accueil.jpg", 
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">
+{tete}<script type="application/ld+json">
 {donnees}
 </script>
 </head>
@@ -1546,6 +1553,25 @@ ecrire("/en/terms/", "Terms of use and licence | GestiMarket",
   </div>
 </section>""")
 
+# ───────────────────────────── demande d'essai gratuit (outils/essai.py) ─────────────────────────────
+# Seule page du site qui envoie des données : politique de sécurité stricte (scripts du site seulement, envoi vers la
+# base d'Eden Dev seulement). Les styles en ligne restent permis (pied de page).
+TETE_ESSAI = ("""<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; """
+              """style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://wpuchfnyuyujdflbmqpn.supabase.co; """
+              """form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="stylesheet" href="/assets/essai.css">
+<script src="/assets/essai.js" defer></script>
+""")
+VERSIONS_ESSAI = {"fr": "/essai/", "en": "/en/trial/"}
+VERSIONS_COND_ESSAI = {"fr": "/conditions-essai/", "en": "/en/trial-terms/"}
+for _l, _accueil, _nom in (("fr", ACCUEIL, "Essai gratuit"), ("en", ("Home", "/"), "Free trial")):
+    _t = essai.T[_l]
+    ecrire(_t["chemin"], _t["titre"], _t["description"], essai.page_essai(_l), lang=_l, versions=VERSIONS_ESSAI,
+           priorite="0.8" if _l == "fr" else "0.6", fil=[_accueil, (_nom, _t["chemin"])], tete=TETE_ESSAI)
+    ecrire(_t["chemin_conditions"], _t["cond_titre"], _t["cond_description"], essai.page_conditions(_l), lang=_l,
+           versions=VERSIONS_COND_ESSAI, priorite="0.3",
+           fil=[_accueil, (_nom, _t["chemin"]), (_t["cond_h1"], _t["chemin_conditions"])])
+
 # ───────────────────────────── en-tête de la page Télécharger (écrite à la main) ─────────────────────────────
 tel_page = os.path.join(RACINE, "telecharger", "index.html")
 with open(tel_page, encoding="utf-8") as f:
@@ -1603,6 +1629,7 @@ Points clés :
 - [Accueil]({SITE}/): présentation, captures, vidéo.
 - [Plan 2D et 3D]({SITE}/plan-3d/): créer le plan, relier les produits, retrouver un produit, précision de la localisation, démo en vidéo ({DUREE_3D}).
 - [Tarifs]({SITE}/tarifs/): formules, essai gratuit, paiement de l'abonnement.
+- [Demander un essai gratuit]({SITE}/essai/): demande et questionnaire sur la boutique, pour un essai de 14 jours préparé avec Eden Dev ; [conditions de l'essai]({SITE}/conditions-essai/). En anglais : {SITE}/en/trial/
 - [Fonctionnement]({SITE}/fonctionnement/): appareils, réseau local, sans Internet, sécurité, sauvegardes.
 - [Questions fréquentes]({SITE}/faq/)
 - [Vidéos]({SITE}/videos/): présentation, démo du plan 2D et 3D{", démo restaurant et pâtisserie" if any(v["id"] == "restaurant" for v in VIDEOS_FR) else ""}, et les 6 vidéos d'aide pas à pas du logiciel (vente, Orange Money, compte client, caisse, produit, localiser un produit). En anglais : {SITE}/en/videos/. Chaîne YouTube : {YOUTUBE}

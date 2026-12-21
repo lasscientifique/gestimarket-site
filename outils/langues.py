@@ -61,7 +61,7 @@ GUIDES_EN = {
 }
 # Pages anglaises écrites à la main dans generer_site.py (contenu propre) : seuls l'en-tête et le pied sont traduits.
 EN_A_LA_MAIN = {"/videos/": "/en/videos/", "/assistant-ia/": "/en/ai-assistant/", "/confidentialite/": "/en/privacy/",
-                "/conditions/": "/en/terms/"}
+                "/conditions/": "/en/terms/", "/essai/": "/en/trial/", "/conditions-essai/": "/en/trial-terms/"}
 PAS_TRADUITES = ("/t/", "/autoriser/")
 
 
