@@ -1,6 +1,10 @@
 /* Demande d'essai gratuit (/essai/, /en/trial/) : formulaire en 4 étapes, lisible dès 360 px, imprimable. */
 .essai-tete .lead { font-size: 17px; color: var(--ink); max-width: 720px; margin: 0 0 10px; }
 .essai-tete .essai-points { margin: 10px 0 8px; }
+.essai-wa { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 14px 0 6px; padding: 14px 16px;
+  background: var(--green-soft); border: 1px solid var(--line); border-radius: var(--radius); }
+.essai-wa p { flex: 1 1 260px; margin: 0; font-size: 15px; color: var(--ink); }
+.essai-wa .btn { white-space: nowrap; }
 .essai-tete .papier { font-size: 14.5px; color: var(--muted); margin: 6px 0 0; }
 .essai { padding-bottom: 40px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -29,7 +29,7 @@ from guides import GUIDES, PUBLIE as GUIDES_PUBLIE
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://gestimarket.shop"
-DATE = "2026-12-21"  # dernière mise à jour du contenu (sitemap)
+DATE = "2026-12-22"  # dernière mise à jour du contenu (sitemap)
 WA_NUM = "22397126202"
 TEL = "+22397126202"
 TEL_LISIBLE = "+223 97 12 62 02"

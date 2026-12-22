@@ -382,14 +382,18 @@ T = {
               "appelle pour l'installer avec vous. Environ 10 minutes."),
         points=["14 jours gratuits, sans engagement", "Fonctions de la formule PRO, sur 3 appareils",
                 "Vos données restent sur vos appareils", "Aide d'Eden Dev par WhatsApp, appel vidéo ou visite"],
-        papier="Vous préférez le papier ou WhatsApp ?",
+        wa_texte=("Plus rapide : écrivez ESSAI sur WhatsApp au +223 97 12 62 02. Un robot vous pose une quinzaine de questions, "
+                  "avec des boutons à toucher : environ 4 minutes."),
+        wa_bouton="Remplir sur WhatsApp", wa_mot="ESSAI",
+        wa_affiche="Affiche à imprimer avec le code QR",
+        papier="Vous préférez le papier ?",
         papier_liens='Téléchargez le formulaire <a href="/essai/GestiMarket_demande_essai_questionnaire.docx">Word à remplir</a> ou '
                      '<a href="/essai/GestiMarket_demande_essai_questionnaire.pdf">PDF à imprimer</a>, puis renvoyez-le par '
                      'WhatsApp au <a href="https://wa.me/22397126202" rel="noopener">+223 97 12 62 02</a>.',
         seul=('Vous pouvez aussi <a href="/telecharger/">télécharger GestiMarket</a> et commencer l\'essai seul, tout de suite '
               ': chaque nouvelle installation a 14 jours d\'essai.'),
-        noscript=("Ce formulaire a besoin de JavaScript. Utilisez le formulaire Word ou PDF ci-dessus, ou écrivez-nous sur "
-                  "WhatsApp au +223 97 12 62 02."),
+        noscript=("Ce formulaire a besoin de JavaScript. Écrivez ESSAI sur WhatsApp au +223 97 12 62 02, ou utilisez le "
+                  "formulaire Word ou PDF ci-dessus."),
         etapes=["Vous", "Votre activité", "Votre fonctionnement", "Accord et envoi"],
         etape_titres=["Vous et votre essai", "Votre activité", "Votre fonctionnement", "Conditions de l'essai et accord"],
         etape_aide=["Les champs marqués * sont obligatoires.",
@@ -448,14 +452,18 @@ T = {
               "up with you. About 10 minutes."),
         points=["14 days free, no commitment", "PRO plan features, on 3 devices", "Your data stays on your devices",
                 "Help from Eden Dev by WhatsApp, video call or a visit"],
-        papier="Would you rather use paper or WhatsApp?",
+        wa_texte=("Faster: write TRIAL on WhatsApp to +223 97 12 62 02. A robot asks you about 15 questions, with buttons to "
+                  "tap: about 4 minutes."),
+        wa_bouton="Fill it in on WhatsApp", wa_mot="TRIAL",
+        wa_affiche="Printable poster with the QR code",
+        papier="Would you rather use paper?",
         papier_liens='Download the form as <a href="/essai/GestiMarket_demande_essai_questionnaire.docx">Word</a> or '
                      '<a href="/essai/GestiMarket_demande_essai_questionnaire.pdf">PDF</a> (in French), then send it back by '
                      'WhatsApp to <a href="https://wa.me/22397126202" rel="noopener">+223 97 12 62 02</a>.',
         seul=('You can also <a href="/en/download/">download GestiMarket</a> and start the trial on your own, right away: '
               'every new installation has a 14-day trial.'),
-        noscript=("This form needs JavaScript. Use the Word or PDF form above, or write to us on WhatsApp at "
-                  "+223 97 12 62 02."),
+        noscript=("This form needs JavaScript. Write TRIAL on WhatsApp to +223 97 12 62 02, or use the Word or PDF form "
+                  "above."),
         etapes=["You", "Your business", "How it works", "Agreement"],
         etape_titres=["You and your trial", "Your business", "How your shop works", "Trial terms and agreement"],
         etape_aide=["Fields marked * are required.",
@@ -631,6 +639,10 @@ def page_essai(l):
   <h1>{e(t["h1"])}</h1>
   <p class="lead">{e(t["lead"])}</p>
   <ul class="checks essai-points">{points}</ul>
+  <div class="essai-wa">
+    <p>{e(t["wa_texte"])} <a href="/essai/GestiMarket_affiche_essai_WhatsApp.pdf">{e(t["wa_affiche"])}</a></p>
+    <a class="btn btn-green" href="https://wa.me/22397126202?text={t["wa_mot"]}" rel="noopener">{e(t["wa_bouton"])}</a>
+  </div>
   <p class="papier"><strong>{e(t["papier"])}</strong> {t["papier_liens"]}</p>
   <p class="papier">{t["seul"]}</p>
 </div></section>
