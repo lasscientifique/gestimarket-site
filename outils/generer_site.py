@@ -1250,23 +1250,45 @@ AIDE_VIDEOS = [
     ("produit", "Ajouter un produit", "Add a product"),
     ("localiser", "Localiser un produit et faire la visite", "Locate a product and take the visit"),
 ]
+# Les mêmes vidéos d'aide sur la chaîne YouTube (publiques depuis le 22 décembre 2026) : identifiant de la vidéo
+# française et de la vidéo anglaise, et les deux playlists « Aide GestiMarket » et « GestiMarket help ».
+AIDE_YOUTUBE = {
+    "vente": ("GoZT3o6_LhQ", "znSiZZBaBgw"),
+    "paiement-mobile": ("SiUb69vPegI", "qA8RoTEw21U"),
+    "compte-client": ("Kn7nGl_0Tm8", "7CaUZdByMac"),
+    "caisse": ("g-u7KydTbDQ", "ouJLv7zrCiY"),
+    "produit": ("hsXqQ3gsJiM", "Wb9wj0v8jlU"),
+    "localiser": ("PgAJUNLRatk", "qQUN-UO2O5o"),
+}
+AIDE_PLAYLIST = {"fr": "PLBlWN4j7zXY0", "en": "PLClBkqS-phvE"}
 
 
 def section_aide(langue="fr"):
     fr = langue == "fr"
+
+    def lien_youtube(i):
+        yt = AIDE_YOUTUBE[i][0 if fr else 1]
+        return (f'<p class="aide-yt"><a href="https://www.youtube.com/watch?v={yt}" rel="noopener">'
+                f'{"Regarder sur YouTube" if fr else "Watch on YouTube"}</a></p>')
+
     cartes = "".join(
         f'<figure class="aide-video"><video src="{AIDE}/{i}-{langue}.mp4" controls preload="metadata" playsinline></video>'
-        f'<figcaption>{t_fr if fr else t_en}</figcaption></figure>' for i, t_fr, t_en in AIDE_VIDEOS)
+        f'<figcaption>{t_fr if fr else t_en}</figcaption>{lien_youtube(i)}</figure>' for i, t_fr, t_en in AIDE_VIDEOS)
     titre = "Vidéos d'aide pas à pas" if fr else "Step-by-step help videos"
     texte = ("Les mêmes vidéos que dans le bouton Aide du logiciel, filmées dans GestiMarket en français. "
              "Chacune montre une tâche du quotidien, du début à la fin." if fr else
              "The same videos as in the software's Help button, filmed in GestiMarket in English. "
              "Each one shows an everyday task, from start to finish.")
+    playlist = f'https://www.youtube.com/playlist?list={AIDE_PLAYLIST[langue]}'
+    texte_yt = (f'Elles sont aussi sur YouTube, dans la playlist <a href="{playlist}" rel="noopener">Aide GestiMarket</a>.'
+                if fr else
+                f'They are also on YouTube, in the <a href="{playlist}" rel="noopener">GestiMarket help</a> playlist.')
     return f"""
 <section class="block" id="aide">
   <div class="wrap">
     <h2>{titre}</h2>
     <p class="sub">{texte}</p>
+    <p>{texte_yt}</p>
     <div class="grid">{cartes}</div>
   </div>
 </section>"""
@@ -1632,7 +1654,7 @@ Points clés :
 - [Demander un essai gratuit]({SITE}/essai/): demande et questionnaire sur la boutique, pour un essai de 14 jours préparé avec Eden Dev ; [conditions de l'essai]({SITE}/conditions-essai/). En anglais : {SITE}/en/trial/
 - [Fonctionnement]({SITE}/fonctionnement/): appareils, réseau local, sans Internet, sécurité, sauvegardes.
 - [Questions fréquentes]({SITE}/faq/)
-- [Vidéos]({SITE}/videos/): présentation, démo du plan 2D et 3D{", démo restaurant et pâtisserie" if any(v["id"] == "restaurant" for v in VIDEOS_FR) else ""}, et les 6 vidéos d'aide pas à pas du logiciel (vente, Orange Money, compte client, caisse, produit, localiser un produit). En anglais : {SITE}/en/videos/. Chaîne YouTube : {YOUTUBE}
+- [Vidéos]({SITE}/videos/): présentation, démo du plan 2D et 3D{", démo restaurant et pâtisserie" if any(v["id"] == "restaurant" for v in VIDEOS_FR) else ""}, et les 6 vidéos d'aide pas à pas du logiciel (vente, Orange Money, compte client, caisse, produit, localiser un produit). En anglais : {SITE}/en/videos/. Chaîne YouTube : {YOUTUBE} (vidéos d'aide : https://www.youtube.com/playlist?list={AIDE_PLAYLIST['fr']} en français, https://www.youtube.com/playlist?list={AIDE_PLAYLIST['en']} en anglais)
 - [Télécharger]({SITE}/telecharger/): installateur Windows et application Android, signés par Eden Dev.
 - [Petite boutique]({SITE}/logiciel-caisse-boutique/)
 - [Supérette et supermarché]({SITE}/logiciel-superette-supermarche/)

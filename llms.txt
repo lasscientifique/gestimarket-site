@@ -23,7 +23,7 @@ Points clés :
 - [Demander un essai gratuit](https://gestimarket.shop/essai/): demande et questionnaire sur la boutique, pour un essai de 14 jours préparé avec Eden Dev ; [conditions de l'essai](https://gestimarket.shop/conditions-essai/). En anglais : https://gestimarket.shop/en/trial/
 - [Fonctionnement](https://gestimarket.shop/fonctionnement/): appareils, réseau local, sans Internet, sécurité, sauvegardes.
 - [Questions fréquentes](https://gestimarket.shop/faq/)
-- [Vidéos](https://gestimarket.shop/videos/): présentation, démo du plan 2D et 3D, démo restaurant et pâtisserie, et les 6 vidéos d'aide pas à pas du logiciel (vente, Orange Money, compte client, caisse, produit, localiser un produit). En anglais : https://gestimarket.shop/en/videos/. Chaîne YouTube : https://www.youtube.com/@Gestimarket
+- [Vidéos](https://gestimarket.shop/videos/): présentation, démo du plan 2D et 3D, démo restaurant et pâtisserie, et les 6 vidéos d'aide pas à pas du logiciel (vente, Orange Money, compte client, caisse, produit, localiser un produit). En anglais : https://gestimarket.shop/en/videos/. Chaîne YouTube : https://www.youtube.com/@Gestimarket (vidéos d'aide : https://www.youtube.com/playlist?list=PLBlWN4j7zXY0 en français, https://www.youtube.com/playlist?list=PLClBkqS-phvE en anglais)
 - [Télécharger](https://gestimarket.shop/telecharger/): installateur Windows et application Android, signés par Eden Dev.
 - [Petite boutique](https://gestimarket.shop/logiciel-caisse-boutique/)
 - [Supérette et supermarché](https://gestimarket.shop/logiciel-superette-supermarche/)

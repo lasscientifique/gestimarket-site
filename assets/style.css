@@ -210,3 +210,4 @@ footer .legal { width: 100%; font-size: 13px; margin: 10px 0 0; }
 .aide-video { margin: 0; }
 .aide-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0b1a24; border-radius: 12px; }
 .aide-video figcaption { margin-top: 8px; font-weight: 600; color: var(--ink); }
+.aide-video .aide-yt { margin: 2px 0 0; font-size: .95em; }
