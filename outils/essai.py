@@ -383,7 +383,8 @@ T = {
         points=["14 jours gratuits, sans engagement", "Fonctions de la formule PRO, sur 3 appareils",
                 "Vos données restent sur vos appareils", "Aide d'Eden Dev par WhatsApp, appel vidéo ou visite"],
         wa_texte=("Plus rapide : écrivez ESSAI sur WhatsApp au +223 97 12 62 02. Un robot vous pose une quinzaine de questions, "
-                  "avec des boutons à toucher : environ 4 minutes."),
+                  "avec des boutons à toucher : environ 4 minutes. Écrivez depuis votre téléphone : sur un ordinateur, "
+                  "WhatsApp ne transmet pas toujours le message au robot."),
         wa_bouton="Remplir sur WhatsApp", wa_mot="ESSAI",
         wa_affiche="Affiche à imprimer avec le code QR",
         papier="Vous préférez le papier ?",
@@ -453,7 +454,8 @@ T = {
         points=["14 days free, no commitment", "PRO plan features, on 3 devices", "Your data stays on your devices",
                 "Help from Eden Dev by WhatsApp, video call or a visit"],
         wa_texte=("Faster: write TRIAL on WhatsApp to +223 97 12 62 02. A robot asks you about 15 questions, with buttons to "
-                  "tap: about 4 minutes."),
+                  "tap: about 4 minutes. Write from your phone: on a computer, "
+                  "WhatsApp does not always pass the message to the robot."),
         wa_bouton="Fill it in on WhatsApp", wa_mot="TRIAL",
         wa_affiche="Printable poster with the QR code",
         papier="Would you rather use paper?",
