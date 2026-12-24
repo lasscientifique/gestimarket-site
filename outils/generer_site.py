@@ -1129,7 +1129,7 @@ for g in GUIDES:
 # sans elle, la page anglaise montre la version française et le dit.
 VIDEOS = [
     {"id": "presentation", "fichier": "GestiMarket_presentation.mp4", "affiche": "presentation.jpg",
-     "duree": 106, "date": "2026-12-24T00:30:00Z", "youtube": "NXK_dGqSahI", "short": "RJcCI9x5aw4",
+     "duree": 106, "date": "2026-12-24T00:30:00Z", "youtube": "3HJ6JcpTLW8", "short": "snb9Nim1LLs",
      "fr": ("Présentation de GestiMarket",
             "La caisse et l'écran client, le paiement en espèces, Orange Money, Moov ou PI-SPI, le ticket, le plan 2D et 3D, "
             "les rôles et les codes PIN, la sauvegarde quotidienne, et les ventes suivies sur le téléphone.",
@@ -1138,7 +1138,7 @@ VIDEOS = [
             "The till and the customer display, payment in cash, Orange Money, Moov or PI-SPI, the receipt, the 2D and 3D plan, "
             "roles and PIN codes, the daily backup, and sales followed on the phone.")},
     {"id": "plan-3d", "fichier": "GestiMarket_demo_3D.mp4", "affiche": "demo-3d.jpg",
-     "duree": SECONDES_3D, "date": "2026-12-24T00:30:00Z", "youtube": "pC0Y2Yjk4m8", "short": "v0uMwFN_Zwo",
+     "duree": SECONDES_3D, "date": "2026-12-24T00:30:00Z", "youtube": "O59Kzbm6EQM", "short": "o7RAzfc6J2c",
      "fr": ("Démo du plan 2D et 3D",
             "Une supérette de démonstration : les produits en 3D dans les rayons, avec leur prix, le plan proposé à partir "
             "des dimensions, le plan du bâtiment importé, un produit rangé dans sa case, sa photo transformée en article "
