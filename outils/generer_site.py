@@ -29,7 +29,7 @@ from guides import GUIDES, PUBLIE as GUIDES_PUBLIE
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://gestimarket.shop"
-DATE = "2026-12-22"  # dernière mise à jour du contenu (sitemap)
+DATE = "2026-12-24"  # dernière mise à jour du contenu (sitemap)
 WA_NUM = "22397126202"
 TEL = "+22397126202"
 TEL_LISIBLE = "+223 97 12 62 02"
@@ -40,6 +40,11 @@ MANUEL = "https://github.com/lasscientifique/gestimarket/releases/download/aide/
 MCP_URL = "https://mcp.gestimarket.shop/mcp"  # connecteur de l'assistant IA (0.41)
 APP_DOCS = os.environ.get("GM_APP_DOCS") or os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "gestimarket-src", "gestimarket", "docs", "conditions")
+
+# Assistant boutique (0.44) : ses tarifs ne sont montrés sur la page Tarifs que lorsqu'il est ouvert à toutes les boutiques
+# (Console Eden Dev, « ai_enabled »). Avant, seul ce qu'il fait des données est expliqué. Mêmes chiffres que gm_config.
+# À l'ouverture : mettre True, relancer l'outil (déjà traduit), et revoir la page d'essai (essai.py : « restent »).
+ASSISTANT_OUVERT = False
 
 PRIX = [  # gm_plans (Supabase), FCFA par mois
     ("STARTER", 5000, "1 poste (un PC ou un téléphone)"),
@@ -377,7 +382,7 @@ ecrire("/", "GestiMarket : logiciel de caisse, de stock et plan 3D du magasin ·
     <div class="grid">
       {carte("map", "Le plan 2D et 3D", "Dessinez la boutique ou partez du plan du bâtiment. Chaque meuble connaît ses produits, leur stock et leurs ventes.", "/plan-3d/")}
       {carte("search", "« Où est ce produit ? »", "Tapez un nom ou scannez un code : GestiMarket montre le meuble, l'étage du meuble et la case.", "/plan-3d/#retrouver")}
-      {carte("wifi", "Dans la boutique, sans Internet", "PC, téléphones et tablettes travaillent ensemble sur le Wi-Fi de la boutique. Vos données restent chez vous.", "/fonctionnement/")}
+      {carte("wifi", "Dans la boutique, sans Internet", "PC, téléphones et tablettes travaillent ensemble sur le Wi-Fi de la boutique. Vos données sont gardées chez vous.", "/fonctionnement/")}
       {carte("devices", "PC, téléphone, tablette, TV", "La caisse sur le PC ou le téléphone, l'écran client sur une TV Android, le propriétaire sur son téléphone.", "/fonctionnement/#appareils")}
     </div>
   </div>
@@ -603,6 +608,18 @@ for nom, prix, items, best in [
         + f'<h3>{nom}</h3><div class="amount">{fcfa(prix)} <small>/ mois</small></div>'
         + "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>")
 
+TARIF_ASSISTANT = f"""<h2 id="assistant">Assistant boutique</h2>
+    <p>Dans GestiMarket, l'assistant prépare un panier, des fiches produits d'après leurs photos, une réception d'après la photo d'une facture, une étagère ou le plan de la boutique. Vous vérifiez et vous validez. Il est facultatif, et il lui faut Internet.</p>
+    <div class="tablewrap"><table class="t">
+      <tr><th>Demande</th><th>Crédits</th></tr>
+      <tr><td>Une question ou un panier</td><td>1</td></tr>
+      <tr><td>Des produits ou une étagère en photo</td><td>4</td></tr>
+      <tr><td>Une facture en photo ou le plan de la boutique</td><td>8</td></tr>
+    </table></div>
+    {coches(["<strong>Inclus chaque mois</strong> : 100 crédits avec PRO, 400 avec BUSINESS. Pendant l'essai gratuit : 20 crédits, une seule fois.",
+             "<strong>Recharges</strong> : 40 crédits pour 1 000 FCFA, 110 pour 2 500 FCFA, 240 pour 5 000 FCFA, valables 12 mois.",
+             "<strong>Une demande ratée ne coûte rien.</strong>"])}
+"""
 ecrire("/tarifs/", "Tarifs GestiMarket : STARTER 5 000, PRO 18 000, BUSINESS 50 000 FCFA par mois",
        "Prix de GestiMarket, logiciel de caisse et de stock : STARTER 5 000 FCFA, PRO 18 000 FCFA, BUSINESS 50 000 FCFA "
        "par mois. 14 jours d'essai gratuit, téléchargement gratuit, sans frais de mise en place.",
@@ -630,6 +647,7 @@ ecrire("/tarifs/", "Tarifs GestiMarket : STARTER 5 000, PRO 18 000, BUSINESS 50 
              "<strong>PI-SPI (BCEAO)</strong> : depuis l'application de n'importe quelle banque ou portefeuille de l'UEMOA."])}
     <p class="muted">La licence est ensuite vérifiée sur le poste, sans Internet.</p>
 
+    {TARIF_ASSISTANT if ASSISTANT_OUVERT else ""}
     <h2>Quelle formule choisir ?</h2>
     <div class="tablewrap"><table class="t">
       <tr><th>Votre boutique</th><th>Formule</th></tr>
@@ -772,9 +790,13 @@ ecrire("/fonctionnement/", "Comment fonctionne GestiMarket : sans Internet, rés
              "Une alerte s'affiche si aucune sauvegarde n'a réussi depuis 48 heures.",
              "<strong>Protection par mot de passe</strong> au choix : chaque copie est chiffrée, illisible sans ce mot de passe, même perdue avec une clé USB.",
              "<strong>Restauration</strong> en quelques étapes, avec le code PIN de l'administrateur. Les données actuelles sont d'abord mises de côté. Elle sert aussi à changer de téléphone ou à passer du téléphone au PC."])}
-    <h2 id="donnees">Vos données restent chez vous</h2>
-    <p>Les ventes, produits, stocks et clients sont enregistrés dans la boutique (sur l'appareil serveur : PC, tablette ou téléphone), jamais chez Eden Dev. Seuls le compte de la boutique (e-mail, nom, pays, ville) et la licence passent par Internet.</p>
-    <p>Si vous activez l'<a href="/assistant-ia/">assistant IA</a> (PRO et BUSINESS), les chiffres que vous lui demandez passent par la passerelle d'Eden Dev sans y être gardés, puis partent chez l'assistant choisi (Claude, ChatGPT…). Détails : <a href="/confidentialite/">données personnelles</a>.</p>
+    <h2 id="donnees">Vos données sont gardées chez vous</h2>
+    <p>Les ventes, produits, stocks et clients sont enregistrés dans la boutique (sur l'appareil serveur : PC, tablette ou téléphone), jamais chez Eden Dev. Le compte de la boutique (e-mail, nom, pays, ville) et la licence passent par Internet.</p>
+    <p>Les deux assistants IA sont facultatifs et désactivés au départ. Seul le propriétaire peut les activer :</p>
+    {coches([
+"<strong>Connexion à Claude et ChatGPT</strong> (<a href=\"/assistant-ia/\">assistant IA</a>, PRO et BUSINESS) : les chiffres demandés passent par la passerelle d'Eden Dev sans y être gardés, puis partent chez l'assistant choisi.",
+             "<strong>Assistant boutique</strong>, dans GestiMarket" + ("" if ASSISTANT_OUVERT else " (pas encore ouvert à toutes les boutiques)") + " : la demande, ses photos et les seules fiches ou les seuls totaux utiles passent par Eden Dev sans y être gardés, puis sont traités par Claude, de la société américaine Anthropic, qui peut les garder jusqu'à 30 jours pour la sécurité. GestiMarket n'envoie ni les codes PIN, ni les noms, téléphones et dettes des clients."])}
+    <p>Détails : <a href="/confidentialite/">données personnelles</a>.</p>
   </div>
 </section>
 {bandeau_demo()}""")
@@ -798,7 +820,7 @@ FAQ = [
     ("Que se passe-t-il à la fin de l'abonnement ?",
      "GestiMarket prévient 7, 3 et 1 jours avant. Ensuite il passe en lecture seule : les données restent consultables, les ventes sont bloquées jusqu'au paiement. Rien n'est perdu."),
     ("Où sont enregistrées mes données ?",
-     "Dans la boutique, sur le PC ou le téléphone serveur, jamais chez Eden Dev. Seuls le compte de la boutique (e-mail, nom, pays, ville) et la licence passent par Internet."),
+     "Dans la boutique, sur l'appareil serveur (PC, tablette ou téléphone), jamais chez Eden Dev. Le compte de la boutique (e-mail, nom, pays, ville) et la licence passent par Internet. Si le propriétaire active un assistant IA, ce qu'il faut pour répondre passe aussi par Internet, sans être gardé chez Eden Dev."),
     ("Comment sont faites les sauvegardes ?",
      "Une copie automatique chaque jour, vérifiée, dans le dossier de votre choix (clé USB, disque externe, Google Drive). Elle peut être protégée par un mot de passe (copie chiffrée). Une alerte s'affiche si aucune sauvegarde n'a réussi depuis 48 heures."),
     ("Comment retrouver un produit dans le magasin ?",
@@ -1016,7 +1038,8 @@ ETAPES = [
                        "Le site gestimarket.shop et l'application Android signée par Eden Dev (0.37)",
                        "Versions du plan du magasin (0.38)",
                        "Plan pour restaurants, pâtisseries et bars, et commandes à l'avance avec acompte (0.39 et 0.40)",
-                       "Assistant IA : posez vos questions sur la boutique à Claude ou ChatGPT, en lecture seule (0.41)"]),
+                       "Assistant IA : posez vos questions sur la boutique à Claude ou ChatGPT, en lecture seule (0.41)",
+                       "Produits en 3D dans les rayons, d'après leur photo (0.43), puis gâteaux, plats et tables dressées en 3D (0.45)"]),
 ]
 ecrire("/a-propos/", "À propos d'Eden Dev, l'éditeur malien de GestiMarket",
        "Eden Dev est l'éditeur malien de GestiMarket, logiciel de caisse, de stock et de plan 3D du magasin pour les commerces "
@@ -1033,7 +1056,7 @@ ecrire("/a-propos/", "À propos d'Eden Dev, l'éditeur malien de GestiMarket",
     <h2>Pourquoi GestiMarket</h2>
     <p>Beaucoup de commerces tiennent encore leurs ventes, leur stock et leurs crédits dans des cahiers, avec des coupures d'Internet fréquentes et des clients qui paient de plus en plus par téléphone. GestiMarket est pensé pour ces conditions : il marche sans Internet, sur un simple téléphone Android comme sur un PC, et il connaît le mobile money de la région.</p>
     <h2>Nos engagements</h2>
-    {coches(["<strong>Vos données restent dans la boutique</strong>, sur votre PC, votre tablette ou votre téléphone, jamais gardées chez Eden Dev.",
+    {coches(["<strong>Vos données sont gardées dans la boutique</strong>, sur votre PC, votre tablette ou votre téléphone, jamais chez Eden Dev. Un assistant IA, si vous l'activez, reçoit seulement ce qu'il faut pour répondre.",
              "<strong>La boutique ne s'arrête pas</strong> quand Internet coupe.",
              "<strong>Des logiciels signés</strong> par Eden Dev, et des mises à jour vérifiées avant d'être installées.",
              "<strong>Des prix publics</strong>, en francs CFA, sans frais de mise en place.",
@@ -1641,7 +1664,7 @@ Points clés :
 - Paiements en caisse : espèces, Orange Money, Wave, Moov, QR code PI-SPI (BCEAO), carte, compte client, bonus de fidélité.
 - Stock : alertes de rupture et de péremption, inventaire, réceptions fournisseurs (prix d'achat moyen), vente au carton ou à l'unité, déclinaisons (couleur, taille…).
 - Plan 2D et 3D du magasin : meubles à leurs dimensions, plan du bâtiment en fond, générateur de plan. Chaque produit est rangé dans un meuble, à un étage du meuble et dans une case. La recherche « Où est ce produit ? » montre le meuble sur le plan, en 3D avec le chemin, ou en visite guidée.
-- Fonctionnement local : un appareil (PC, tablette ou téléphone) est le serveur de la boutique et garde les données ; les autres caisses s'y relient par le Wi-Fi ou le partage de connexion d'un téléphone, sans Internet. Les données restent dans la boutique, jamais chez Eden Dev.
+- Fonctionnement local : un appareil (PC, tablette ou téléphone) est le serveur de la boutique et garde les données ; les autres caisses s'y relient par le Wi-Fi ou le partage de connexion d'un téléphone, sans Internet. Les données sont gardées dans la boutique, jamais chez Eden Dev ; un assistant IA, s'il est activé par le propriétaire, reçoit seulement ce qu'il faut pour répondre.
 - Assistant IA (0.41, formules PRO et BUSINESS, désactivé au départ) : connecteur MCP {MCP_URL} pour Claude, ChatGPT et les autres assistants. En lecture seule : ventes, meilleures ventes, alertes de stock, recherche de produit avec sa place dans le magasin, dettes et relevés des clients (nom et montants seulement), commandes à retirer, caisses. Connexion par le compte GestiMarket du propriétaire ; l'appareil serveur de la boutique répond lui-même, la passerelle d'Eden Dev ne garde rien.
 - Sécurité : rôles (administrateur, gestionnaire, caissier), codes PIN, journal d'activité, sauvegarde automatique quotidienne, copies chiffrées par mot de passe, restauration.
 - Langues du logiciel : français et anglais. Le site existe en français, en anglais (https://gestimarket.shop/en/), en arabe (https://gestimarket.shop/ar/) et en portugais (https://gestimarket.shop/pt/).

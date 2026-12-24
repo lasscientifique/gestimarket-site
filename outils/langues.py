@@ -415,6 +415,19 @@ def note(texte, langue):
     return texte.replace("<main>", f'<main>\n<p class="note-langue wrap">{html.escape(n)}</p>', 1)
 
 
+def nombres_rtl(texte):
+    """Dans une page écrite de droite à gauche, « 5 000 » s'affiche « 000 5 » et le numéro de téléphone est inversé.
+    Une espace insécable garde les groupes de chiffres dans l'ordre ; le numéro est isolé (<bdi dir="ltr">).
+    Seul le texte affiché change : ni les balises, ni les scripts (JSON-LD)."""
+    def un(m):
+        t = m.group(0)
+        if t.startswith("<"):
+            return t
+        t = re.sub(r"(?<=\d) (?=\d{3}(?!\d| \d\d(?!\d)))", "\u00a0", t)
+        return re.sub(r"\+223(?: \d\d){4}", lambda n: f'<bdi dir="ltr">{n.group(0).replace(" ", chr(0xa0))}</bdi>', t)
+    return re.sub(r"<(script|style|title)\b.*?</\1>|<[^>]+>|[^<]+", un, texte, flags=re.S)
+
+
 # ───────────────────────────── tout le site ─────────────────────────────
 def lire(chemin):
     return open(os.path.join(RACINE, chemin.strip("/"), "index.html"), encoding="utf-8").read()
@@ -452,7 +465,8 @@ def generer(pages, langues=("en", "ar", "pt")):
             if len(tr.manquants) > avant:
                 sautees.append(c_fr)
                 continue
-            ecrire_page(c_l, note(texte, l))
+            texte = note(texte, l)
+            ecrire_page(c_l, nombres_rtl(texte) if LANGUES[l].get("rtl") else texte)
             publiees[l].add(c_fr)
             ajoutees.append((c_l, prio.get(c_fr, "0.5")))
         a_faire = os.path.join(TRAD, f"a_traduire_{l}.json")

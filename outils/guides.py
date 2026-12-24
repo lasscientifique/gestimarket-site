@@ -374,7 +374,7 @@ GUIDES = [
   <tr><td>Crédit</td><td>Plafond par client, versements, fonds déposés, relevé de compte.</td></tr>
   <tr><td>Stock</td><td>Alertes de rupture et de péremption, carton et unité, couleurs et tailles, inventaire, réceptions fournisseurs.</td></tr>
   <tr><td>Personnel</td><td>Rôles (administrateur, gestionnaire, caissier), codes PIN, journal d'activité.</td></tr>
-  <tr><td>Données</td><td>Dans la boutique, jamais chez Eden Dev. Sauvegarde automatique chaque jour, chiffrée au choix.</td></tr>
+  <tr><td>Données</td><td>Gardées dans la boutique, jamais chez Eden Dev. Sauvegarde automatique chaque jour, chiffrée au choix.</td></tr>
   <tr><td>Prix</td><td>STARTER 5 000, PRO 18 000, BUSINESS 50 000 FCFA par mois. Téléchargement gratuit, pas de frais de mise en place, 14 jours d'essai.</td></tr>
   <tr><td>Fin d'abonnement</td><td>Lecture seule : les données restent consultables, rien n'est perdu.</td></tr>
   <tr><td>Aide</td><td>Eden Dev, au Mali : WhatsApp, téléphone, e-mail, manuel en PDF. En français et en anglais.</td></tr>
