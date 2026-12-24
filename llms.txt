@@ -18,7 +18,7 @@ Points clés :
 ## Pages
 
 - [Accueil](https://gestimarket.shop/): présentation, captures, vidéo.
-- [Plan 2D et 3D](https://gestimarket.shop/plan-3d/): créer le plan, relier les produits, retrouver un produit, précision de la localisation, démo en vidéo (1 min 41).
+- [Plan 2D et 3D](https://gestimarket.shop/plan-3d/): créer le plan, relier les produits, retrouver un produit, précision de la localisation, démo en vidéo (1 min 38).
 - [Tarifs](https://gestimarket.shop/tarifs/): formules, essai gratuit, paiement de l'abonnement.
 - [Demander un essai gratuit](https://gestimarket.shop/essai/): demande et questionnaire sur la boutique, pour un essai de 14 jours préparé avec Eden Dev ; [conditions de l'essai](https://gestimarket.shop/conditions-essai/). En anglais : https://gestimarket.shop/en/trial/
 - [Fonctionnement](https://gestimarket.shop/fonctionnement/): appareils, réseau local, sans Internet, sécurité, sauvegardes.

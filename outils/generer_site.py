@@ -191,23 +191,23 @@ VIDEO = {
     "description": "La caisse, l'écran client, le plan 3D et la recherche d'un produit dans GestiMarket, en moins de 2 minutes.",
     "thumbnailUrl": f"{SITE}/video/presentation.jpg",
     "contentUrl": f"{SITE}/video/GestiMarket_presentation.mp4",
-    "uploadDate": "2026-12-05T20:38:50Z",
+    "uploadDate": "2026-12-24T00:30:00Z",
     "duration": "PT1M46S",
     "inLanguage": "fr",
     "publisher": {"@id": ORG["@id"]},
 }
-SECONDES_3D = 101  # durée de la démo 3D en ligne (voix de Tony, avec le plan importé), mise à jour à chaque nouvelle version
+SECONDES_3D = 98  # durée de la démo 3D en ligne (voix de Tony, avec les produits en 3D de la 0.43), mise à jour à chaque nouvelle version
 DUREE_3D = f"{SECONDES_3D // 60} min {SECONDES_3D % 60:02d}"
 VIDEO_3D = {
     "@type": "VideoObject",
     "name": "Démo du plan 3D de GestiMarket",
-    "description": "Une supérette de démonstration : le plan généré à partir des dimensions, le plan du bâtiment importé "
-                   "et mis à l'échelle, un meuble posé, un produit rangé dans sa case, le sucre retrouvé en 3D avec le "
-                   "chemin depuis l'entrée, puis la vente à la caisse, le stock qui baisse et la vente sur le téléphone "
-                   "du gérant, par le Wi-Fi de la boutique.",
+    "description": "Une supérette de démonstration : les produits en 3D dans les rayons, le plan généré à partir des "
+                   "dimensions, le plan du bâtiment importé et mis à l'échelle, un produit rangé dans sa case, sa photo "
+                   "transformée en article en 3D, le sucre retrouvé avec le chemin depuis l'entrée, puis la vente à la "
+                   "caisse, le stock qui baisse et la vente sur le téléphone du gérant, par le Wi-Fi de la boutique.",
     "thumbnailUrl": f"{SITE}/video/demo-3d.jpg",
     "contentUrl": f"{SITE}/video/GestiMarket_demo_3D.mp4",
-    "uploadDate": "2026-12-19T18:00:00Z",
+    "uploadDate": "2026-12-24T00:30:00Z",
     "duration": f"PT{SECONDES_3D // 60}M{SECONDES_3D % 60}S",
     "inLanguage": "fr",
     "publisher": {"@id": ORG["@id"]},
@@ -504,11 +504,12 @@ ecrire("/plan-3d/", "Plan 2D et 3D du magasin et localisation des produits · Ge
     <div>
       <h2>La démo en vidéo</h2>
       <p class="sub">Une supérette de démonstration, en {DUREE_3D} :</p>
-      {coches(["le plan proposé à partir des dimensions de la salle ;",
+      {coches(["les produits en 3D dans les rayons, à la bonne taille et avec leur prix ;",
+               "le plan proposé à partir des dimensions de la salle ;",
                "le plan du bâtiment importé (photo ou PDF) et mis à l'échelle avec une mesure connue ;",
                "un meuble ajouté puis glissé à sa place ;",
-               "un produit rangé dans sa case ;",
-               "le sucre retrouvé en 3D, avec le chemin depuis l'entrée ;",
+               "un produit rangé dans sa case, et sa photo transformée en article en 3D ;",
+               "le sucre retrouvé en 3D, avec le chemin depuis l'entrée, puis l'article qui sort de l'étagère ;",
                "la vente à la caisse, le stock qui baisse, et la vente déjà sur le téléphone du gérant, par le Wi-Fi de la boutique."])}
       <p><a href="/videos/">Toutes les vidéos de GestiMarket</a></p>
     </div>
@@ -1128,7 +1129,7 @@ for g in GUIDES:
 # sans elle, la page anglaise montre la version française et le dit.
 VIDEOS = [
     {"id": "presentation", "fichier": "GestiMarket_presentation.mp4", "affiche": "presentation.jpg",
-     "duree": 106, "date": "2026-12-19T18:00:00Z", "youtube": "NXK_dGqSahI", "short": "RJcCI9x5aw4",
+     "duree": 106, "date": "2026-12-24T00:30:00Z", "youtube": "NXK_dGqSahI", "short": "RJcCI9x5aw4",
      "fr": ("Présentation de GestiMarket",
             "La caisse et l'écran client, le paiement en espèces, Orange Money, Moov ou PI-SPI, le ticket, le plan 2D et 3D, "
             "les rôles et les codes PIN, la sauvegarde quotidienne, et les ventes suivies sur le téléphone.",
@@ -1137,16 +1138,17 @@ VIDEOS = [
             "The till and the customer display, payment in cash, Orange Money, Moov or PI-SPI, the receipt, the 2D and 3D plan, "
             "roles and PIN codes, the daily backup, and sales followed on the phone.")},
     {"id": "plan-3d", "fichier": "GestiMarket_demo_3D.mp4", "affiche": "demo-3d.jpg",
-     "duree": SECONDES_3D, "date": "2026-12-19T18:00:00Z", "youtube": "pC0Y2Yjk4m8", "short": "v0uMwFN_Zwo",
+     "duree": SECONDES_3D, "date": "2026-12-24T00:30:00Z", "youtube": "pC0Y2Yjk4m8", "short": "v0uMwFN_Zwo",
      "fr": ("Démo du plan 2D et 3D",
-            "Une supérette de démonstration : le plan proposé à partir des dimensions, le plan du bâtiment importé et mis "
-            "à l'échelle, un meuble posé, un produit rangé dans sa case, le sucre retrouvé en 3D avec le chemin depuis "
-            "l'entrée, puis la vente, le stock qui baisse et la vente sur le téléphone du gérant.",
+            "Une supérette de démonstration : les produits en 3D dans les rayons, avec leur prix, le plan proposé à partir "
+            "des dimensions, le plan du bâtiment importé, un produit rangé dans sa case, sa photo transformée en article "
+            "en 3D, le sucre retrouvé avec le chemin depuis l'entrée, puis la vente, le stock qui baisse et la vente sur "
+            "le téléphone du gérant.",
             "/plan-3d/", "Le plan 2D et 3D"),
      "en": ("2D and 3D plan demo",
-            "A demonstration mini-market: the plan suggested from the room size, the building plan imported and scaled, "
-            "a fixture placed, a product put in its slot, the sugar found in 3D with the path from the entrance, then the "
-            "sale, the stock going down and the sale on the manager's phone.")},
+            "A demonstration mini-market: the products in 3D on the shelves, with their prices, the plan suggested from the "
+            "room size, the building plan imported, a product put in its slot, its photo turned into a 3D item, the sugar "
+            "found with the path from the entrance, then the sale, the stock going down and the sale on the manager's phone.")},
     {"id": "restaurant", "fichier": "GestiMarket_demo_restaurant.mp4", "affiche": "demo-restaurant.jpg",
      "duree": 93, "date": "2026-12-20T15:00:00Z", "youtube": "rOQP9WHT1Cc", "short": "nNWLiCIJbxU",
      "fr": ("Démo restaurant et pâtisserie",
