@@ -1430,7 +1430,7 @@ ecrire("/assistant-ia/", "Assistant IA : vos chiffres de boutique dans Claude ou
              "Lire la boutique quand son appareil serveur est éteint ou sans Internet."])}
     <h2>Mettre en marche, en 3 étapes</h2>
     <h3>1. Dans GestiMarket</h3>
-    <p>Sur l'appareil serveur de la boutique, avec le compte administrateur : <strong>Paramètres → Réseau & mobile → Assistant IA</strong>. Cochez « Autoriser un assistant IA à lire la boutique », choisissez ce qu'il peut voir, puis enregistrez. L'accès depuis Internet doit être en marche.</p>
+    <p>Sur l'appareil serveur de la boutique, avec le compte administrateur : <strong>Paramètres → Réseau & mobile → Connexion à Claude et ChatGPT</strong> (« Assistant IA » avant la version 0.44). Cochez « Autoriser un assistant IA à lire la boutique », choisissez ce qu'il peut voir, puis enregistrez. L'accès depuis Internet doit être en marche.</p>
     <h3>2. Dans votre assistant</h3>
     <p><strong>Claude</strong> (claude.ai ou application) : GestiMarket est dans le <strong>répertoire des connecteurs de Claude</strong>. Ouvrez <a href="https://claude.ai/directory/gestimarket" rel="noopener">claude.ai/directory/gestimarket</a> (ou Répertoire, puis cherchez « GestiMarket »), puis cliquez « Connecter ».</p>
     <p>Sinon, ajoutez-le comme connecteur personnalisé (Paramètres → Connecteurs → Ajouter → connecteur personnalisé). Nom : GestiMarket. Adresse :</p>
@@ -1486,7 +1486,7 @@ ecrire("/en/ai-assistant/", "AI assistant: your shop's figures in Claude or Chat
              "Read the shop when its server device is off or offline."])}
     <h2>Set it up in 3 steps</h2>
     <h3>1. In GestiMarket</h3>
-    <p>On the shop's server device, with the administrator account: <strong>Settings → Network & mobile → AI assistant</strong>. Tick “Allow an AI assistant to read the shop”, choose what it can see, then save. Internet access must be running.</p>
+    <p>On the shop's server device, with the administrator account: <strong>Settings → Network & mobile → Connection to Claude and ChatGPT</strong> (“AI assistant” before version 0.44). Tick “Allow an AI assistant to read the shop”, choose what it can see, then save. Internet access must be running.</p>
     <h3>2. In your assistant</h3>
     <p><strong>Claude</strong> (claude.ai or app): GestiMarket is in <strong>Claude's connector directory</strong>. Open <a href="https://claude.ai/directory/gestimarket" rel="noopener">claude.ai/directory/gestimarket</a> (or Directory, then search for “GestiMarket”), then click “Connect”.</p>
     <p>Otherwise, add it as a custom connector (Settings → Connectors → Add → custom connector). Name: GestiMarket. URL:</p>
