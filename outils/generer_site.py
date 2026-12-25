@@ -1173,7 +1173,7 @@ VIDEOS = [
             "room size, the building plan imported, a product put in its slot, its photo turned into a 3D item, the sugar "
             "found with the path from the entrance, then the sale, the stock going down and the sale on the manager's phone.")},
     {"id": "restaurant", "fichier": "GestiMarket_demo_restaurant.mp4", "affiche": "demo-restaurant.jpg",
-     "duree": 96, "date": "2026-12-25T00:45:00Z", "youtube": "rOQP9WHT1Cc", "short": "nNWLiCIJbxU",
+     "duree": 96, "date": "2026-12-25T00:45:00Z", "youtube": "qzZpedeT2pE", "short": "YSlhWVuURLY",
      "fr": ("Démo restaurant et pâtisserie",
             "Le restaurant fictif Le Fleuve : la salle en 3D avec ses tables dressées, ses fauteuils et ses coins salon, la "
             "vitrine à gâteaux et l'étagère à pains, les couverts, la caisse avec le plat du jour et Orange Money, un gâteau "
