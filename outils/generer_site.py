@@ -170,7 +170,7 @@ APP = {
     "downloadUrl": f"{SITE}/telecharger/",
     "image": f"{SITE}/assets/img/plan-3d-magasin.jpg",
     "screenshot": [f"{SITE}/assets/img/{x}" for x in
-                   ("plan-3d-magasin.jpg", "localiser-produit.jpg", "caisse.jpg", "ecran-client.jpg")],
+                   ("plan-3d-magasin.jpg", "localiser-produit.jpg", "caisse.jpg", "ecran-client.jpg", "benefice.jpg")],
     "featureList": [
         "Caisse rapide avec douchette ou caméra du téléphone",
         "Espèces, Orange Money, Wave, Moov, QR code PI-SPI",
@@ -179,6 +179,7 @@ APP = {
         "Recherche d'un produit sur le plan : meuble, étage du meuble et case",
         "Plusieurs caisses sur le Wi-Fi de la boutique, sans Internet",
         "Comptes clients, crédit plafonné, fidélité",
+        "Dépenses, dettes aux fournisseurs et bénéfice net de la boutique",
         "Rôles, codes PIN, journal d'activité, sauvegardes chiffrées",
     ],
     "author": {"@id": ORG["@id"]},
@@ -352,6 +353,8 @@ def ecrire(chemin, titre, description, corps, *, partage="partage-accueil.jpg", 
 
 
 ACCUEIL = ("Accueil", "/")
+# Captures de « L'argent de la boutique » (0.48) : vrai logiciel, boutique d'exemple (e2e/captures-argent.mjs).
+DIM_BENEFICE = DIM_DEPENSES = DIM_FOURNISSEUR = (1400, 860)
 
 # ───────────────────────────── accueil ─────────────────────────────
 ecrire("/", "GestiMarket : logiciel de caisse, de stock et plan 3D du magasin · Eden Dev",
@@ -414,13 +417,29 @@ ecrire("/", "GestiMarket : logiciel de caisse, de stock et plan 3D du magasin ·
       {carte("users", "Clients, crédit et fidélité", "Compte client avec avance ou dette plafonnée, carte de fidélité et bonus, prix de gros pour les grossistes.")}
       {carte("wifi", "Plusieurs caisses, sans Internet", "PC, tablettes et téléphones travaillent ensemble sur le Wi-Fi de la boutique. Les ventes continuent quand Internet est coupé.")}
       {carte("map", "Votre boutique en 2D et en 3D", "Dessinez vos rayons, retrouvez un produit en une seconde, voyez le stock et les ventes de chaque meuble.")}
-      {carte("chart", "Comptes clairs", "Chiffre d'affaires, marges, créances, rapports X et Z : vous savez à tout moment où en est la boutique.")}
+      {carte("chart", "Comptes clairs", "Ventes, marge, dépenses, dettes, bénéfice du mois, rapports X et Z : vous savez à tout moment où en est la boutique.")}
       {carte("shield", "Sûr", "Chaque employé a son identifiant et son PIN, remises et retours validés par un responsable, sauvegardes protégées.")}
     </div>
   </div>
 </section>
 
-<section class="block band">
+<section class="block band" id="benefice">
+  <div class="wrap split">
+    <div>
+      <h2>Ce qu'il vous reste vraiment</h2>
+      <p class="sub">Vendre beaucoup ne suffit pas. GestiMarket retire le prix des marchandises, les pertes et les dépenses, et vous montre le bénéfice du mois.</p>
+      {coches(["<strong>Dépenses</strong> : loyer, salaires, électricité, transport… avec la photo du reçu. Un loyer payé trois mois d'avance est réparti sur trois mois.",
+               "<strong>Dettes aux fournisseurs</strong> : ce qui est payé, ce qui reste et la date à payer. Le tableau de bord vous prévient.",
+               "<strong>Bénéfice net</strong> par mois ou par année, à imprimer ou à exporter vers Excel. Un encadré dit ce qui manque pour que le chiffre soit juste.",
+               "<strong>Privé</strong> : seul l'administrateur voit les salaires et le bénéfice."])}
+      <p>Compris dans STARTER, PRO et BUSINESS. <a href="/tarifs/">Voir les tarifs</a></p>
+      <p class="muted">Ces chiffres aident à gérer la boutique. Ils ne remplacent pas la comptabilité demandée par les impôts.</p>
+    </div>
+    {capture("benefice.jpg", "Rapport de bénéfice dans GestiMarket : bénéfice net du mois, marge brute, dépenses et détail du calcul", "Le bénéfice du mois et son calcul, avec une boutique d'exemple.", *DIM_BENEFICE)}
+  </div>
+</section>
+
+<section class="block">
   <div class="wrap">
     <h2>GestiMarket en images</h2>
     <p class="sub">De vraies captures de l'application, avec une boutique de démonstration.</p>
@@ -437,15 +456,15 @@ ecrire("/", "GestiMarket : logiciel de caisse, de stock et plan 3D du magasin ·
   </div>
 </section>
 
-<section class="block">
+<section class="block band">
   <div class="wrap">
     <h2>Pour votre commerce</h2>
     <p class="sub">GestiMarket s'adapte à la taille et au métier de la boutique.</p>
     <div class="grid">
-      {carte("store", "Petite boutique", "Une caisse simple sur un téléphone ou un PC, le suivi des ventes, des sorties de caisse et du stock.", SEGMENTS[0][0])}
+      {carte("store", "Petite boutique", "Une caisse simple sur un téléphone ou un PC, le suivi des ventes, du stock, des dépenses et du bénéfice.", SEGMENTS[0][0])}
       {carte("cart", "Supérette et supermarché", "Plusieurs caisses, l'écran client, les rayons sur le plan, la localisation des produits et l'inventaire.", SEGMENTS[1][0])}
       {carte("tag", "Magasin spécialisé", "Recherche rapide, références, couleurs et tailles, emplacements en rayon et en réserve.", SEGMENTS[2][0])}
-      {carte("truck", "Dépôt et grossiste", "Racks et palettes sur le plan, réceptions fournisseurs, inventaire et prix de gros.", SEGMENTS[3][0])}
+      {carte("truck", "Dépôt et grossiste", "Racks et palettes sur le plan, réceptions, comptes des fournisseurs, inventaire et prix de gros.", SEGMENTS[3][0])}
       {carte("utensils", "Restaurant et pâtisserie", "Commandes à l'avance avec acompte, fiche de préparation, plan de la salle avec ses tables et ses couverts.", SEGMENTS[4][0])}
     </div>
     <h2 style="margin-top:34px">Guides pratiques</h2>
@@ -457,7 +476,7 @@ ecrire("/", "GestiMarket : logiciel de caisse, de stock et plan 3D du magasin ·
   </div>
 </section>
 
-<section class="block band" id="video">
+<section class="block" id="video">
   <div class="wrap split">
     <div>
       <h2>La présentation en vidéo</h2>
@@ -470,7 +489,7 @@ ecrire("/", "GestiMarket : logiciel de caisse, de stock et plan 3D du magasin ·
   </div>
 </section>
 
-<section class="block">
+<section class="block band">
   <div class="wrap">
     <h2>Simple à payer, simple à essayer</h2>
     <div class="prices">
@@ -480,7 +499,7 @@ ecrire("/", "GestiMarket : logiciel de caisse, de stock et plan 3D du magasin ·
   </div>
 </section>
 
-<section class="block band">
+<section class="block">
   <div class="wrap">
     <h2>Installer GestiMarket</h2>
     <p class="sub">Le logiciel et l'application viennent d'Eden Dev, signés par Eden Dev.</p>
@@ -599,7 +618,7 @@ ecrire("/plan-3d/", "Plan 2D et 3D du magasin et localisation des produits · Ge
 # ───────────────────────────── tarifs ─────────────────────────────
 cartes_prix = []
 for nom, prix, items, best in [
-    ("STARTER", 5000, ["1 poste : un PC ou un téléphone", "Caisse, stock, clients, rapports", "Plan 2D et 3D, recherche des produits", "Sans Internet"], False),
+    ("STARTER", 5000, ["1 poste : un PC ou un téléphone", "Caisse, stock, clients, rapports", "Dépenses, dettes aux fournisseurs, bénéfice", "Plan 2D et 3D, recherche des produits", "Sans Internet"], False),
     ("PRO", 18000, ["3 postes : PC, téléphones, tablettes", "Serveur de la boutique (PC ou téléphone), réseau local", "Écran client sur TV Android", "Adresse Internet de la boutique et espace propriétaire", "Votre logo, client fidèle (étoiles et bonus)"], True),
     ("BUSINESS", 50000, ["10 postes", "Toutes les fonctions de PRO", "Pour les grandes surfaces et les boutiques à plusieurs caisses"], False),
 ]:
@@ -635,6 +654,7 @@ ecrire("/tarifs/", "Tarifs GestiMarket : STARTER 5 000, PRO 18 000, BUSINESS 50 
     <div class="prose">
     <h2>Bon à savoir</h2>
     {coches(["<strong>Essai gratuit de 14 jours</strong> (formule PRO, 3 postes), même sans Internet et sans créer de compte.",
+             "<strong>Dépenses, dettes aux fournisseurs et bénéfice</strong> : compris dans STARTER, PRO et BUSINESS.",
              "<strong>Aucuns frais de mise en place</strong> : vous installez GestiMarket vous-même, et Eden Dev vous aide sur WhatsApp.",
              "<strong>Un poste = un appareil connecté</strong> (PC, téléphone ou tablette). Un appareil éteint libère sa place au bout de 3 minutes.",
              "<strong>Fin d'abonnement</strong> : rappels 7, 3 et 1 jours avant. Ensuite GestiMarket passe en lecture seule : vos données restent consultables, rien n'est perdu, les ventes reprennent dès le paiement.",
@@ -752,7 +772,7 @@ ecrire("/fonctionnement/", "Comment fonctionne GestiMarket : sans Internet, rés
     <h2>Sans Internet : ce qui marche, ce qui attend</h2>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
       <div class="card"><h3><span class="ico">{ico("wifi")}</span>Marche sans Internet</h3>
-        {coches(["Ventes, tickets, retours, sessions de caisse", "Stock, réceptions, inventaire, alertes", "Clients, crédit, fidélité", "Plan 2D et 3D, recherche des produits", "Rapports et tableau de bord", "Plusieurs caisses sur le Wi-Fi de la boutique", "Sauvegarde automatique chaque jour", "Vérification de la licence"])}</div>
+        {coches(["Ventes, tickets, retours, sessions de caisse", "Stock, réceptions, inventaire, alertes", "Clients, crédit, fidélité", "Plan 2D et 3D, recherche des produits", "Rapports et tableau de bord", "Dépenses, dettes aux fournisseurs, bénéfice", "Plusieurs caisses sur le Wi-Fi de la boutique", "Sauvegarde automatique chaque jour", "Vérification de la licence"])}</div>
       <div class="card"><h3><span class="ico">{ico("chat")}</span>Demande Internet</h3>
         {coches(["Créer le compte de la boutique (possible plus tard)", "Payer ou prolonger l'abonnement", "Suivre la boutique de loin (PRO et BUSINESS)", "Recevoir les mises à jour", "Envoyer une copie de sauvegarde vers Google Drive ou WhatsApp"])}</div>
     </div>
@@ -768,8 +788,8 @@ ecrire("/fonctionnement/", "Comment fonctionne GestiMarket : sans Internet, rés
     <h2>Sécurité</h2>
     <div class="tablewrap"><table class="t">
       <tr><th>Rôle</th><th>Peut</th></tr>
-      <tr><td>Administrateur</td><td>Tout : paramètres, personnel, rapports, abonnement</td></tr>
-      <tr><td>Gestionnaire</td><td>Produits, stock, achats, plan, clients, valider les remises et les retours</td></tr>
+      <tr><td>Administrateur</td><td>Tout : paramètres, personnel, rapports, salaires, bénéfice, abonnement</td></tr>
+      <tr><td>Gestionnaire</td><td>Caisse, produits, stock, achats, fournisseurs, dépenses (les salaires restent cachés), plan, clients, valider les remises et les retours</td></tr>
       <tr><td>Caissier</td><td>Caisse, ses ventes, clients, retours (selon les réglages)</td></tr>
     </table></div>
     {coches(["Chaque employé a son identifiant et son <strong>code PIN</strong>.",
@@ -804,7 +824,7 @@ ecrire("/fonctionnement/", "Comment fonctionne GestiMarket : sans Internet, rés
 # ───────────────────────────── FAQ ─────────────────────────────
 FAQ = [
     ("Qu'est-ce que GestiMarket ?",
-     "GestiMarket est le logiciel de caisse et de gestion de boutique d'Eden Dev : caisse, stock, clients, rapports et plan 2D/3D du magasin. Il marche sur PC Windows et sur téléphones, tablettes et TV Android."),
+     "GestiMarket est le logiciel de caisse et de gestion de boutique d'Eden Dev : caisse, stock, clients, dépenses, bénéfice et plan 2D/3D du magasin. Il marche sur PC Windows et sur téléphones, tablettes et TV Android."),
     ("GestiMarket marche-t-il sans Internet ?",
      "Oui. Les ventes, le stock, les clients, le plan et les rapports marchent sans Internet, et plusieurs appareils travaillent ensemble sur le Wi-Fi de la boutique ou le partage de connexion d'un téléphone. Internet sert seulement à créer le compte, payer l'abonnement, suivre la boutique de loin et recevoir les mises à jour."),
     ("Faut-il un ordinateur ?",
@@ -835,6 +855,10 @@ FAQ = [
      "Espèces avec monnaie rendue, Orange Money, Wave, Moov, QR code PI-SPI, carte, compte client, bonus de fidélité, ou plusieurs moyens pour une même vente."),
     ("Quel matériel faut-il ?",
      "Aucun matériel spécial n'est obligatoire : un téléphone suffit. Vous pouvez ajouter une douchette (lecteur de codes-barres), une imprimante de tickets sur le PC, un tiroir-caisse branché sur l'imprimante et une TV Android comme écran client."),
+    ("GestiMarket calcule-t-il le bénéfice de la boutique ?",
+     "Oui, pour un mois ou pour une année. GestiMarket part des ventes, puis retire la TVA, le prix d'achat des marchandises vendues, les pertes et les dépenses (loyer, salaires, électricité, transport…). Un encadré dit ce qui manque pour que le chiffre soit juste, par exemple un produit sans prix d'achat. Seul l'administrateur voit le bénéfice et les salaires. Ces chiffres aident à gérer la boutique : ils ne remplacent pas la comptabilité demandée par les impôts."),
+    ("Peut-on suivre ce que l'on doit aux fournisseurs ?",
+     "Oui. À chaque réception, vous dites ce qui est payé : tout, une partie ou rien, avec la date à payer. La fiche du fournisseur montre la dette, les paiements, les avances et les marchandises rendues. Le tableau de bord prévient quand un paiement est en retard ou à faire dans les 7 jours."),
     ("Comment contrôler le personnel ?",
      "Chaque employé a son identifiant et son code PIN, avec un rôle (administrateur, gestionnaire, caissier). Les remises, annulations et retours sont confirmés par un code PIN, et le journal d'activité note qui a fait quoi et quand."),
     ("Le propriétaire peut-il suivre la boutique à distance ?",
@@ -904,14 +928,17 @@ page_segment(
     "Une caisse simple sur votre téléphone ou votre PC, même sans Internet : vous savez chaque soir ce que vous avez vendu et ce qu'il reste.",
     ["<strong>Caisse simple</strong> : touchez les vignettes, ou scannez à la caméra du téléphone ou à la douchette. Le total et la monnaie se calculent tout seuls.",
      "<strong>Suivi des ventes</strong> : chiffre d'affaires du jour, marge, rapports X et Z.",
-     "<strong>Sorties de caisse</strong> : dépenses et versements notés dans la session de caisse.",
+     "<strong>Sorties de caisse</strong> : GestiMarket demande à quoi sert l'argent pris dans le tiroir : dépense, fournisseur, banque ou retrait du propriétaire.",
+     "<strong>Dépenses et bénéfice</strong> : loyer, électricité, transport, salaires… et ce qu'il vous reste vraiment à la fin du mois.",
      "<strong>Stock</strong> : chaque vente décompte le stock, alertes de rupture et de péremption, vente au carton ou à l'unité.",
      "<strong>Clients</strong> : crédit avec un plafond, avances, prix de gros.",
      "<strong>Mobile money</strong> : Orange Money, Wave, Moov, QR code PI-SPI.",
      "<strong>Un seul téléphone suffit</strong> : pas besoin d'ordinateur ni d'Internet."],
     "caisse.jpg", "L'écran de caisse.", "Écran de caisse de GestiMarket", (1400, 788),
     "STARTER (5 000 FCFA par mois, 1 poste)",
-    "Logiciel de caisse simple pour petite boutique : ventes, stock, crédit client et mobile money sur un téléphone ou un PC, même sans Internet. 5 000 FCFA par mois.")
+    "Logiciel de caisse simple pour petite boutique : ventes, stock, dépenses, bénéfice, crédit client et mobile money sur un téléphone ou un PC, même sans Internet. 5 000 FCFA par mois.",
+    image2=("depenses.jpg", "Les dépenses du mois, par type, avec une boutique d'exemple.",
+            "Page Dépenses de GestiMarket : total payé dans le mois, part comptée dans le bénéfice et montant par type", DIM_DEPENSES))
 
 page_segment(
     "/logiciel-superette-supermarche/",
@@ -924,6 +951,7 @@ page_segment(
      "<strong>Localisation des produits</strong> : un employé retrouve un article en une seconde.",
      "<strong>Inventaire</strong> et ajustements notés avec leur auteur, réceptions des fournisseurs, prix d'achat moyen recalculé.",
      "<strong>Contrôle</strong> : sessions de caisse, rapports X et Z, rôles, codes PIN, journal d'activité.",
+     "<strong>Dépenses, fournisseurs et bénéfice</strong> : ce que coûte la boutique, ce que vous devez et ce qu'il vous reste à la fin du mois. Seul l'administrateur voit les salaires et le bénéfice.",
      "<strong>Promotions</strong> et fidélité (étoiles et bonus)."],
     "plan-3d-magasin.jpg", "Une supérette de démonstration en 3D.", "Plan 3D d'une supérette dans GestiMarket", (945, 865),
     "PRO (3 postes) ou BUSINESS (10 postes)",
@@ -939,6 +967,7 @@ page_segment(
      "<strong>Emplacements</strong> : rayon et réserve pour le même produit, avec une place principale.",
      "<strong>« Où est ce produit ? »</strong> : le meuble, l'étage du meuble et la case sur le plan.",
      "<strong>Fiches produits</strong> avec photo et code-barres, import depuis Excel.",
+     "<strong>Dépenses, fournisseurs et bénéfice</strong> : ce que coûte la boutique, ce que vous devez et ce qu'il vous reste à la fin du mois. Seul l'administrateur voit les salaires et le bénéfice.",
      "<strong>Alertes</strong> de stock bas pour ne plus perdre de ventes."],
     "localiser-produit.jpg", "Recherche d'un produit sur le plan.", "Recherche d'un produit dans GestiMarket", (1400, 912),
     "STARTER pour un poste, PRO pour plusieurs",
@@ -952,13 +981,17 @@ page_segment(
     ["<strong>Racks et palettes sur le plan</strong>, avec leurs étages et leurs cases.",
      "<strong>Localisation des articles</strong> : rack, étage et case, en 2D ou en 3D.",
      "<strong>Réceptions des fournisseurs</strong> : le stock augmente et le prix d'achat moyen est recalculé.",
+     "<strong>Comptes des fournisseurs</strong> : ce qui est payé, ce qui reste et la date à payer, les avances et les marchandises rendues. Le tableau de bord vous prévient.",
+     "<strong>Dépenses et bénéfice</strong> : loyer, électricité, transport, salaires… et ce qu'il vous reste vraiment à la fin du mois.",
      "<strong>Inventaire</strong> et mouvements de stock notés avec leur auteur.",
      "<strong>Prix de gros</strong> et vente au carton ou à l'unité.",
      "<strong>Plusieurs postes</strong> : au comptoir et dans le dépôt, sur PC, tablette ou téléphone."],
     "produits-emplacements.jpg", "Les produits et leur emplacement.", "Liste des produits avec leur emplacement", (1400, 995),
     "PRO (3 postes) ou BUSINESS (10 postes)",
-    "Gestion de stock pour dépôt et grossiste : emplacements sur racks et palettes, réceptions fournisseurs, inventaire, prix de gros, sans Internet.",
-    limite="Bon à savoir : GestiMarket est fait pour un dépôt qui vend (grossiste, demi-gros). Il n'a pas de module de préparation de commandes ni de suivi des livraisons.")
+    "Gestion de stock pour dépôt et grossiste : emplacements sur racks et palettes, réceptions et dettes des fournisseurs, inventaire, prix de gros, sans Internet.",
+    limite="Bon à savoir : GestiMarket est fait pour un dépôt qui vend (grossiste, demi-gros). Il n'a pas de module de préparation de commandes ni de suivi des livraisons.",
+    image2=("compte-fournisseur.jpg", "Le compte d'un fournisseur : ce que vous lui devez, réceptions, paiements et marchandises rendues, avec une boutique d'exemple.",
+            "Compte d'un fournisseur dans GestiMarket : montant dû, réceptions, paiements et marchandises rendues, avec la date à payer", DIM_FOURNISSEUR))
 
 page_segment(
     "/logiciel-restaurant-patisserie/",
@@ -1039,7 +1072,8 @@ ETAPES = [
                        "Versions du plan du magasin (0.38)",
                        "Plan pour restaurants, pâtisseries et bars, et commandes à l'avance avec acompte (0.39 et 0.40)",
                        "Assistant IA : posez vos questions sur la boutique à Claude ou ChatGPT, en lecture seule (0.41)",
-                       "Produits en 3D dans les rayons, d'après leur photo (0.43), puis gâteaux, plats et tables dressées en 3D (0.45)"]),
+                       "Produits en 3D dans les rayons, d'après leur photo (0.43), puis gâteaux, plats et tables dressées en 3D (0.45)",
+                       "Dépenses, dettes aux fournisseurs et bénéfice net de la boutique (0.48)"]),
 ]
 ecrire("/a-propos/", "À propos d'Eden Dev, l'éditeur malien de GestiMarket",
        "Eden Dev est l'éditeur malien de GestiMarket, logiciel de caisse, de stock et de plan 3D du magasin pour les commerces "
@@ -1672,6 +1706,7 @@ Points clés :
 - Caisse : douchette ou caméra du téléphone, tickets, écran client sur TV Android, tickets en attente.
 - Paiements en caisse : espèces, Orange Money, Wave, Moov, QR code PI-SPI (BCEAO), carte, compte client, bonus de fidélité.
 - Stock : alertes de rupture et de péremption, inventaire, réceptions fournisseurs (prix d'achat moyen), vente au carton ou à l'unité, déclinaisons (couleur, taille…).
+- Argent de la boutique (0.48, compris dans STARTER, PRO et BUSINESS) : dépenses par type (une dépense payée d'avance est répartie sur plusieurs mois), usage de chaque sortie de caisse, compte de chaque fournisseur (dettes, paiements, avances, marchandises rendues, date à payer), bénéfice net par mois ou par année. Seul l'administrateur voit les salaires et le bénéfice. Ce n'est pas un logiciel de comptabilité : pas de bilan ni de déclaration d'impôts.
 - Plan 2D et 3D du magasin : meubles à leurs dimensions, plan du bâtiment en fond, générateur de plan. Chaque produit est rangé dans un meuble, à un étage du meuble et dans une case. La recherche « Où est ce produit ? » montre le meuble sur le plan, en 3D avec le chemin, ou en visite guidée.
 - Fonctionnement local : un appareil (PC, tablette ou téléphone) est le serveur de la boutique et garde les données ; les autres caisses s'y relient par le Wi-Fi ou le partage de connexion d'un téléphone, sans Internet. Les données sont gardées dans la boutique, jamais chez Eden Dev ; un assistant IA, s'il est activé par le propriétaire, reçoit seulement ce qu'il faut pour répondre.
 - Assistant IA (0.41, formules PRO et BUSINESS, désactivé au départ) : connecteur MCP {MCP_URL} pour Claude, ChatGPT et les autres assistants. En lecture seule : ventes, meilleures ventes, alertes de stock, recherche de produit avec sa place dans le magasin, dettes et relevés des clients (nom et montants seulement), commandes à retirer, caisses. Connexion par le compte GestiMarket du propriétaire ; l'appareil serveur de la boutique répond lui-même, la passerelle d'Eden Dev ne garde rien.
