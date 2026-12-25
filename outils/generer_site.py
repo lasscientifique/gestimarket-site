@@ -29,7 +29,7 @@ from guides import GUIDES, PUBLIE as GUIDES_PUBLIE
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://gestimarket.shop"
-DATE = "2026-12-24"  # dernière mise à jour du contenu (sitemap)
+DATE = "2026-12-25"  # dernière mise à jour du contenu (sitemap)
 WA_NUM = "22397126202"
 TEL = "+22397126202"
 TEL_LISIBLE = "+223 97 12 62 02"
@@ -1173,16 +1173,16 @@ VIDEOS = [
             "room size, the building plan imported, a product put in its slot, its photo turned into a 3D item, the sugar "
             "found with the path from the entrance, then the sale, the stock going down and the sale on the manager's phone.")},
     {"id": "restaurant", "fichier": "GestiMarket_demo_restaurant.mp4", "affiche": "demo-restaurant.jpg",
-     "duree": 93, "date": "2026-12-20T15:00:00Z", "youtube": "rOQP9WHT1Cc", "short": "nNWLiCIJbxU",
+     "duree": 96, "date": "2026-12-25T00:45:00Z", "youtube": "rOQP9WHT1Cc", "short": "nNWLiCIJbxU",
      "fr": ("Démo restaurant et pâtisserie",
-            "Le restaurant fictif Le Fleuve : la salle en 3D avec ses fauteuils et ses coins salon, les couverts, la caisse "
-            "avec le plat du jour et Orange Money, un gâteau commandé avec acompte, le message WhatsApp au client, le "
-            "retrait, le stock, et le téléphone de la direction.",
+            "Le restaurant fictif Le Fleuve : la salle en 3D avec ses tables dressées, ses fauteuils et ses coins salon, la "
+            "vitrine à gâteaux et l'étagère à pains, les couverts, la caisse avec le plat du jour et Orange Money, un gâteau "
+            "commandé avec acompte, le message WhatsApp au client, le retrait, le stock, et le téléphone de la direction.",
             "/logiciel-restaurant-patisserie/", "GestiMarket pour les restaurants et pâtisseries"),
      "en": ("Restaurant and pastry shop demo",
-            "Le Fleuve, a fictional restaurant: the dining room in 3D with armchairs and sofa corners, the seats, the till "
-            "with the dish of the day and Orange Money, a cake ordered with a deposit, the WhatsApp message to the "
-            "customer, the pickup, the stock, and the manager's phone.")},
+            "Le Fleuve, a fictional restaurant: the dining room in 3D with its set tables, armchairs and sofa corners, the "
+            "cake counter and the bread shelf, the seats, the till with the dish of the day and Orange Money, a cake ordered "
+            "with a deposit, the WhatsApp message to the customer, the pickup, the stock, and the manager's phone.")},
     {"id": "demo-complete", "fichier": "GestiMarket_demo_complete.mp4", "affiche": "demo-complete.jpg",
      "duree": None, "date": None,
      "fr": ("Démo complète d'un restaurant-pâtisserie",
