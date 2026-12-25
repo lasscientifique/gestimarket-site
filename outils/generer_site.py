@@ -354,7 +354,7 @@ def ecrire(chemin, titre, description, corps, *, partage="partage-accueil.jpg", 
 
 ACCUEIL = ("Accueil", "/")
 # Captures de « L'argent de la boutique » (0.48) : vrai logiciel, boutique d'exemple (e2e/captures-argent.mjs).
-DIM_BENEFICE = DIM_DEPENSES = DIM_FOURNISSEUR = (1400, 860)
+DIM_BENEFICE, DIM_DEPENSES, DIM_FOURNISSEUR = (1400, 955), (1400, 1120), (1400, 1046)
 
 # ───────────────────────────── accueil ─────────────────────────────
 ecrire("/", "GestiMarket : logiciel de caisse, de stock et plan 3D du magasin · Eden Dev",
