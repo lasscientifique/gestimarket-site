@@ -1172,6 +1172,15 @@ VIDEOS = [
             "A demonstration mini-market: the products in 3D on the shelves, with their prices, the plan suggested from the "
             "room size, the building plan imported, a product put in its slot, its photo turned into a 3D item, the sugar "
             "found with the path from the entrance, then the sale, the stock going down and the sale on the manager's phone.")},
+    {"id": "sugu-eden", "fichier": "GestiMarket_demo_Sugu_Eden.mp4", "affiche": "demo-sugu-eden.jpg",
+     "duree": 42, "date": "2026-12-25T04:00:00Z", "youtube": "q4hlVfRVeyk", "short": "BJv5_5WWQaQ",
+     "fr": ("Démo Sugu Eden : vendre aussi sur Internet",
+            "Une supérette de démonstration entre son numéro WhatsApp, coche ses produits et les met en ligne sur Sugu Eden. "
+            "L'acheteur voit la photo, le prix et la disponibilité, puis commande sur WhatsApp avec un message déjà écrit.",
+            "/tarifs/", "Sugu Eden est inclus dans PRO et BUSINESS"),
+     "en": ("Sugu Eden demo: sell online too",
+            "A demonstration mini-market enters its WhatsApp number, ticks its products and puts them online on Sugu Eden. "
+            "The buyer sees the photo, the price and the availability, then orders on WhatsApp with a message already written.")},
     {"id": "restaurant", "fichier": "GestiMarket_demo_restaurant.mp4", "affiche": "demo-restaurant.jpg",
      "duree": 96, "date": "2026-12-25T00:45:00Z", "youtube": "qzZpedeT2pE", "short": "YSlhWVuURLY",
      "fr": ("Démo restaurant et pâtisserie",
@@ -1209,8 +1218,8 @@ def video_dispo(v, langue="fr"):
 def duree_texte(s, langue="fr"):
     m, s = divmod(int(round(s)), 60)
     if langue == "en":
-        return f"{m} min {s:02d} s" if m else f"{s} s"
-    return f"{m} min {s:02d}" if m else f"{s} s"
+        return f"{m} min {s:02d} s" if m else f"{s} seconds"
+    return f"{m} min {s:02d}" if m else f"{s} secondes"
 
 
 def video_ld(v, langue="fr"):
@@ -1322,7 +1331,7 @@ VIDEOS_EN = [v for v in VIDEOS if video_dispo(v, "en")]
 
 ecrire("/videos/", "Vidéos de GestiMarket : présentation et démos du logiciel de caisse · Eden Dev",
        "Les vidéos de GestiMarket, filmées dans le vrai logiciel avec des boutiques de démonstration : présentation, "
-       "plan 2D et 3D, restaurant et pâtisserie. Caisse, stock et plan du magasin, par Eden Dev.",
+       "plan 2D et 3D, vente en ligne avec Sugu Eden, restaurant et pâtisserie. Caisse, stock et plan du magasin, par Eden Dev.",
        fil=[ACCUEIL, ("Vidéos", "/videos/")], ld=[APP, *[video_ld(v) for v in VIDEOS_FR]], priorite="0.7",
        versions={"fr": "/videos/", "en": "/en/videos/"}, corps=f"""
 <div class="wrap page-head">
@@ -1336,7 +1345,7 @@ ecrire("/videos/", "Vidéos de GestiMarket : présentation et démos du logiciel
 
 ecrire("/en/videos/", "GestiMarket videos: overview and demos of the point-of-sale software · Eden Dev",
        "GestiMarket videos, filmed in the real software with demonstration shops: overview, 2D and 3D plan, "
-       "restaurant and pastry shop. Till, stock and shop plan, by Eden Dev.",
+       "selling online with Sugu Eden, restaurant and pastry shop. Till, stock and shop plan, by Eden Dev.",
        fil=[("Home", "/"), ("Videos", "/en/videos/")], ld=[APP, *[video_ld(v, "en") for v in VIDEOS_EN]],
        priorite="0.5", lang="en", versions={"fr": "/videos/", "en": "/en/videos/"}, corps=f"""
 <div class="wrap page-head">
@@ -1679,7 +1688,7 @@ Points clés :
 - [Demander un essai gratuit]({SITE}/essai/): demande et questionnaire sur la boutique, pour un essai de 14 jours préparé avec Eden Dev ; [conditions de l'essai]({SITE}/conditions-essai/). En anglais : {SITE}/en/trial/
 - [Fonctionnement]({SITE}/fonctionnement/): appareils, réseau local, sans Internet, sécurité, sauvegardes.
 - [Questions fréquentes]({SITE}/faq/)
-- [Vidéos]({SITE}/videos/): présentation, démo du plan 2D et 3D{", démo restaurant et pâtisserie" if any(v["id"] == "restaurant" for v in VIDEOS_FR) else ""}, et les 6 vidéos d'aide pas à pas du logiciel (vente, Orange Money, compte client, caisse, produit, localiser un produit). En anglais : {SITE}/en/videos/. Chaîne YouTube : {YOUTUBE} (vidéos d'aide : https://www.youtube.com/playlist?list={AIDE_PLAYLIST['fr']} en français, https://www.youtube.com/playlist?list={AIDE_PLAYLIST['en']} en anglais)
+- [Vidéos]({SITE}/videos/): présentation, démo du plan 2D et 3D, vente en ligne avec Sugu Eden{", démo restaurant et pâtisserie" if any(v["id"] == "restaurant" for v in VIDEOS_FR) else ""}, et les 6 vidéos d'aide pas à pas du logiciel (vente, Orange Money, compte client, caisse, produit, localiser un produit). En anglais : {SITE}/en/videos/. Chaîne YouTube : {YOUTUBE} (vidéos d'aide : https://www.youtube.com/playlist?list={AIDE_PLAYLIST['fr']} en français, https://www.youtube.com/playlist?list={AIDE_PLAYLIST['en']} en anglais)
 - [Télécharger]({SITE}/telecharger/): installateur Windows et application Android, signés par Eden Dev.
 - [Petite boutique]({SITE}/logiciel-caisse-boutique/)
 - [Supérette et supermarché]({SITE}/logiciel-superette-supermarche/)
